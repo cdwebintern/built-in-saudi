@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+// import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 export default function Header() {
   const t = useTranslations("Header");
@@ -34,7 +34,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LanguageSwitcher />
+          {/* <LanguageSwitcher /> */}
           <ThemeToggle />
         </div>
       </div>
