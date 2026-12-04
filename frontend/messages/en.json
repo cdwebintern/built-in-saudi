@@ -1,6 +1,13 @@
 {
-  "Home": {
-    "title": "Built in Saudi",
-    "subtitle": "Foundation check"
+  "Home": { "title": "Built in Saudi", "subtitle": "Foundation check" },
+  "Header": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "language": "العربية"
+  },
+  "Footer": {
+    "rights": "All rights reserved."
   }
 }

@@ -5,7 +5,16 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
+import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
 
+const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-arabic",
+});
 export const metadata: Metadata = {
   title: "Built in Saudi",
   description: "Built in Saudi",
@@ -28,13 +37,18 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={locale}
-      dir={locale === "ar" ? "rtl" : "ltr"}
-      suppressHydrationWarning
-    >
+  lang={locale}
+  dir={locale === "ar" ? "rtl" : "ltr"}
+  className={`${inter.variable} ${plexArabic.variable}`}
+  suppressHydrationWarning
+>
       <body>
         <NextIntlClientProvider>
-          <ThemeProvider>{children}</ThemeProvider>
+          <ThemeProvider>
+               <Header />
+    {children}
+    <Footer />
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>
