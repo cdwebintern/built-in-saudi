@@ -7,6 +7,45 @@
     "contact": "Contact",
     "language": "العربية"
   },
+  "Hero": {
+  "badge": "Proudly Saudi",
+  "title": "Built in Saudi.",
+  "titleHighlight": "Built to lead.",
+  "description": "A short description of what you do, who you serve and why it matters. Replace this placeholder with your real copy.",
+  "primaryCta": "Get in touch",
+  "secondaryCta": "Our services"
+},
+  "Services": {
+  "eyebrow": "What we do",
+  "title": "Services built for results",
+  "description": "Replace this with a one or two sentence summary of your offering.",
+  "items": {
+    "strategy": {
+      "title": "Strategy",
+      "description": "Short description of this service. Replace with real copy."
+    },
+    "engineering": {
+      "title": "Engineering",
+      "description": "Short description of this service. Replace with real copy."
+    },
+    "design": {
+      "title": "Design",
+      "description": "Short description of this service. Replace with real copy."
+    },
+    "consulting": {
+      "title": "Consulting",
+      "description": "Short description of this service. Replace with real copy."
+    },
+    "training": {
+      "title": "Training",
+      "description": "Short description of this service. Replace with real copy."
+    },
+    "support": {
+      "title": "Support",
+      "description": "Short description of this service. Replace with real copy."
+    }
+  }
+},
   "Footer": {
     "rights": "All rights reserved."
   }
