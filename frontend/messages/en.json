@@ -7,11 +7,11 @@
     "contact": "Contact",
     "language": "العربية"
   },
-  "Hero": {
-  "badge": "Proudly Saudi",
-  "title": "Built in Saudi.",
-  "titleHighlight": "Built to lead.",
-  "description": "A short description of what you do, who you serve and why it matters. Replace this placeholder with your real copy.",
+"Hero": {
+  "badge": "Built in Saudi",
+  "titleLine1": "We build the future",
+  "titleLine2": "from the Kingdom",
+  "description": "Launch you new business into the land of oppurtunities",
   "primaryCta": "Get in touch",
   "secondaryCta": "Our services"
 },

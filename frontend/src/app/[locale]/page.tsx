@@ -15,9 +15,8 @@ export default function Home({
   const t = useTranslations("Home");
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 bg-background">
-      <h1 className="text-4xl font-semibold text-foreground">{t("title")}</h1>
-      <p className="text-muted">{t("subtitle")}</p>
+    <main >
+      
       <Hero />
 <Services />
       <ThemeToggle />
