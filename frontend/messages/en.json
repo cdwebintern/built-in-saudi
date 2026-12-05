@@ -45,6 +45,33 @@
     }
   }
 },
+"Journey": {
+  "navLabel": "Journey navigation",
+  "hint": "Scroll, swipe or use the arrow keys",
+  "nav": {
+    "start": "Beginning",
+    "market": "Opportunity",
+    "process": "Path",
+    "ready": "Arrival"
+  },
+  "scenes": {
+    "market": {
+      "label": "01 / The opportunity",
+      "title": "A market opening to the world",
+      "text": "Saudi Arabia is changing fast, with new sectors, new rules and new room for international and local companies to grow."
+    },
+    "process": {
+      "label": "02 / The path",
+      "title": "One partner from license to launch",
+      "text": "We map the route for you: legal structure, licensing, approvals, hiring and banking, so you move forward without guessing."
+    },
+    "ready": {
+      "label": "03 / Arrival",
+      "title": "Ready to operate in the Kingdom",
+      "text": "Your company registered, your team in place and your doors open. Let's start your journey."
+    }
+  }
+},
   "Footer": {
     "rights": "All rights reserved."
   }

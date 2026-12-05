@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { lenisStore } from "./lenisStore";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,6 +15,7 @@ export default function SmoothScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({ anchors: true });
+    lenisStore.instance = lenis;
 
     // Tell ScrollTrigger whenever Lenis scrolls
     lenis.on("scroll", ScrollTrigger.update);
@@ -24,6 +26,7 @@ export default function SmoothScroll() {
     gsap.ticker.lagSmoothing(0);
 
     return () => {
+      lenisStore.instance = null;
       gsap.ticker.remove(update);
       lenis.destroy();
     };

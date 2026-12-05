@@ -1,7 +1,7 @@
 // import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import ThemeToggle from "@/components/ui/ThemeToggle";
+
 import Services from "@/components/sections/Services";
 import Hero from "@/components/sections/Hero"
 
@@ -19,7 +19,7 @@ export default function Home({
       
       <Hero />
 <Services />
-      <ThemeToggle />
+    
     </main>
   );
 }
