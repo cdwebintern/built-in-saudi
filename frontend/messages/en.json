@@ -15,34 +15,33 @@
   "primaryCta": "Get in touch",
   "secondaryCta": "Our services"
 },
-  "Services": {
-  "eyebrow": "What we do",
-  "title": "Services built for results",
-  "description": "Replace this with a one or two sentence summary of your offering.",
+ "Services": {
+  "title": "Everything you need to launch in Saudi Arabia",
+  "subtitle": "From your first license to full operations, we guide international companies and local entrepreneurs through every step of setting up in the Kingdom.",
   "items": {
-    "strategy": {
-      "title": "Strategy",
-      "description": "Short description of this service. Replace with real copy."
+    "formation": {
+      "title": "Company Formation & Licensing",
+      "description": "Choose the right legal structure and obtain your investment license and commercial registration without delays."
     },
-    "engineering": {
-      "title": "Engineering",
-      "description": "Short description of this service. Replace with real copy."
+    "headquarters": {
+      "title": "Regional Headquarters Setup",
+      "description": "Establish your regional HQ in the Kingdom and meet the requirements to work with government entities."
     },
-    "design": {
-      "title": "Design",
-      "description": "Short description of this service. Replace with real copy."
+    "government": {
+      "title": "Government Approvals & Compliance",
+      "description": "We handle registrations, permits and filings across the relevant ministries and authorities, and keep you compliant."
     },
-    "consulting": {
-      "title": "Consulting",
-      "description": "Short description of this service. Replace with real copy."
+    "workforce": {
+      "title": "Visas, Hiring & Saudization",
+      "description": "Work visas, residency, recruitment support and guidance on meeting national workforce requirements."
     },
-    "training": {
-      "title": "Training",
-      "description": "Short description of this service. Replace with real copy."
+    "tax": {
+      "title": "Zakat, Tax & Accounting",
+      "description": "Tax registration, VAT, zakat and bookkeeping set up properly from day one."
     },
-    "support": {
-      "title": "Support",
-      "description": "Short description of this service. Replace with real copy."
+    "marketEntry": {
+      "title": "Market Entry & Local Partnerships",
+      "description": "Market research, office and location selection, and introductions to trusted local partners and suppliers."
     }
   }
 },

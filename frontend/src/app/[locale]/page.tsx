@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+// import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -12,7 +12,7 @@ export default function Home({
 }) {
   const { locale } = use(params);
   setRequestLocale(locale);
-  const t = useTranslations("Home");
+  // const t = useTranslations("Home");
 
   return (
     <main >
