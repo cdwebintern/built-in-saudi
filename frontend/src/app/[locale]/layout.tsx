@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import SmoothScroll from "@/components/effects/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -43,6 +44,7 @@ export default async function LocaleLayout({
   suppressHydrationWarning
 >
       <body>
+         <SmoothScroll />
         <NextIntlClientProvider>
           <ThemeProvider>
                <Header />

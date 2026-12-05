@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import Reveal from "@/components/effects/Reveal";
 import {
   Building2,
   Landmark,
@@ -24,6 +25,7 @@ export default function Services() {
   return (
     <section id="services" className="w-full scroll-mt-20 py-24">
       <div className="mx-auto w-full max-w-6xl px-6">
+        <Reveal>
         <div className="max-w-2xl text-start">
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t("title")}
@@ -32,22 +34,25 @@ export default function Services() {
             {t("subtitle")}
           </p>
         </div>
+        </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ key, Icon }) => (
-            <TiltCard key={key}>
-              <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
-                <Icon className="size-6" aria-hidden />
-              </div>
-              <h3 className="mt-5 text-xl font-semibold text-foreground [transform:translateZ(35px)]">
-                {t(`items.${key}.title`)}
-              </h3>
-              <p className="mt-2 leading-relaxed text-muted [transform:translateZ(20px)]">
-                {t(`items.${key}.description`)}
-              </p>
-            </TiltCard>
-          ))}
+       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {SERVICES.map(({ key, Icon }, i) => (
+    <Reveal key={key} delay={(i % 3) * 0.12} className="h-full">
+      <TiltCard>
+        <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
+          <Icon className="size-6" aria-hidden />
         </div>
+        <h3 className="mt-5 text-xl font-semibold text-foreground [transform:translateZ(35px)]">
+          {t(`items.${key}.title`)}
+        </h3>
+        <p className="mt-2 leading-relaxed text-muted [transform:translateZ(20px)]">
+          {t(`items.${key}.description`)}
+        </p>
+      </TiltCard>
+    </Reveal>
+  ))}
+</div>
       </div>
     </section>
   );
