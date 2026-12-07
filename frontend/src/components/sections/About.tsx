@@ -47,7 +47,7 @@ export default function About() {
                 {t("primaryCta")}
               </Link>
               <Link
-                href="/#services"
+                href="/#mission"
                 className="inline-flex items-center justify-center rounded-lg border border-border bg-surface/80 px-6 py-3 font-medium text-foreground transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
               >
                 {t("secondaryCta")}

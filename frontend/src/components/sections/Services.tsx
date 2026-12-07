@@ -25,13 +25,13 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative z-10 w-full scroll-mt-20 bg-background py-24"
+      className="relative z-10 w-full scroll-mt-20 bg-background/90 py-24 lg:bg-background/75"
     >
       {/* Soft fade above the section: the scene melts into the page instead of
           being cut by a hard edge */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-full h-40 bg-gradient-to-b from-transparent to-background"
+        className="pointer-events-none absolute inset-x-0 bottom-full h-40 bg-linear-to-b from-transparent to-background/90 lg:to-background/75"
       />
 
       <div className="mx-auto w-full max-w-6xl px-6">
@@ -50,13 +50,13 @@ export default function Services() {
           {SERVICES.map(({ key, Icon }, i) => (
             <Reveal key={key} delay={(i % 3) * 0.12} className="h-full">
               <TiltCard>
-                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
+                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary transform-[translateZ(50px)] dark:text-glow">
                   <Icon className="size-6" aria-hidden />
                 </div>
-                <h3 className="mt-5 text-xl font-semibold text-foreground [transform:translateZ(35px)]">
+                <h3 className="mt-5 text-xl font-semibold text-foreground transform-[translateZ(35px)]">
                   {t(`items.${key}.title`)}
                 </h3>
-                <p className="mt-2 leading-relaxed text-muted [transform:translateZ(20px)]">
+                <p className="mt-2 leading-relaxed text-muted transform-[translateZ(20px)]">
                   {t(`items.${key}.description`)}
                 </p>
               </TiltCard>

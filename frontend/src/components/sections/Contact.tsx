@@ -24,7 +24,7 @@ export default function Contact() {
       <section className="relative w-full overflow-hidden bg-background pb-20 pt-28">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-40 end-0 size-[28rem] rounded-full bg-primary/10 blur-3xl"
+          className="pointer-events-none absolute -top-40 inset-e-0 size-112 rounded-full bg-primary/10 blur-3xl"
         />
         <div className="relative mx-auto w-full max-w-6xl px-6">
           <Reveal>
@@ -47,21 +47,21 @@ export default function Contact() {
             {details.map(({ key, Icon, href }, i) => (
               <Reveal key={key} delay={i * 0.1} className="h-full">
                 <TiltCard>
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
+                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary transform-[translateZ(50px)] dark:text-glow">
                     <Icon className="size-6" aria-hidden />
                   </div>
-                  <p className="mt-5 text-sm uppercase tracking-widest text-muted [transform:translateZ(20px)]">
+                  <p className="mt-5 text-sm uppercase tracking-widest text-muted transform-[translateZ(20px)]">
                     {t(`details.${key}.label`)}
                   </p>
                   {href ? (
                     <a
                       href={href}
-                      className="mt-2 inline-block font-semibold text-foreground underline-offset-4 transition hover:text-primary hover:underline [transform:translateZ(35px)]"
+                      className="mt-2 inline-block font-semibold text-foreground underline-offset-4 transition hover:text-primary hover:underline transform-[translateZ(35px)]"
                     >
                       {t(`details.${key}.value`)}
                     </a>
                   ) : (
-                    <p className="mt-2 font-semibold text-foreground [transform:translateZ(35px)]">
+                    <p className="mt-2 font-semibold text-foreground transform-[translateZ(35px)]">
                       {t(`details.${key}.value`)}
                     </p>
                   )}
