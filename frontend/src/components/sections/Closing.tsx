@@ -1,0 +1,83 @@
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import Log from "@/components/cinema/Log";
+
+const LINES = ["base", "range", "mode"] as const;
+
+const MODULES = [
+  "formation",
+  "headquarters",
+  "government",
+  "workforce",
+  "tax",
+  "marketEntry",
+] as const;
+
+// Logs 05 and 06. The base manifest, then the handover: one conversation, one
+// inbox, no form funnel between the visitor and a person.
+export default function Closing() {
+  const t = useTranslations("Story.base");
+  const c = useTranslations("Story.contact");
+  const modules = useTranslations("Services.items");
+  const contactParagraphs = c.raw("text") as string[];
+
+  return (
+    <>
+      <Log id="base" index={4} title={t("title")}>
+        <dl className="space-y-4 border-t border-border/70 pt-6">
+          {LINES.map((key) => (
+            <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
+              <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>
+              <dd className="log-copy text-[clamp(14px,1.35vw,18px)]">
+                {t(`lines.${key}.text`)}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="u-caps mt-10 text-glow/70">{t("modulesTitle")}</h3>
+        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {MODULES.map((key, i) => (
+            <li key={key} className="border-t border-border/50 pt-3">
+              <p className="flex gap-3 text-sm">
+                <span className="u-caps pt-0.5 text-glow/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {modules(`${key}.title`)}
+                </span>
+              </p>
+              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+                {modules(`${key}.description`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Log>
+
+      <Log id="contact" index={5} title={c("title")} align="center">
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+          {contactParagraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-5">
+          <a
+            href="mailto:hello@builtinsaudi.com"
+            className="bracket-btn px-6 py-3.5 text-[10px]"
+          >
+            {c("email")}
+          </a>
+          <Link
+            href="/contact"
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {c("form")}
+          </Link>
+          <p className="u-caps text-[9px] text-foreground/45">{c("response")}</p>
+        </div>
+      </Log>
+    </>
+  );
+}
