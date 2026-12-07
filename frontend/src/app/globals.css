@@ -27,6 +27,8 @@
 
 @theme inline {
   --font-sans: var(--font-latin), var(--font-arabic), system-ui, sans-serif;
+  --font-display: var(--font-cabin), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-exo), "Segoe UI", system-ui, sans-serif;
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -42,4 +44,541 @@ body {
     background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+/* ---------------------------------------------------------------------------
+   Cinema mode. The home page is one continuous night shot, so it carries its
+   own palette instead of inheriting the light/dark theme. Everything inside
+   `[data-cinema]` reads these values, including the fixed 3D stage.
+   --------------------------------------------------------------------------- */
+.cinema {
+  color-scheme: dark;
+  /* The holo glows bleed past their text block; never let that widen the page */
+  overflow-x: clip;
+  --background: #05070a;
+  --surface: #081118;
+  --surface-2: #0c1922;
+  --border: #17303a;
+  --foreground: #dff4fb;
+  --muted: #8ba7b3;
+  --primary: #5fd6b4;
+  --accent: #f0b49a;
+  --glow: #a9ecff;
+}
+
+body:has([data-cinema]) {
+  background: #05070a;
+}
+
+/* The home page ships its own fixed chrome; the site bar would fight it. */
+body:has([data-cinema]) > header[data-site-header],
+body:has([data-cinema]) > footer[data-site-footer] {
+  display: none;
+}
+
+.u-caps {
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.cinema-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  text-shadow: 0 0 18px rgba(169, 236, 255, 0.28);
+}
+
+/* Holographic pool behind a log. Two offset colours keep it from reading as
+   a plain blurred rectangle. */
+.holo {
+  position: relative;
+  isolation: isolate;
+}
+
+.holo::before {
+  content: "";
+  position: absolute;
+  inset: -14% -12%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(closest-side at 30% 38%, rgba(17, 137, 107, 0.5), transparent),
+    radial-gradient(closest-side at 70% 62%, rgba(14, 115, 151, 0.45), transparent),
+    radial-gradient(closest-side at 50% 50%, rgba(14, 115, 151, 0.3), transparent);
+  filter: blur(38px);
+  opacity: 0.75;
+}
+
+/* The camera orbits the map, so even desktop logs can drift over it. Left logs
+   get a soft reading scrim that fades out before the map's right edge. */
+@media (min-width: 768px) {
+  .holo:not(.holo--center)::after {
+    content: "";
+    position: absolute;
+    inset: -14% -14% -14% -18%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      74% 84% at 32% 50%,
+      rgba(5, 7, 10, 0.86) 0%,
+      rgba(5, 7, 10, 0.55) 58%,
+      rgba(5, 7, 10, 0) 84%
+    );
+    filter: blur(10px);
+  }
+}
+
+/* On phones the map sits directly behind the copy, so every log gets a dark
+   pool of its own to stay readable. */
+@media (max-width: 767px) {
+  .holo::after {
+    content: "";
+    position: absolute;
+    inset: -18% -10%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      72% 90% at 50% 50%,
+      rgba(5, 7, 10, 0.86) 0%,
+      rgba(5, 7, 10, 0.66) 62%,
+      rgba(5, 7, 10, 0) 95%
+    );
+    filter: blur(4px);
+  }
+}
+
+/* Centered logs sit straight on top of the particle map, so they need a
+   reading surface the glow alone cannot provide. */
+.holo--center::after {
+  content: "";
+  position: absolute;
+  inset: -26% -16%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    58% 58% at 50% 50%,
+    rgba(5, 7, 10, 0.88) 0%,
+    rgba(5, 7, 10, 0.68) 45%,
+    rgba(5, 7, 10, 0) 78%
+  );
+  filter: blur(6px);
+}
+
+.log-header {
+  display: flex;
+  text-shadow: 0 1px 6px rgba(5, 7, 10, 0.95), 0 0 2px rgba(5, 7, 10, 0.9);
+  align-items: center;
+  gap: 1em;
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--foreground) 86%, transparent);
+}
+
+.log-header::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.7em;
+  height: 0.7em;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.log-title {
+  text-shadow: 0 2px 20px rgba(5, 7, 10, 0.7);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: var(--foreground);
+}
+
+.log-copy {
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.6vw, 22px);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--foreground) 92%, transparent);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.6);
+}
+
+.log-copy p + p {
+  margin-top: 1.1em;
+}
+
+/* Striped rail that runs beside a left-aligned log, fading at both ends. */
+.log-rail {
+  width: 7px;
+  background: linear-gradient(
+      45deg,
+      currentColor 0 30%,
+      transparent 30% 50%,
+      currentColor 50% 80%,
+      transparent 80%
+    )
+    0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.06),
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.06)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.06),
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.06)
+  );
+}
+
+/* Terminal caret on the last line, like the reference's typed logs */
+.log-copy--caret > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 0.5em;
+  height: 0.85em;
+  margin-left: 0.35em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation: cine-caret 1.1s steps(1) infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Landscape backdrop. One continuous dusk shot behind the point cloud: sky
+   gradient, slow cloud banks, airglow at the horizon and two ridge lines.
+   --------------------------------------------------------------------------- */
+.cine-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #04060a;
+}
+
+.cine-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 70% at 68% 76%, rgba(95, 214, 180, 0.12), transparent 62%),
+    radial-gradient(85% 55% at 26% 74%, rgba(94, 150, 128, 0.18), transparent 72%),
+    linear-gradient(
+      to bottom,
+      #04060a 0%,
+      #080d11 34%,
+      #0d1716 56%,
+      #111d1a 76%,
+      #13231d 88%,
+      #0a100e 100%
+    );
+}
+
+.cine-haze {
+  position: absolute;
+  inset: 54% -10% auto;
+  height: 34%;
+  background: radial-gradient(
+    50% 100% at 50% 100%,
+    rgba(95, 214, 180, 0.12),
+    transparent 70%
+  );
+  filter: blur(26px);
+  /* Scrubbed by the page: the haze sinks as the camera dollies toward the map */
+  transform: translate3d(0, calc(var(--cine-p, 0) * 5vh), 0);
+}
+
+.cine-cloud {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(28px);
+  opacity: 0.8;
+  will-change: transform;
+  animation: cine-drift 70s ease-in-out infinite alternate;
+}
+
+.cine-cloud--a {
+  left: -8%;
+  top: 6%;
+  width: 58%;
+  height: 22%;
+  background: radial-gradient(closest-side, rgba(80, 110, 100, 0.45), transparent 78%);
+}
+
+.cine-cloud--b {
+  right: -6%;
+  top: 22%;
+  width: 52%;
+  height: 18%;
+  background: radial-gradient(closest-side, rgba(90, 120, 110, 0.4), transparent 78%);
+  animation-duration: 96s;
+  animation-delay: -22s;
+}
+
+.cine-cloud--c {
+  left: 14%;
+  top: 38%;
+  width: 62%;
+  height: 17%;
+  background: radial-gradient(closest-side, rgba(82, 112, 104, 0.42), transparent 78%);
+  animation-duration: 82s;
+  animation-delay: -46s;
+}
+
+/* Long low bank that catches the horizon light */
+.cine-cloud--d {
+  left: -12%;
+  top: 55%;
+  width: 124%;
+  height: 12%;
+  background: radial-gradient(closest-side, rgba(95, 214, 180, 0.14), transparent 80%);
+  filter: blur(24px);
+  animation-duration: 120s;
+  animation-delay: -60s;
+}
+
+/* Warm airglow sitting on the horizon, above the ridge line */
+.cine-horizon {
+  position: absolute;
+  inset: auto 0 20%;
+  height: 18%;
+  background: radial-gradient(
+    60% 100% at 50% 100%,
+    rgba(95, 214, 180, 0.14),
+    transparent 76%
+  );
+  filter: blur(14px);
+}
+
+.cine-fog {
+  position: absolute;
+  inset: auto 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(4, 7, 7, 0.92), rgba(4, 7, 7, 0));
+}
+
+.cine-ridges {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: min(56vh, 560px);
+  transform-origin: 50% 100%;
+  /* Terrain grows into frame as the page is scrubbed, the landscape's half of
+     the camera fly-through. */
+  transform: scaleY(calc(1 + var(--cine-p, 0) * 0.16));
+}
+
+@keyframes cine-drift {
+  from {
+    transform: translate3d(-3%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(5%, -3%, 0) scale(1.12);
+  }
+}
+
+/* Chrome overlay: scanlines, film grain and a lens vignette, all non-interactive */
+.cine-scanlines,
+.cine-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.cine-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(198, 245, 255, 0.045) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+}
+
+/* Fractal-noise film grain, the texture that makes the reference read as film */
+.cine-grain {
+  position: fixed;
+  inset: -60%;
+  z-index: 36;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: normal;
+  filter: grayscale(1) contrast(1.5);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: cine-grain 1.2s steps(3) infinite;
+}
+
+@keyframes cine-grain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-2%, 1%, 0);
+  }
+  66% {
+    transform: translate3d(1%, -2%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.cine-vignette {
+  background: radial-gradient(
+    120% 90% at 50% 50%,
+    transparent 45%,
+    rgba(2, 5, 8, 0.55) 100%
+  );
+}
+
+/* Corner-bracket button, the reference's only solid control */
+.bracket-btn {
+  position: relative;
+  display: inline-block;
+  padding: 0.9em 1.6em;
+  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: color-mix(in srgb, var(--glow) 8%, transparent);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.bracket-btn::before,
+.bracket-btn::after {
+  content: "";
+  position: absolute;
+  width: 0.85em;
+  height: 0.85em;
+  border: 0 solid currentColor;
+  transition:
+    width 0.3s cubic-bezier(0.2, 0.7, 0.3, 1),
+    height 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.bracket-btn::before {
+  top: -1px;
+  left: -1px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.bracket-btn::after {
+  right: -1px;
+  bottom: -1px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.bracket-btn:hover {
+  border-color: color-mix(in srgb, var(--foreground) 45%, transparent);
+  background: color-mix(in srgb, var(--glow) 14%, transparent);
+  box-shadow: inset 0 0 16px color-mix(in srgb, var(--glow) 22%, transparent);
+  color: #fff;
+}
+
+.bracket-btn:hover::before,
+.bracket-btn:hover::after {
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+}
+
+.bracket-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.cine-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+
+.cine-underline:hover {
+  text-decoration-color: currentColor;
+  color: #fff;
+}
+
+/* Cursor: a ring that opens up over anything clickable */
+/* The ring replaces the system cursor, but only where a pointer can hover;
+   touch devices and keyboard users keep their normal affordances. */
+@media (pointer: fine) {
+  .cinema,
+  .cinema a,
+  .cinema button {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .cine-cursor {
+    display: none;
+  }
+}
+
+.cine-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 1px solid rgba(198, 245, 255, 0.7);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.cine-cursor[data-on] {
+  opacity: 1;
+}
+
+.cine-cursor[data-hover] {
+  border-color: var(--accent);
+  background: rgba(240, 180, 154, 0.12);
+}
+
+@keyframes cine-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cine-fade-out {
+  0%, 55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .log-copy--caret > :last-child::after,
+  .cine-cloud,
+  .cine-grain {
+    animation: none;
+  }
 }
