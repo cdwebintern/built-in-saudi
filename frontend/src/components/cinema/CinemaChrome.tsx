@@ -1,0 +1,68 @@
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import HomeLink from "@/components/layout/HomeLink";
+import ChapterNav from "./ChapterNav";
+import Cursor from "./Cursor";
+import { CHAPTER_KEYS } from "./chapters";
+
+// Prerendering forbids reading the clock, so cache the year instead of making
+// the whole route dynamic for one line of chrome.
+async function Copyright() {
+  "use cache";
+  return <>{new Date().getFullYear()}</>;
+}
+
+// Fixed furniture for the home page: it replaces the site bar entirely, so
+// navigation lives in the brand, the arc and the bottom rail.
+export default function CinemaChrome() {
+  const t = useTranslations("Story");
+  const tHeader = useTranslations("Header");
+  const chapters = CHAPTER_KEYS.map((key) => ({
+    id: key,
+    label: t(`chapters.${key}`),
+  }));
+
+  return (
+    <>
+      <HomeLink className="group fixed start-4 top-4 z-50 flex items-center gap-3 sm:start-6 sm:top-5">
+        <span className="relative flex size-8 items-center justify-center border border-glow/35 transition-colors group-hover:border-glow/70">
+          <span className="size-1.5 rotate-45 bg-glow shadow-[0_0_10px_currentColor]" />
+        </span>
+        <span className="u-caps hidden text-[10px] text-foreground/75 transition-colors hover:text-foreground sm:block">
+          Built in Saudi
+        </span>
+      </HomeLink>
+
+      <div className="fixed end-4 top-4 z-50 sm:end-6 sm:top-5">
+        <Link href="/contact" className="bracket-btn px-4 py-2.5 text-[10px]">
+          {tHeader("contact")}
+        </Link>
+      </div>
+
+      <ChapterNav chapters={chapters} hint={t("hint")} />
+
+      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
+        <p className="u-caps pointer-events-auto text-[9px] text-foreground/45 sm:text-[10px]">
+          © <Copyright />
+          <span className="hidden sm:inline"> Built in Saudi</span>
+        </p>
+        <div className="u-caps pointer-events-auto flex items-center gap-4 text-[9px] text-foreground/55 sm:gap-5 sm:text-[10px]">
+          <a href="mailto:hello@builtinsaudi.com" className="cine-underline">
+            Email
+          </a>
+          <Link href="/about" className="cine-underline">
+            {tHeader("about")}
+          </Link>
+          <Link href="/career" className="cine-underline">
+            {tHeader("career")}
+          </Link>
+        </div>
+      </div>
+
+      <div aria-hidden className="cine-grain" />
+      <div aria-hidden className="cine-scanlines" />
+      <div aria-hidden className="cine-vignette" />
+      <Cursor />
+    </>
+  );
+}
