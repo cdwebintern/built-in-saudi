@@ -39,7 +39,7 @@ export default async function LocaleLayout({
   return (
     <html
   lang={locale}
-  dir={locale === "ar" ? "rtl" : "ltr"}
+  dir={locale.startsWith("ar") ? "rtl" : "ltr"}
   className={`${inter.variable} ${plexArabic.variable}`}
   suppressHydrationWarning
 >

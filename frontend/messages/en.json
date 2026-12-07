@@ -72,6 +72,104 @@
     }
   }
 },
+  "About": {
+  "badge": "About Built in Saudi",
+  "titleLine1": "Local roots.",
+  "titleLine2": "Global ambition.",
+  "description": "We are a Saudi market-entry partner helping founders and international companies turn the Kingdom's momentum into a registered, operating business.",
+  "primaryCta": "Start your journey",
+  "secondaryCta": "Explore services",
+  "stats": {
+    "launched": { "value": "120+", "label": "Companies launched in the Kingdom" },
+    "sectors": { "value": "12", "label": "Sectors served, from tech to industrial" },
+    "approval": { "value": "98%", "label": "Licenses approved on the first submission" },
+    "partners": { "value": "1", "label": "Dedicated team with you from day one" }
+  },
+  "story": {
+    "eyebrow": "Who we are",
+    "title": "One partner for the whole journey",
+    "text": "Consultancies hand you paperwork and agencies hand you slide decks. We stay with you from the first meeting to the day your doors open in Riyadh, Jeddah or Dammam, and long after.",
+    "mission": {
+      "title": "Make entry simple",
+      "text": "We turn regulations, ministries and paperwork into a clear plan with a single point of contact."
+    },
+    "vision": {
+      "title": "Build lasting roots",
+      "text": "Our success is measured by businesses that stay, grow and hire in the Kingdom long after launch."
+    }
+  },
+  "values": {
+    "eyebrow": "What guides us",
+    "title": "Principles we don't trade",
+    "items": {
+      "local": {
+        "title": "Local knowledge, honestly shared",
+        "text": "We tell you what will actually work in the Saudi market, including the parts you won't like."
+      },
+      "momentum": {
+        "title": "Momentum over perfection",
+        "text": "We move at the pace of the Kingdom, clearing one gate at a time instead of waiting for everything to be ready."
+      },
+      "transparency": {
+        "title": "Clear fees, clear timelines",
+        "text": "Every step, cost and approval is agreed up front. No surprises buried in the small print."
+      },
+      "partnership": {
+        "title": "Partners, not vendors",
+        "text": "We measure ourselves by your first hire, your first client and your first full year of operations."
+      }
+    }
+  },
+  "cta": {
+    "title": "Let's build it in the Kingdom",
+    "text": "Tell us where you want to be in two years, and we will map the route from here to there.",
+    "button": "Get in touch"
+  }
+},
+  "Contact": {
+    "badge": "Contact us",
+    "titleLine1": "Let's build your",
+    "titleLine2": "business in the Kingdom",
+    "description": "Tell us about your plans and we will come back with a clear next step, a timeline and an honest view of what it takes.",
+    "details": {
+      "email": { "label": "Email", "value": "hello@builtinsaudi.com" },
+      "office": { "label": "Office", "value": "Riyadh, Saudi Arabia" },
+      "response": { "label": "Response time", "value": "Within one business day" }
+    },
+    "form": {
+      "eyebrow": "Send an enquiry",
+      "title": "Tell us about your project",
+      "name": "Full name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "company": "Company (optional)",
+      "companyPlaceholder": "Company name",
+      "message": "How can we help?",
+      "messagePlaceholder": "What are you planning to set up, where, and by when?",
+      "submit": "Send message",
+      "hint": "Opens your email app with the message ready to send.",
+      "sent": "Your email app should be open with your message. If nothing happened, write to us directly at the email above."
+    },
+    "next": {
+      "eyebrow": "What happens next",
+      "title": "Three steps, no runaround",
+      "steps": {
+        "reply": {
+          "title": "We reply",
+          "text": "A real person reads your message and replies within one business day."
+        },
+        "call": {
+          "title": "We talk",
+          "text": "A short call to understand your structure, timelines and budget."
+        },
+        "plan": {
+          "title": "You get a plan",
+          "text": "A written roadmap with steps, fees and approvals, before you commit."
+        }
+      }
+    }
+  },
   "Footer": {
     "rights": "All rights reserved."
   }
