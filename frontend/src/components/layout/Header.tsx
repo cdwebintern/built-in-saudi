@@ -11,6 +11,7 @@ export default function Header() {
     { href: "/", label: t("home") },
     { href: "/#services", label: t("services") },
     { href: "/about", label: t("about") },
+    { href: "/career", label: t("career") },
     { href: "/contact", label: t("contact") },
   ];
 

@@ -4,6 +4,7 @@
     "home": "Home",
     "services": "Services",
     "about": "About",
+    "career": "Careers",
     "contact": "Contact",
     "language": "العربية"
   },
@@ -168,6 +169,98 @@
           "text": "A written roadmap with steps, fees and approvals, before you commit."
         }
       }
+    }
+  },
+  "Career": {
+    "badge": "Careers at Built in Saudi",
+    "titleLine1": "Do work that",
+    "titleLine2": "crosses borders",
+    "description": "We help companies from around the world build real, operating businesses in the Kingdom. If you want your work to be measured in licenses won, teams hired and doors opened, we should talk.",
+    "primaryCta": "See open roles",
+    "secondaryCta": "Send us your CV",
+    "generalApplicationSubject": "Speculative application",
+    "why": {
+      "eyebrow": "Why join us",
+      "title": "A small team with a wide view",
+      "items": {
+        "impact": {
+          "title": "Work that ships",
+          "text": "Every file you move and every call you make ends with a company that can legally hire, invoice and operate."
+        },
+        "ownership": {
+          "title": "Real ownership",
+          "text": "You run your own clients and cases from the first week, with support when you ask for it, not a queue of approvals."
+        },
+        "standards": {
+          "title": "Honest standards",
+          "text": "We quote what things actually cost and how long they take. That applies to our clients and to how we treat each other."
+        },
+        "growth": {
+          "title": "Front-row seat",
+          "text": "You learn the Saudi regulatory landscape as it changes, from the people writing the filings."
+        }
+      }
+    },
+    "roles": {
+      "eyebrow": "Open roles",
+      "title": "Where we need help right now",
+      "subtitle": "Each role links straight to the hiring inbox. Send your CV and a short note on what you have set up before.",
+      "applyCta": "Apply",
+      "applySubject": "Application",
+      "items": {
+        "advisory": {
+          "title": "Senior Market Entry Consultant",
+          "summary": "Own a portfolio of incoming companies from first call to commercial registration, and shape how we scope new engagements.",
+          "team": "Advisory",
+          "location": "Riyadh",
+          "type": "Full-time"
+        },
+        "government": {
+          "title": "Government Relations Specialist",
+          "summary": "Manage submissions, permits and relationships across the ministries and authorities our clients depend on.",
+          "team": "Government Relations",
+          "location": "Riyadh",
+          "type": "Full-time"
+        },
+        "operations": {
+          "title": "Corporate Services Associate",
+          "summary": "Keep client entities running: licenses, renewals, amendments and the paperwork behind every operating company.",
+          "team": "Operations",
+          "location": "Jeddah",
+          "type": "Full-time"
+        },
+        "finance": {
+          "title": "Tax & Accounting Lead",
+          "summary": "Own zakat, VAT and bookkeeping for our client portfolio, and build the processes behind a growing accounting practice.",
+          "team": "Finance",
+          "location": "Riyadh",
+          "type": "Full-time"
+        }
+      }
+    },
+    "process": {
+      "eyebrow": "How we hire",
+      "title": "Three conversations",
+      "text": "No take-home tasks unless the role genuinely needs one. You will meet the people you would work with, and get a decision either way.",
+      "steps": {
+        "apply": {
+          "title": "You apply",
+          "text": "Email your CV and a short note on the role you want and why. We read every application."
+        },
+        "meet": {
+          "title": "We meet",
+          "text": "Two conversations: one on your experience, one on a real client scenario we are working through."
+        },
+        "decide": {
+          "title": "We decide",
+          "text": "You hear back within a week of the final conversation, with an offer or clear feedback."
+        }
+      }
+    },
+    "cta": {
+      "title": "Nothing fits yet?",
+      "text": "We keep good people in mind before roles open. Tell us what you are good at and we will remember you when it does.",
+      "button": "Send a speculative application"
     }
   },
   "Footer": {
