@@ -2,8 +2,13 @@
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
 
-import Services from "@/components/sections/Services";
-import Hero from "@/components/sections/Hero"
+import Mission from "@/components/sections/Mission";
+import Experience from "@/components/sections/Experience";
+import Approach from "@/components/sections/Approach";
+import Closing from "@/components/sections/Closing";
+import Hero from "@/components/sections/Hero";
+import EarthStage from "@/components/three/EarthStage";
+import CinemaChrome from "@/components/cinema/CinemaChrome";
 
 export default function Home({
   params,
@@ -15,11 +20,18 @@ export default function Home({
   // const t = useTranslations("Home");
 
   return (
-    <main >
-      
+    // `data-cinema` forces the night palette and swaps the site bar for the
+    // fixed chrome rendered below.
+    <main data-cinema className="cinema relative min-h-svh">
+      {/* Page-wide 3D background; the opening only provides the scroll range */}
+      <EarthStage />
+      <CinemaChrome />
+
       <Hero />
-<Services />
-    
+      <Mission />
+      <Experience />
+      <Approach />
+      <Closing />
     </main>
   );
 }

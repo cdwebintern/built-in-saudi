@@ -5,12 +5,25 @@ import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
-import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Inter, IBM_Plex_Sans_Arabic, Cabin, Exo_2 } from "next/font/google";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
+// Cinema typography: Cabin for wide-tracked titles, Exo 2 for the log copy.
+const cabin = Cabin({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-cabin",
+  display: "swap",
+});
+const exo = Exo_2({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-exo",
+  display: "swap",
+});
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic", "latin"],
   weight: ["400", "500", "600", "700"],
@@ -40,7 +53,7 @@ export default async function LocaleLayout({
     <html
   lang={locale}
   dir={locale.startsWith("ar") ? "rtl" : "ltr"}
-  className={`${inter.variable} ${plexArabic.variable}`}
+  className={`${inter.variable} ${plexArabic.variable} ${cabin.variable} ${exo.variable}`}
   suppressHydrationWarning
 >
       <body>
