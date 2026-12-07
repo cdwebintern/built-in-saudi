@@ -9,7 +9,6 @@
     "language": "العربية"
   },
 "Hero": {
-  "badge": "Built in Saudi",
   "titleLine1": "We build the future",
   "titleLine2": "from the Kingdom",
   "description": "Launch you new business into the land of oppurtunities",
@@ -50,26 +49,26 @@
   "navLabel": "Journey navigation",
   "hint": "Scroll, swipe or use the arrow keys",
   "nav": {
-    "start": "Beginning",
-    "market": "Opportunity",
-    "process": "Path",
-    "ready": "Arrival"
+    "start": "The world",
+    "market": "The Kingdom",
+    "process": "Your route",
+    "ready": "On the map"
   },
   "scenes": {
     "market": {
-      "label": "01 / The opportunity",
-      "title": "A market opening to the world",
-      "text": "Saudi Arabia is changing fast, with new sectors, new rules and new room for international and local companies to grow."
+      "label": "01 / The world",
+      "title": "A world of founders, one opening",
+      "text": "Companies from every continent are looking at the Kingdom. The ones that move early get the licenses, the partners and the first clients."
     },
     "process": {
-      "label": "02 / The path",
-      "title": "One partner from license to launch",
-      "text": "We map the route for you: legal structure, licensing, approvals, hiring and banking, so you move forward without guessing."
+      "label": "02 / The Kingdom",
+      "title": "The map is being redrawn",
+      "text": "Vision 2030 opened sectors that barely existed a decade ago, with new rules, new incentives and a market that rewards speed."
     },
     "ready": {
-      "label": "03 / Arrival",
-      "title": "Ready to operate in the Kingdom",
-      "text": "Your company registered, your team in place and your doors open. Let's start your journey."
+      "label": "03 / Your place",
+      "title": "From a point on the map to an operating company",
+      "text": "We turn that pin on the map into a registered business with a team, a bank account and a first year of operation."
     }
   }
 },
@@ -127,6 +126,75 @@
     "button": "Get in touch"
   }
 },
+  "Story": {
+    "chapters": {
+      "beginning": "Beginning",
+      "mission": "Mission",
+      "experience": "Experience",
+      "approach": "Approach",
+      "base": "Base",
+      "contact": "Contact"
+    },
+    "hint": "Scroll, swipe or use the arrow keys",
+    "opening": {
+      "kicker": "A market-entry studio · Riyadh",
+      "title": "2027: A Founder's Odyssey",
+      "subtitle": "directed by Built in Saudi",
+      "role": "licensing · formation · launch in the Kingdom",
+      "cta": "Begin the journey",
+      "status": "the Kingdom is loading"
+    },
+    "mission": {
+      "title": "What we do",
+      "intro": "A market-entry studio for companies that intend to exist here, not just visit.",
+      "lines": {
+        "objective": {
+          "label": "Objective",
+          "text": "Turn a foreign company into a licensed, operating business in the Kingdom."
+        },
+        "crew": {
+          "label": "Crew",
+          "text": "Founders, agencies and companies that want a real entity, not a slide deck."
+        },
+        "range": {
+          "label": "Range",
+          "text": "Riyadh, Jeddah and Dammam. One team from the first call to the first invoice."
+        }
+      }
+    },
+    "experience": {
+      "title": "The case for the Kingdom",
+      "text": [
+        "Flight time: the largest economy in the region, and a government opening sectors faster than most companies can respond.",
+        "Specialties: full foreign ownership in most sectors, clear corporate tax, no personal income tax on salaries.",
+        "Reach: three continents within a short flight of Riyadh, with logistics and capital close enough to make the Kingdom a base rather than an outpost."
+      ]
+    },
+    "approach": {
+      "title": "From first call to first invoice",
+      "text": "One sequence, one point of contact, no handoffs. You always know which gate you are at and what opens next.",
+      "cta": "Start the route"
+    },
+    "base": {
+      "title": "Mission control",
+      "lines": {
+        "base": { "label": "Base", "text": "Riyadh, Saudi Arabia." },
+        "range": { "label": "Range", "text": "Worldwide, remotely or on the ground." },
+        "mode": { "label": "Mode", "text": "On your own, or embedded in your crew." }
+      },
+      "modulesTitle": "What we run"
+    },
+    "contact": {
+      "title": "Let's work together",
+      "text": [
+        "Whether you are a company entering the Kingdom or a founder with a licence to win, the next step is a conversation, not a proposal.",
+        "Tell us where you want to be in two years, and we will map the route from here to there."
+      ],
+      "email": "Contact by email",
+      "form": "Or use the form",
+      "response": "Replies within one business day · Riyadh time"
+    }
+  },
   "Contact": {
     "badge": "Contact us",
     "titleLine1": "Let's build your",
@@ -168,6 +236,62 @@
           "title": "You get a plan",
           "text": "A written roadmap with steps, fees and approvals, before you commit."
         }
+      }
+    }
+  },
+  "WhySaudi": {
+    "eyebrow": "Why Saudi Arabia",
+    "title": "The case for the Kingdom",
+    "subtitle": "It is not only the size of the market. It is how quickly a company can go from interest to operations here, with the right local partner.",
+    "items": {
+      "ownership": {
+        "title": "100% foreign ownership",
+        "text": "Full ownership is allowed in most sectors, so you keep control of the entity you build."
+      },
+      "tax": {
+        "title": "No personal income tax",
+        "text": "Corporate tax is clear and predictable, with no personal income tax on salaries."
+      },
+      "gateway": {
+        "title": "Three continents, one base",
+        "text": "Riyadh is a short flight from Europe, Asia and Africa, with logistics links that make the Kingdom a regional hub."
+      },
+      "momentum": {
+        "title": "A market in motion",
+        "text": "Giga-projects, privatization and new regulation are creating demand faster than most companies can respond."
+      }
+    },
+    "stats": {
+      "market": { "value": "$1.1tn", "label": "GDP, the largest economy in the region" },
+      "ownership": { "value": "100%", "label": "Foreign ownership allowed in most sectors" },
+      "reach": { "value": "3", "label": "Continents within a short flight" }
+    }
+  },
+  "Approach": {
+    "eyebrow": "How we work",
+    "title": "From first call to first invoice",
+    "subtitle": "One sequence, one point of contact, no handoffs between agencies. You always know which step you are on and what comes next.",
+    "cta": "Start your journey",
+    "steps": {
+      "consult": {
+        "title": "First call",
+        "text": "We map your goals, ownership structure and timeline, then tell you honestly what is possible."
+      },
+      "structure": {
+        "title": "Structure",
+        "text": "We choose the legal form, the activities and the capital that match how you plan to operate."
+      },
+      "license": {
+        "title": "Licensing",
+        "text": "Investment license, commercial registration and the ministry approvals your sector needs."
+      },
+      "launch": {
+        "title": "Launch",
+        "text": "Bank account, office, visas and the first hires, in the order the authorities require."
+      },
+      "operate": {
+        "title": "Operate",
+        "text": "Tax, zakat, renewals and compliance stay with us, so you can focus on the business."
       }
     }
   },
