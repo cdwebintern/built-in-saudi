@@ -79,6 +79,12 @@
   "description": "We are a Saudi market-entry partner helping founders and international companies turn the Kingdom's momentum into a registered, operating business.",
   "primaryCta": "Start your journey",
   "secondaryCta": "Explore services",
+  "chapters": {
+    "opening": "Opening",
+    "story": "Who we are",
+    "values": "Principles",
+    "contact": "Contact"
+  },
   "stats": {
     "launched": { "value": "120+", "label": "Companies launched in the Kingdom" },
     "sectors": { "value": "12", "label": "Sectors served, from tech to industrial" },

@@ -1,173 +1,140 @@
 import { useTranslations } from "next-intl";
-import { Handshake, MapPin, ShieldCheck, Zap } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import AboutStage from "@/components/three/AboutStage";
-import Reveal from "@/components/effects/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
+import CinemaChrome from "@/components/cinema/CinemaChrome";
+import Log from "@/components/cinema/Log";
 
 const STATS = ["launched", "sectors", "approval", "partners"] as const;
+const PRINCIPLES = ["mission", "vision"] as const;
+const VALUES = ["local", "momentum", "transparency", "partnership"] as const;
 
-const VALUES = [
-  { key: "local", Icon: MapPin },
-  { key: "momentum", Icon: Zap },
-  { key: "transparency", Icon: ShieldCheck },
-  { key: "partnership", Icon: Handshake },
-] as const;
-
+// The about route is the same night shoot as the home page: an opening title
+// card over the monument, then logs 01–03 read as mission transmissions.
 export default function About() {
   const t = useTranslations("About");
+  const story = useTranslations("Story");
+
+  const chapters = [
+    { id: "beginning", label: t("chapters.opening") },
+    { id: "story", label: t("chapters.story") },
+    { id: "values", label: t("chapters.values") },
+    { id: "contact", label: t("chapters.contact") },
+  ];
 
   return (
     <>
-      {/* 3D hero */}
-      <section className="relative isolate min-h-[92svh] w-full overflow-hidden bg-background">
-        <AboutStage />
+      <AboutStage />
+      <CinemaChrome
+        chapters={chapters}
+        hint={story("hint")}
+        current="about"
+      />
 
-        <div className="relative z-10 mx-auto flex min-h-[92svh] w-full max-w-6xl items-center px-6 pt-16">
-          <div className="max-w-2xl py-20 text-start">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm text-muted">
-              <span className="size-2 rounded-full bg-glow" />
-              {t("badge")}
-            </span>
+      {/* Opening credits */}
+      <section
+        id="beginning"
+        data-chapter="beginning"
+        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+      >
+        <p className="u-caps text-accent/90">{t("badge")}</p>
 
-            <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-              <span className="block">{t("titleLine1")}</span>
-              <span className="block text-primary">{t("titleLine2")}</span>
-            </h1>
+        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+          <span className="block">{t("titleLine1")}</span>
+          <span className="block">{t("titleLine2")}</span>
+        </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              {t("description")}
-            </p>
+        <p className="mt-7 max-w-[34em] font-body text-base tracking-[0.08em] text-foreground/85 sm:text-xl">
+          {t("description")}
+        </p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-              >
-                {t("primaryCta")}
-              </Link>
-              <Link
-                href="/#mission"
-                className="inline-flex items-center justify-center rounded-lg border border-border bg-surface/80 px-6 py-3 font-medium text-foreground transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-              >
-                {t("secondaryCta")}
-              </Link>
-            </div>
-          </div>
+        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+          <Link href="/contact" className="bracket-btn">
+            {t("primaryCta")}
+          </Link>
+          <Link
+            href="/#base"
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {t("secondaryCta")}
+          </Link>
         </div>
       </section>
 
-      {/* Numbers */}
-      <section className="relative z-10 w-full border-y border-border bg-surface">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-px bg-border sm:grid-cols-4">
-          {STATS.map((key, i) => (
-            <Reveal key={key} delay={i * 0.08} className="bg-surface">
-              <div className="px-6 py-10 text-start">
-                <p className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  {t(`stats.${key}.value`)}
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {t(`stats.${key}.label`)}
-                </p>
-              </div>
-            </Reveal>
+      {/* Log 01 — who we are, plus the numbers as a readout */}
+      <Log id="story" index={1} count={3} title={t("story.title")}>
+        <div className="log-copy log-copy--caret">
+          <p>{t("story.text")}</p>
+        </div>
+
+        <dl className="mt-6 border-t border-border/70">
+          {PRINCIPLES.map((key) => (
+            <div
+              key={key}
+              className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[7rem_1fr] sm:gap-5"
+            >
+              <dt className="u-caps pt-1 text-accent/90">
+                {t(`story.${key}.title`)}
+              </dt>
+              <dd className="text-[13px] leading-relaxed text-muted sm:text-sm">
+                {t(`story.${key}.text`)}
+              </dd>
+            </div>
           ))}
-        </div>
-      </section>
+        </dl>
 
-      {/* Who we are */}
-      <section className="relative z-10 w-full bg-background py-24">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <p className="text-sm font-medium uppercase tracking-widest text-accent">
-              {t("story.eyebrow")}
-            </p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t("story.title")}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              {t("story.text")}
-            </p>
-          </Reveal>
+        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-4">
+          {STATS.map((key) => (
+            <div key={key} className="bg-background/40 px-4 py-5 backdrop-blur-sm">
+              <dd className="font-display text-2xl leading-none text-foreground sm:text-3xl">
+                {t(`stats.${key}.value`)}
+              </dd>
+              <dt className="u-caps mt-3 text-[9px] leading-relaxed text-muted">
+                {t(`stats.${key}.label`)}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </Log>
 
-          <div className="grid gap-6">
-            {(["mission", "vision"] as const).map((key, i) => (
-              <Reveal key={key} delay={i * 0.12} className="h-full">
-                <TiltCard>
-                  <h3 className="text-xl font-semibold text-foreground [transform:translateZ(35px)]">
-                    {t(`story.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 leading-relaxed text-muted [transform:translateZ(20px)]">
-                    {t(`story.${key}.text`)}
-                  </p>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="relative z-10 w-full bg-background pb-24">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="max-w-2xl text-start">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
-                {t("values.eyebrow")}
+      {/* Log 02 — the principles, printed as a manifest */}
+      <Log id="values" index={2} count={3} title={t("values.title")}>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {VALUES.map((key, i) => (
+            <li key={key} className="border-t border-border/50 pt-3">
+              <p className="flex gap-3 text-sm">
+                <span className="u-caps pt-0.5 text-glow/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {t(`values.items.${key}.title`)}
+                </span>
               </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("values.title")}
-              </h2>
-            </div>
-          </Reveal>
+              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+                {t(`values.items.${key}.text`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Log>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map(({ key, Icon }, i) => (
-              <Reveal key={key} delay={i * 0.1} className="h-full">
-                <TiltCard>
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
-                    <Icon className="size-6" aria-hidden />
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground [transform:translateZ(35px)]">
-                    {t(`values.items.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted [transform:translateZ(20px)]">
-                    {t(`values.items.${key}.text`)}
-                  </p>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
+      {/* Log 03 — the handover */}
+      <Log id="contact" index={3} count={3} title={t("cta.title")} align="center">
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+          <p>{t("cta.text")}</p>
         </div>
-      </section>
 
-      {/* Closing call to action */}
-      <section className="relative z-10 w-full bg-background pb-24">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-start sm:px-12">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -end-20 -top-24 size-72 rounded-full bg-primary/15 blur-3xl"
-              />
-              <div className="relative max-w-2xl">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  {t("cta.title")}
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-muted">
-                  {t("cta.text")}
-                </p>
-                <Link
-                  href="/contact"
-                  className="mt-8 inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-                >
-                  {t("cta.button")}
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+        <div className="mt-10 flex flex-col items-center gap-5">
+          <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
+            {t("cta.button")}
+          </Link>
+          <a
+            href="mailto:hello@builtinsaudi.com"
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            hello@builtinsaudi.com
+          </a>
         </div>
-      </section>
+      </Log>
     </>
   );
 }
