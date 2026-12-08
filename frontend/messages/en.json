@@ -206,6 +206,11 @@
     "titleLine1": "Let's build your",
     "titleLine2": "business in the Kingdom",
     "description": "Tell us about your plans and we will come back with a clear next step, a timeline and an honest view of what it takes.",
+    "chapters": {
+      "opening": "Contact",
+      "form": "Enquiry",
+      "next": "Next steps"
+    },
     "details": {
       "email": { "label": "Email", "value": "hello@builtinsaudi.com" },
       "office": { "label": "Office", "value": "Riyadh, Saudi Arabia" },

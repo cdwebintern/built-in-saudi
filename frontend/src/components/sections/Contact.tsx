@@ -1,124 +1,122 @@
 import { useTranslations } from "next-intl";
-import { Clock, Mail, MapPin } from "lucide-react";
-import Reveal from "@/components/effects/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
+import Backdrop from "@/components/cinema/Backdrop";
+import CinemaChrome from "@/components/cinema/CinemaChrome";
+import Log from "@/components/cinema/Log";
 import ContactForm from "@/components/sections/ContactForm";
 
 // Change this to the address that should receive enquiries
 const CONTACT_EMAIL = "hello@builtinsaudi.com";
 
+const DETAILS = ["email", "office", "response"] as const;
 const STEPS = ["reply", "call", "plan"] as const;
 
+// The contact route stays inside the home page's night shoot: an opening title
+// card, a contact readout, then the enquiry and what-happens-next logs.
 export default function Contact() {
   const t = useTranslations("Contact");
+  const story = useTranslations("Story");
 
-  const details = [
-    { key: "email", Icon: Mail, href: `mailto:${CONTACT_EMAIL}` },
-    { key: "office", Icon: MapPin, href: null },
-    { key: "response", Icon: Clock, href: null },
-  ] as const;
+  const chapters = [
+    { id: "beginning", label: t("chapters.opening") },
+    { id: "form", label: t("chapters.form") },
+    { id: "next", label: t("chapters.next") },
+  ];
 
   return (
     <>
-      {/* Intro + ways to reach us */}
-      <section className="relative w-full overflow-hidden bg-background pb-20 pt-28">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 inset-e-0 size-112 rounded-full bg-primary/10 blur-3xl"
-        />
-        <div className="relative mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="max-w-3xl text-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm text-muted">
-                <span className="size-2 rounded-full bg-glow" />
-                {t("badge")}
+      {/* Fixed dusk landscape, same backdrop as the home stage */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-background"
+      >
+        <Backdrop />
+        <div className="absolute inset-0 bg-background/25 lg:bg-transparent lg:bg-linear-to-r lg:from-background/60 lg:via-background/15 lg:to-transparent" />
+      </div>
+
+      <CinemaChrome
+        chapters={chapters}
+        hint={story("hint")}
+        current="contact"
+      />
+
+      {/* Opening credits */}
+      <section
+        id="beginning"
+        data-chapter="beginning"
+        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+      >
+        <p className="u-caps text-accent/90">{t("badge")}</p>
+
+        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+          <span className="block">{t("titleLine1")}</span>
+          <span className="block">{t("titleLine2")}</span>
+        </h1>
+
+        <p className="mt-7 max-w-[34em] font-body text-base tracking-[0.08em] text-foreground/85 sm:text-xl">
+          {t("description")}
+        </p>
+      </section>
+
+      {/* Ways to reach us, read as a data strip */}
+      <section className="relative z-10 w-full border-y border-border/70 bg-background/40 backdrop-blur-sm">
+        <dl className="mx-auto grid w-full max-w-6xl gap-px bg-border/40 sm:grid-cols-3">
+          {DETAILS.map((key) => (
+            <div key={key} className="bg-background/40 px-6 py-6">
+              <dt className="u-caps text-accent/90">
+                {t(`details.${key}.label`)}
+              </dt>
+              <dd className="mt-2 font-body text-sm text-foreground">
+                {key === "email" ? (
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="cine-underline"
+                  >
+                    {t(`details.${key}.value`)}
+                  </a>
+                ) : (
+                  t(`details.${key}.value`)
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Log 01 — the enquiry */}
+      <Log id="form" index={1} count={2} title={t("form.title")}>
+        <div className="border border-border/70 bg-background/40 p-5 backdrop-blur-sm sm:p-7">
+          <p className="u-caps mb-6 text-accent/90">{t("form.eyebrow")}</p>
+          <ContactForm email={CONTACT_EMAIL} />
+        </div>
+      </Log>
+
+      {/* Log 02 — what happens next */}
+      <Log id="next" index={2} count={2} title={t("next.title")}>
+        <ol className="mt-6 border-t border-border/70">
+          {STEPS.map((key, i) => (
+            <li
+              key={key}
+              className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[3.5rem_1fr] sm:gap-5"
+            >
+              <span className="u-caps pt-1 text-glow/60">
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                <span className="block">{t("titleLine1")}</span>
-                <span className="block text-primary">{t("titleLine2")}</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                {t("description")}
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-3">
-            {details.map(({ key, Icon, href }, i) => (
-              <Reveal key={key} delay={i * 0.1} className="h-full">
-                <TiltCard>
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary transform-[translateZ(50px)] dark:text-glow">
-                    <Icon className="size-6" aria-hidden />
-                  </div>
-                  <p className="mt-5 text-sm uppercase tracking-widest text-muted transform-[translateZ(20px)]">
-                    {t(`details.${key}.label`)}
-                  </p>
-                  {href ? (
-                    <a
-                      href={href}
-                      className="mt-2 inline-block font-semibold text-foreground underline-offset-4 transition hover:text-primary hover:underline transform-[translateZ(35px)]"
-                    >
-                      {t(`details.${key}.value`)}
-                    </a>
-                  ) : (
-                    <p className="mt-2 font-semibold text-foreground transform-[translateZ(35px)]">
-                      {t(`details.${key}.value`)}
-                    </p>
-                  )}
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Form + what happens next */}
-      <section className="relative w-full bg-background pb-24">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <Reveal>
-            <div className="rounded-3xl border border-border bg-surface p-6 sm:p-8">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
-                {t("form.eyebrow")}
-              </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {t("form.title")}
-              </h2>
-              <div className="mt-8">
-                <ContactForm email={CONTACT_EMAIL} />
+              <div>
+                <h3 className="font-body text-[15px] font-medium tracking-wide text-foreground">
+                  {t(`next.steps.${key}.title`)}
+                </h3>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+                  {t(`next.steps.${key}.text`)}
+                </p>
               </div>
-            </div>
-          </Reveal>
+            </li>
+          ))}
+        </ol>
 
-          <Reveal delay={0.12}>
-            <div className="lg:sticky lg:top-24">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
-                {t("next.eyebrow")}
-              </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                {t("next.title")}
-              </h2>
-
-              <ol className="mt-8 space-y-6">
-                {STEPS.map((key, i) => (
-                  <li key={key} className="flex gap-4">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-sm font-semibold text-primary">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <h3 className="font-semibold text-foreground">
-                        {t(`next.steps.${key}.title`)}
-                      </h3>
-                      <p className="mt-1 leading-relaxed text-muted">
-                        {t(`next.steps.${key}.text`)}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+        <p className="u-caps mt-6 text-[9px] text-foreground/45">
+          {t("details.response.value")}
+        </p>
+      </Log>
     </>
   );
 }

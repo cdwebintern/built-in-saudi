@@ -12,7 +12,9 @@ export default function ContactPage({
   setRequestLocale(locale);
 
   return (
-    <main>
+    // `data-cinema` matches the home page: night palette, no site bar, and the
+    // fixed chrome rendered inside contact.
+    <main data-cinema className="cinema relative min-h-svh">
       <Contact />
     </main>
   );
