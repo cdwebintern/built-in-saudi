@@ -23,7 +23,7 @@ export default function CinemaChrome({
   chapters?: Chapter[];
   hint?: string;
   /** Page the chrome sits on; its own link is left out of the bottom rail. */
-  current?: "home" | "about" | "career";
+  current?: "home" | "about" | "career" | "contact";
 } = {}) {
   const t = useTranslations("Story");
   const tHeader = useTranslations("Header");
@@ -35,20 +35,26 @@ export default function CinemaChrome({
     }));
 
   const links: { href: "/" | "/about" | "/career"; label: string }[] =
-    current === "about"
+    current === "home"
       ? [
-          { href: "/", label: tHeader("home") },
+          { href: "/about", label: tHeader("about") },
           { href: "/career", label: tHeader("career") },
         ]
-      : current === "career"
+      : current === "about"
         ? [
             { href: "/", label: tHeader("home") },
-            { href: "/about", label: tHeader("about") },
-          ]
-        : [
-            { href: "/about", label: tHeader("about") },
             { href: "/career", label: tHeader("career") },
-          ];
+          ]
+        : current === "career"
+          ? [
+              { href: "/", label: tHeader("home") },
+              { href: "/about", label: tHeader("about") },
+            ]
+          : [
+              { href: "/", label: tHeader("home") },
+              { href: "/about", label: tHeader("about") },
+              { href: "/career", label: tHeader("career") },
+            ];
 
   return (
     <>
@@ -61,11 +67,13 @@ export default function CinemaChrome({
         </span>
       </HomeLink>
 
-      <div className="fixed end-4 top-4 z-50 sm:end-6 sm:top-5">
-        <Link href="/contact" className="bracket-btn px-4 py-2.5 text-[10px]">
-          {tHeader("contact")}
-        </Link>
-      </div>
+      {current !== "contact" && (
+        <div className="fixed end-4 top-4 z-50 sm:end-6 sm:top-5">
+          <Link href="/contact" className="bracket-btn px-4 py-2.5 text-[10px]">
+            {tHeader("contact")}
+          </Link>
+        </div>
+      )}
 
       <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
 
