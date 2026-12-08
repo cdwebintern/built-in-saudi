@@ -21,7 +21,6 @@ import {
   type SpriteMaterial,
 } from "three";
 import { scroll } from "./scrollState";
-import ScrollSetPieces from "./ScrollSetPieces";
 import { landCells } from "./landMask";
 import { SAUDI_CITIES, saudiMapPositions, toMap } from "./saudiGeo";
 
@@ -281,37 +280,70 @@ function CameraRig() {
   return null;
 }
 
-// Bright marker on the globe's Saudi position, hidden once the map takes over
+// Bright marker on the globe's Saudi position. It is scrubbed by the same
+// morph value as the globe, so it dissolves over the first ~40% of the
+// transition and comes back when the scroll reverses.
 function KingdomBeacon({ morph }: { morph: RefObject<number> }) {
   const group = useRef<Group>(null);
+  const glow = useRef<Group>(null);
+  const pinMat = useRef<MeshBasicMaterial>(null);
+  const glowMat = useRef<MeshBasicMaterial>(null);
   const position = useMemo(() => onGlobe(45, 24, GLOBE_RADIUS + 0.02), []);
 
   useFrame((state) => {
     const g = group.current;
     if (!g) return;
-    const fade = 1 - Math.min(1, morph.current);
-    g.visible = fade > 0.02;
-    const pulse = 1 + Math.sin(state.clock.elapsedTime * 2.4) * 0.18;
-    g.scale.setScalar(pulse * (0.4 + fade * 0.6));
+
+    // Remap the first 40% of the morph range to 0-1, eased in and out, so the
+    // pointer is gone well before the map finishes forming.
+    const dissolve = MathUtils.smoothstep(morph.current, 0.02, 0.42);
+    const fade = 1 - dissolve;
+
+    // Once fully dissolved, skip drawing so the additive glow cannot flicker
+    // or z-fight with the map; scrolling back up brings it straight back.
+    g.visible = fade > 0.002;
+    if (!g.visible) {
+      if (pinMat.current) pinMat.current.opacity = 0;
+      if (glowMat.current) glowMat.current.opacity = 0;
+      return;
+    }
+
+    const pulse = 1 + Math.sin(state.clock.elapsedTime * 2.4) * 0.18 * fade;
+    g.scale.setScalar(pulse * fade);
+
+    if (pinMat.current) pinMat.current.opacity = fade;
+    if (glowMat.current) glowMat.current.opacity = 0.22 * fade;
+    // The glow expands as it fades, dissolving into the forming map
+    if (glow.current) glow.current.scale.setScalar(1 + dissolve * 0.9);
   });
 
   return (
     <group ref={group} position={position}>
       <mesh>
         <sphereGeometry args={[0.075, 16, 16]} />
-        <meshBasicMaterial color="#E8C77A" toneMapped={false} />
-      </mesh>
-      <mesh>
-        <sphereGeometry args={[0.2, 16, 16]} />
         <meshBasicMaterial
+          ref={pinMat}
           color="#E8C77A"
           transparent
-          opacity={0.22}
-          blending={AdditiveBlending}
+          opacity={1}
           depthWrite={false}
           toneMapped={false}
         />
       </mesh>
+      <group ref={glow}>
+        <mesh>
+          <sphereGeometry args={[0.2, 16, 16]} />
+          <meshBasicMaterial
+            ref={glowMat}
+            color="#E8C77A"
+            transparent
+            opacity={0.22}
+            blending={AdditiveBlending}
+            depthWrite={false}
+            toneMapped={false}
+          />
+        </mesh>
+      </group>
     </group>
   );
 }
@@ -533,7 +565,6 @@ function Planet() {
 
       <KingdomBeacon morph={morph} />
       <KingdomCities morph={morph} />
-      <ScrollSetPieces />
     </group>
   );
 }
