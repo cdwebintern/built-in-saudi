@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
-import ChapterNav from "./ChapterNav";
+import ChapterNav, { type Chapter } from "./ChapterNav";
 import Cursor from "./Cursor";
 import { CHAPTER_KEYS } from "./chapters";
 
@@ -12,15 +12,43 @@ async function Copyright() {
   return <>{new Date().getFullYear()}</>;
 }
 
-// Fixed furniture for the home page: it replaces the site bar entirely, so
+// Fixed furniture for the cinema routes: it replaces the site bar entirely, so
 // navigation lives in the brand, the arc and the bottom rail.
-export default function CinemaChrome() {
+export default function CinemaChrome({
+  chapters: chapterLinks,
+  hint,
+  current = "home",
+}: {
+  /** Scene arc for this page. Defaults to the home page's chapters. */
+  chapters?: Chapter[];
+  hint?: string;
+  /** Page the chrome sits on; its own link is left out of the bottom rail. */
+  current?: "home" | "about" | "career";
+} = {}) {
   const t = useTranslations("Story");
   const tHeader = useTranslations("Header");
-  const chapters = CHAPTER_KEYS.map((key) => ({
-    id: key,
-    label: t(`chapters.${key}`),
-  }));
+  const chapters =
+    chapterLinks ??
+    CHAPTER_KEYS.map((key) => ({
+      id: key,
+      label: t(`chapters.${key}`),
+    }));
+
+  const links: { href: "/" | "/about" | "/career"; label: string }[] =
+    current === "about"
+      ? [
+          { href: "/", label: tHeader("home") },
+          { href: "/career", label: tHeader("career") },
+        ]
+      : current === "career"
+        ? [
+            { href: "/", label: tHeader("home") },
+            { href: "/about", label: tHeader("about") },
+          ]
+        : [
+            { href: "/about", label: tHeader("about") },
+            { href: "/career", label: tHeader("career") },
+          ];
 
   return (
     <>
@@ -39,7 +67,7 @@ export default function CinemaChrome() {
         </Link>
       </div>
 
-      <ChapterNav chapters={chapters} hint={t("hint")} />
+      <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
 
       <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
         <p className="u-caps pointer-events-auto text-[9px] text-foreground/45 sm:text-[10px]">
@@ -50,12 +78,11 @@ export default function CinemaChrome() {
           <a href="mailto:hello@builtinsaudi.com" className="cine-underline">
             Email
           </a>
-          <Link href="/about" className="cine-underline">
-            {tHeader("about")}
-          </Link>
-          <Link href="/career" className="cine-underline">
-            {tHeader("career")}
-          </Link>
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="cine-underline">
+              {link.label}
+            </Link>
+          ))}
         </div>
       </div>
 
