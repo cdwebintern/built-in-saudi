@@ -314,6 +314,13 @@
     "primaryCta": "See open roles",
     "secondaryCta": "Send us your CV",
     "generalApplicationSubject": "Speculative application",
+    "chapters": {
+      "opening": "Intro",
+      "why": "Why join",
+      "roles": "Open roles",
+      "process": "Hiring",
+      "apply": "Apply"
+    },
     "why": {
       "eyebrow": "Why join us",
       "title": "A small team with a wide view",

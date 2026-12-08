@@ -12,7 +12,9 @@ export default function CareerPage({
   setRequestLocale(locale);
 
   return (
-    <main>
+    // `data-cinema` matches the home page: night palette, no site bar, and the
+    // fixed chrome rendered inside career.
+    <main data-cinema className="cinema relative min-h-svh">
       <Career />
     </main>
   );

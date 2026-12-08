@@ -1,18 +1,13 @@
 import { useTranslations } from "next-intl";
-import { ArrowUpRight, Building2, Clock, MapPin, ShieldCheck, Users, Zap } from "lucide-react";
-import Reveal from "@/components/effects/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
+import Backdrop from "@/components/cinema/Backdrop";
+import CinemaChrome from "@/components/cinema/CinemaChrome";
+import Log from "@/components/cinema/Log";
 
 // Applications go to a shared inbox because the site has no backend or ATS.
 // When hiring volume grows, replace the mailto links with a real application flow.
 const CAREERS_EMAIL = "careers@builtinsaudi.com";
 
-const PERKS = [
-  { key: "impact", Icon: Zap },
-  { key: "ownership", Icon: Users },
-  { key: "standards", Icon: ShieldCheck },
-  { key: "growth", Icon: Building2 },
-] as const;
+const PERKS = ["impact", "ownership", "standards", "growth"] as const;
 
 // Single source of truth for the listing: add a role here and its copy under
 // Career.roles in the message files.
@@ -24,212 +19,174 @@ function applyHref(subject: string) {
   return `mailto:${CAREERS_EMAIL}?subject=${encodeURIComponent(subject)}`;
 }
 
+// The career route follows the same night shoot as the rest of the site: an
+// opening title card over the dusk landscape, then logs 01–04.
 export default function Career() {
   const t = useTranslations("Career");
+  const story = useTranslations("Story");
+
+  const chapters = [
+    { id: "beginning", label: t("chapters.opening") },
+    { id: "why", label: t("chapters.why") },
+    { id: "roles", label: t("chapters.roles") },
+    { id: "process", label: t("chapters.process") },
+    { id: "apply", label: t("chapters.apply") },
+  ];
 
   return (
     <>
-      {/* Intro */}
-      <section className="relative w-full overflow-hidden bg-background pb-20 pt-28">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 end-0 size-[28rem] rounded-full bg-primary/10 blur-3xl"
-        />
-        <div className="relative mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="max-w-3xl text-start">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm text-muted">
-                <span className="size-2 rounded-full bg-glow" />
-                {t("badge")}
-              </span>
-              <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                <span className="block">{t("titleLine1")}</span>
-                <span className="block text-primary">{t("titleLine2")}</span>
-              </h1>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-                {t("description")}
-              </p>
-
-              <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a
-                  href="#roles"
-                  className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-                >
-                  {t("primaryCta")}
-                </a>
-                <a
-                  href={applyHref(t("generalApplicationSubject"))}
-                  className="inline-flex items-center justify-center rounded-lg border border-border bg-surface/80 px-6 py-3 font-medium text-foreground transition hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-                >
-                  {t("secondaryCta")}
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Why join */}
-      <section className="relative z-10 w-full bg-background pb-24">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="max-w-2xl text-start">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
-                {t("why.eyebrow")}
-              </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("why.title")}
-              </h2>
-            </div>
-          </Reveal>
-
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {PERKS.map(({ key, Icon }, i) => (
-              <Reveal key={key} delay={i * 0.1} className="h-full">
-                <TiltCard>
-                  <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary [transform:translateZ(50px)] dark:text-glow">
-                    <Icon className="size-6" aria-hidden />
-                  </div>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground [transform:translateZ(35px)]">
-                    {t(`why.items.${key}.title`)}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted [transform:translateZ(20px)]">
-                    {t(`why.items.${key}.text`)}
-                  </p>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Open roles */}
-      <section
-        id="roles"
-        className="relative z-10 w-full scroll-mt-20 border-y border-border bg-surface py-24"
+      {/* Fixed dusk landscape, same backdrop as the home stage */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-background"
       >
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="max-w-2xl text-start">
-              <p className="text-sm font-medium uppercase tracking-widest text-accent">
-                {t("roles.eyebrow")}
-              </p>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                {t("roles.title")}
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-muted">
-                {t("roles.subtitle")}
-              </p>
-            </div>
-          </Reveal>
+        <Backdrop />
+        <div className="absolute inset-0 bg-background/25 lg:bg-transparent lg:bg-linear-to-r lg:from-background/60 lg:via-background/15 lg:to-transparent" />
+      </div>
 
-          <ul className="mt-12 grid gap-4">
-            {ROLES.map((key, i) => (
-              <Reveal key={key} delay={i * 0.08}>
-                <a
-                  href={applyHref(
-                    `${t("roles.applySubject")}: ${t(`roles.items.${key}.title`)}`,
-                  )}
-                  className="group flex flex-col gap-4 rounded-2xl border border-border bg-background p-6 transition hover:border-primary/60 hover:bg-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="text-start">
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {t(`roles.items.${key}.title`)}
-                    </h3>
-                    <p className="mt-1 max-w-2xl leading-relaxed text-muted">
-                      {t(`roles.items.${key}.summary`)}
-                    </p>
-                    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Building2 className="size-4" aria-hidden />
-                        {t(`roles.items.${key}.team`)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="size-4" aria-hidden />
-                        {t(`roles.items.${key}.location`)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Clock className="size-4" aria-hidden />
-                        {t(`roles.items.${key}.type`)}
-                      </span>
-                    </div>
-                  </div>
+      <CinemaChrome
+        chapters={chapters}
+        hint={story("hint")}
+        current="career"
+      />
 
-                  <span className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground transition group-hover:border-primary/60 group-hover:text-primary sm:self-center">
-                    {t("roles.applyCta")}
-                    <ArrowUpRight className="size-4" aria-hidden />
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </ul>
+      {/* Opening credits */}
+      <section
+        id="beginning"
+        data-chapter="beginning"
+        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+      >
+        <p className="u-caps text-accent/90">{t("badge")}</p>
+
+        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+          <span className="block">{t("titleLine1")}</span>
+          <span className="block">{t("titleLine2")}</span>
+        </h1>
+
+        <p className="mt-7 max-w-[34em] font-body text-base tracking-[0.08em] text-foreground/85 sm:text-xl">
+          {t("description")}
+        </p>
+
+        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+          <a href="#roles" className="bracket-btn">
+            {t("primaryCta")}
+          </a>
+          <a
+            href={applyHref(t("generalApplicationSubject"))}
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {t("secondaryCta")}
+          </a>
         </div>
       </section>
 
-      {/* Hiring process */}
-      <section className="relative z-10 w-full bg-background py-24">
-        <div className="mx-auto grid w-full max-w-6xl gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <p className="text-sm font-medium uppercase tracking-widest text-accent">
-              {t("process.eyebrow")}
-            </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t("process.title")}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              {t("process.text")}
-            </p>
-          </Reveal>
+      {/* Log 01 — why join, printed as a manifest */}
+      <Log id="why" index={1} count={4} title={t("why.title")}>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {PERKS.map((key, i) => (
+            <li key={key} className="border-t border-border/50 pt-3">
+              <p className="flex gap-3 text-sm">
+                <span className="u-caps pt-0.5 text-glow/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {t(`why.items.${key}.title`)}
+                </span>
+              </p>
+              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+                {t(`why.items.${key}.text`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Log>
 
-          <Reveal delay={0.12}>
-            <ol className="space-y-6">
-              {STEPS.map((key, i) => (
-                <li key={key} className="flex gap-4">
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-sm font-semibold text-primary">
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-semibold text-foreground">
-                      {t(`process.steps.${key}.title`)}
-                    </h3>
-                    <p className="mt-1 leading-relaxed text-muted">
-                      {t(`process.steps.${key}.text`)}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
+      {/* Log 02 — open roles */}
+      <Log id="roles" index={2} count={4} title={t("roles.title")}>
+        <div className="log-copy">
+          <p>{t("roles.subtitle")}</p>
         </div>
-      </section>
 
-      {/* Closing call to action */}
-      <section className="relative z-10 w-full bg-background pb-24">
-        <div className="mx-auto w-full max-w-6xl px-6">
-          <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-surface px-6 py-16 text-start sm:px-12">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute -end-20 -top-24 size-72 rounded-full bg-primary/15 blur-3xl"
-              />
-              <div className="relative max-w-2xl">
-                <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                  {t("cta.title")}
-                </h2>
-                <p className="mt-4 text-lg leading-relaxed text-muted">
-                  {t("cta.text")}
+        <ul className="mt-6 border-t border-border/70">
+          {ROLES.map((key) => (
+            <li key={key} className="border-b border-border/50">
+              <a
+                href={applyHref(
+                  `${t("roles.applySubject")}: ${t(`roles.items.${key}.title`)}`,
+                )}
+                className="group grid gap-2 py-4 transition-colors hover:text-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="font-body text-[15px] font-medium tracking-wide text-foreground transition-colors group-hover:text-glow">
+                    {t(`roles.items.${key}.title`)}
+                  </h3>
+                  <span className="u-caps text-[9px] text-glow/70 transition-colors group-hover:text-glow">
+                    {t("roles.applyCta")} →
+                  </span>
+                </div>
+                <p className="max-w-[34em] text-[13px] leading-relaxed text-muted">
+                  {t(`roles.items.${key}.summary`)}
                 </p>
-                <a
-                  href={applyHref(t("generalApplicationSubject"))}
-                  className="mt-8 inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-                >
-                  {t("cta.button")}
-                </a>
-              </div>
-            </div>
-          </Reveal>
+                <p className="u-caps text-[9px] text-foreground/45">
+                  {t(`roles.items.${key}.team`)} ·{" "}
+                  {t(`roles.items.${key}.location`)} ·{" "}
+                  {t(`roles.items.${key}.type`)}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Log>
+
+      {/* Log 03 — how we hire */}
+      <Log id="process" index={3} count={4} title={t("process.title")}>
+        <div className="log-copy log-copy--caret">
+          <p>{t("process.text")}</p>
         </div>
-      </section>
+
+        <ol className="mt-6 border-t border-border/70">
+          {STEPS.map((key, i) => (
+            <li
+              key={key}
+              className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[3.5rem_1fr] sm:gap-5"
+            >
+              <span className="u-caps pt-1 text-glow/60">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="font-body text-[15px] font-medium tracking-wide text-foreground">
+                  {t(`process.steps.${key}.title`)}
+                </h3>
+                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
+                  {t(`process.steps.${key}.text`)}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Log>
+
+      {/* Log 04 — the handover */}
+      <Log id="apply" index={4} count={4} title={t("cta.title")} align="center">
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+          <p>{t("cta.text")}</p>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-5">
+          <a
+            href={applyHref(t("generalApplicationSubject"))}
+            className="bracket-btn px-6 py-3.5 text-[10px]"
+          >
+            {t("cta.button")}
+          </a>
+          <a
+            href={`mailto:${CAREERS_EMAIL}`}
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {CAREERS_EMAIL}
+          </a>
+        </div>
+      </Log>
     </>
   );
 }
