@@ -1,6 +1,6 @@
 # Built in Saudi
 
-Marketing site for Built in Saudi, built as a cinematic, scroll-driven experience: a fixed 3D landscape sits behind the page while content arrives as a sequence of "logs".
+Marketing site for Built in Saudi, built as a cinematic, scroll-driven experience
 
 ## Stack
 
@@ -58,24 +58,5 @@ src/
   i18n/                next-intl routing and request config
 ```
 
-## The Cinema Design System
 
-Pages opt into the night look by putting `data-cinema` and `cinema` on their `<main>` element. That switches to the night palette, hides the regular site header/footer, and enables the film cursor and grain overlays.
 
-Shared building blocks:
-
-- `src/components/cinema/Backdrop.tsx` — the dusk landscape used behind the content
-- `src/components/cinema/CinemaChrome.tsx` — brand, contact button, chapter arc nav and bottom rail; takes `chapters`, `hint` and `current` so each page can supply its own journey
-- `src/components/cinema/Log.tsx` — one chapter panel; pass an `id`, 1-based `index`, `title` and the page's total `count`
-- `src/components/three/EarthStage.tsx` / `AboutStage.tsx` — page-wide 3D backgrounds; Career and Contact use the shared Backdrop directly
-- CSS utilities in `globals.css`: `cinema-title`, `u-caps`, `log-copy`, `holo`, `bracket-btn`, `cine-underline`
-
-Pages are built from an opening title card followed by logs, for example `src/components/sections/Contact.tsx`.
-
-## Internationalization
-
-Copy is read with `useTranslations` from `messages/<locale>.json`. Routing is configured in `src/i18n/routing.ts`; only `en` is enabled today, while `messages/ar.json` is kept in sync for when Arabic is turned on. To add a locale, add it to `routing.locales` and provide the matching message file.
-
-## Commit Style
-
-Commits are short, single-line, and use a conventional prefix such as `feat:` or `fix:`.
