@@ -4,8 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 const FIELD =
-  "w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted/60 transition focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow";
-const LABEL = "mb-2 block text-sm font-medium text-foreground";
+  "w-full border border-border/70 bg-background/40 px-4 py-3 font-body text-sm text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70";
+const LABEL = "u-caps mb-2 block text-[9px] text-muted";
 
 export default function ContactForm({ email }: { email: string }) {
   const t = useTranslations("Contact.form");
@@ -98,13 +98,10 @@ export default function ContactForm({ email }: { email: string }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-4">
-        <button
-          type="submit"
-          className="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 font-medium text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-glow"
-        >
+        <button type="submit" className="bracket-btn px-6 py-3.5 text-[10px]">
           {t("submit")}
         </button>
-        <p className="text-sm text-muted">{t("hint")}</p>
+        <p className="u-caps text-[9px] leading-relaxed text-muted">{t("hint")}</p>
       </div>
 
       <p aria-live="polite" className="min-h-5 text-sm text-muted">
