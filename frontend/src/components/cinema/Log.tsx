@@ -8,6 +8,7 @@ export default function Log({
   index,
   title,
   align = "left",
+  count = LOG_COUNT,
   children,
   className = "",
 }: {
@@ -16,6 +17,8 @@ export default function Log({
   index: number;
   title: string;
   align?: "left" | "center";
+  /** Total logs on this page. Defaults to the home page's journey length. */
+  count?: number;
   children: ReactNode;
   className?: string;
 }) {
@@ -42,7 +45,7 @@ export default function Log({
             />
           )}
           <p className={`log-header ${centered ? "justify-center" : ""}`}>
-            Log {String(index).padStart(2, "0")} / {String(LOG_COUNT).padStart(2, "0")}
+            Log {String(index).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
           <h2 className={`log-title mt-3 ${centered ? "text-balance" : ""}`}>{title}</h2>
           <div className="mt-5">{children}</div>
