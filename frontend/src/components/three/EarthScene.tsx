@@ -23,6 +23,8 @@ import {
 import { scroll } from "./scrollState";
 import { landCells } from "./landMask";
 import { SAUDI_CITIES, saudiMapPositions, toMap } from "./saudiGeo";
+import { gccMapPositions } from "./gccGeo";
+import { towerPositions } from "./towerForm";
 
 const DEG = Math.PI / 180;
 const GLOBE_RADIUS = 2.2;
@@ -47,6 +49,12 @@ const DAY = {
   // Pale sand body: the daylight planet has to sit on a cream sky, so it is
   // the dots and the rim that draw it, not a dark occluder.
   surface: new Color("#E9E1CB"),
+  // The GCC act gets its own colour, so the peninsula reads as a different
+  // territory from the gold Kingdom map it grew out of.
+  gcc: new Color("#1E7A5E"),
+  // The tower runs on its own colour, so the third act still reads as a new
+  // form even while the last of the map is dissolving.
+  build: new Color("#B4552A"),
 };
 const NIGHT = {
   globe: new Color("#3DDC97"),
@@ -54,6 +62,8 @@ const NIGHT = {
   hot: new Color("#FFF3C4"),
   atmosphere: new Color("#3DDC97"),
   surface: new Color("#04100C"),
+  gcc: new Color("#5CE3B4"),
+  build: new Color("#FF9E63"),
 };
 
 // Seeded PRNG: the coastline layout must be identical on every mount
@@ -114,11 +124,20 @@ const SHOTS = [
   { at: 0, pos: new Vector3(0, 0.6, 11), look: new Vector3(0, 0.1, 0) },
   { at: 0.1, pos: new Vector3(1.0, 1.2, 10.2), look: new Vector3(1.4, 0.3, 0) },
   { at: 0.198, pos: new Vector3(4.2, 1.4, 8.6), look: new Vector3(1.6, 0.1, 0) },
-  { at: 0.397, pos: new Vector3(2.5, 1.1, 6.4), look: new Vector3(2.5, 0.1, 0) },
-  { at: 0.595, pos: new Vector3(3.4, -0.4, 8.5), look: new Vector3(1.1, 0.05, 0) },
-  { at: 0.794, pos: new Vector3(-0.9, 1.4, 9.4), look: new Vector3(1.4, 0, 0) },
-  { at: 0.9, pos: new Vector3(1.2, 0.3, 6.8), look: new Vector3(2.3, 0.15, 0) },
-  { at: 1, pos: new Vector3(2.3, 0.7, 4.6), look: new Vector3(2.2, 0.2, 0) },
+  // The GCC act is the widest in the sequence: the peninsula is about twice
+  // the width of the Kingdom, so the camera widens before the section that
+  // explains it (the "Global possibilities" log) and stays wide until the
+  // tower takes over. Widening early is deliberate: it means the growth never
+  // runs out of frame, however a given locale changes the page height.
+  { at: 0.25, pos: new Vector3(2.4, 1.5, 9.0), look: new Vector3(1.7, 0, 0) },
+  { at: 0.335, pos: new Vector3(1.0, 1.5, 8.9), look: new Vector3(1.8, -0.05, 0) },
+  { at: 0.5, pos: new Vector3(3.6, 0.7, 8.8), look: new Vector3(1.8, 0, 0) },
+  { at: 0.667, pos: new Vector3(0.3, 1.9, 9.2), look: new Vector3(1.8, -0.1, 0) },
+  { at: 0.85, pos: new Vector3(1.5, 1.0, 8.4), look: new Vector3(1.6, 0.0, 0) },
+  { at: 0.94, pos: new Vector3(1.2, 0.6, 6.9), look: new Vector3(2.3, 0.3, 0) },
+  // Pulled back from the old close-up: the tower is taller than the flat map,
+  // so the last shot has to keep its mast inside the frame.
+  { at: 1, pos: new Vector3(1.5, 0.9, 6.4), look: new Vector3(2.5, 0.45, 0) },
 ] as const;
 
 const CAMERA_PATH = new CatmullRomCurve3(SHOTS.map((s) => s.pos));
@@ -142,13 +161,20 @@ function shotParameter(p: number) {
 const POINT_VERT = /* glsl */ `
   uniform float uTime;
   uniform float uMorph;
+  uniform float uGcc;
+  uniform float uForm;
   uniform float uSize;
   uniform float uPixelRatio;
   uniform vec3 uGlobeColor;
   uniform vec3 uMapColor;
   uniform vec3 uHotColor;
+  uniform vec3 uGccColor;
+  uniform vec3 uBuildColor;
 
   attribute vec3 aMap;
+  attribute vec3 aGcc;
+  attribute vec3 aBuild;
+  attribute float aTone;
   attribute float aRandom;
   attribute float aDelay;
 
@@ -165,11 +191,30 @@ const POINT_VERT = /* glsl */ `
     vec3 dir = normalize(position + vec3(0.0001));
     p += dir * sin(m * 3.14159265) * (0.5 + aRandom * 1.4);
 
-    // Gentle breathing once the map is formed
-    p.z += sin(uTime * 0.7 + aRandom * 6.2831) * 0.05 * m;
+    // Second act: the Kingdom is the anchor, so the neighbours are grown
+    // outward around it. A shallow hop keeps the two outlines from sliding
+    // through each other in one plane.
+    float g = smoothstep(0.0, 1.0, clamp((uGcc - aDelay * 0.35) / 0.65, 0.0, 1.0));
+    p = mix(p, aGcc, g);
+    p.z += sin(g * 3.14159265) * (0.3 + aRandom * 0.8);
+
+    // Third burst: the whole peninsula lets go and the points rise before the
+    // tower catches them. Staggered again, so the map is dismantled in waves.
+    float f = smoothstep(0.0, 1.0, clamp((uForm - aRandom * 0.4) / 0.6, 0.0, 1.0));
+    vec3 lift = normalize(vec3(aGcc.x * 0.3, 1.0, 0.55 + aRandom * 0.9));
+    p += lift * sin(f * 3.14159265) * (0.7 + aRandom * 1.1);
+    p = mix(p, aBuild, f);
+
+    // Gentle breathing while a map is formed; the tower itself stands still
+    p.z += sin(uTime * 0.7 + aRandom * 6.2831) * 0.05 * m * (1.0 - g) * (1.0 - f);
 
     vec3 color = mix(uGlobeColor, uMapColor, m);
     color = mix(color, uHotColor, step(0.965, aRandom) * (1.0 - m));
+    color = mix(color, uGccColor, g);
+    // Tone splits the tower into lit structure and dark glass, which is what
+    // stops the finished model reading as an even point cloud.
+    vec3 buildColor = uBuildColor * mix(0.42, 1.32, aTone);
+    color = mix(color, buildColor, f);
     vColor = color;
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
@@ -344,7 +389,16 @@ function KingdomBeacon({ morph }: { morph: RefObject<number> }) {
   );
 }
 
-function KingdomCities({ morph }: { morph: RefObject<number> }) {
+// City markers belong to the map, so they dissolve as the tower rises
+function KingdomCities({
+  morph,
+  gcc,
+  form,
+}: {
+  morph: RefObject<number>;
+  gcc: RefObject<number>;
+  form: RefObject<number>;
+}) {
   const material = useRef<PointsMaterial>(null);
 
   const positions = useMemo(() => {
@@ -362,7 +416,7 @@ function KingdomCities({ morph }: { morph: RefObject<number> }) {
     if (material.current) {
       material.current.opacity = MathUtils.damp(
         material.current.opacity,
-        morph.current * 0.95,
+        morph.current * 0.95 * (1 - gcc.current) * (1 - form.current),
         6,
         delta,
       );
@@ -395,14 +449,19 @@ function Planet() {
   const surface = useRef<Mesh>(null);
   const surfaceMat = useRef<MeshBasicMaterial>(null);
   const morph = useRef(0);
+  const gcc = useRef(0);
+  const form = useRef(0);
   const spin = useRef(0);
 
   // Safe: this component never renders on the server
   const isMobile = useMemo(() => window.innerWidth < 768, []);
-  const count = isMobile ? 4500 : 9000;
+  // The tower spends its budget on floor rings, so it needs a denser cloud
+  // than the globe did to read as a building rather than a sketch.
+  const count = isMobile ? 6000 : 13000;
 
-  const { globe, map, random, delay, uniforms } = useMemo(() => {
+  const { globe, map, gulf, build, tone, random, delay, uniforms } = useMemo(() => {
     const globePositions = landPositions(count);
+    const tower = towerPositions(count);
 
     const rand = new Float32Array(count);
     const del = new Float32Array(count);
@@ -415,16 +474,23 @@ function Planet() {
     return {
       globe: globePositions,
       map: saudiMapPositions(count, 23),
+      gulf: gccMapPositions(count),
+      build: tower.positions,
+      tone: tower.tones,
       random: rand,
       delay: del,
       uniforms: {
         uTime: { value: 0 },
         uMorph: { value: 0 },
+        uGcc: { value: 0 },
+        uForm: { value: 0 },
         uSize: { value: isMobile ? 1.9 : 1.6 },
         uPixelRatio: { value: 1 },
         uGlobeColor: { value: NIGHT.globe.clone() },
         uMapColor: { value: NIGHT.map.clone() },
         uHotColor: { value: NIGHT.hot.clone() },
+        uGccColor: { value: NIGHT.gcc.clone() },
+        uBuildColor: { value: NIGHT.build.clone() },
       },
     };
   }, [count, isMobile]);
@@ -446,6 +512,18 @@ function Planet() {
     const targetMorph = MathUtils.smoothstep(scroll.smooth, 0.005, 0.075);
     morph.current = MathUtils.damp(morph.current, targetMorph, 5, delta);
 
+    // Third act: the map holds through the middle logs, then breaks up into the
+    // tower over the closing chapters. Damped rather than eased directly so a
+    // fast flick still plays the whole transformation.
+    const targetForm = MathUtils.smoothstep(scroll.smooth, 0.78, 0.92);
+    form.current = MathUtils.damp(form.current, targetForm, 4, delta);
+
+    // Second act: the Kingdom widens into the whole peninsula as the "Global
+    // possibilities" log scrolls in, so the map is the GCC by the time the
+    // section is centred. It then holds through the middle logs.
+    const targetGcc = MathUtils.smoothstep(scroll.smooth, 0.22, 0.35);
+    gcc.current = MathUtils.damp(gcc.current, targetGcc, 4, delta);
+
     const fade = MathUtils.smoothstep(scroll.smooth, 0.075, 0.25);
     // A bounded sway, not a full rotation: the Kingdom has to stay on the
     // visible face long enough for the beacon to read.
@@ -455,7 +533,7 @@ function Planet() {
     if (g) {
       // Unwind the spin while the globe dissolves, so the map always lands
       // in the same orientation regardless of when the user scrolls.
-      g.rotation.y = spin.current * (1 - fade);
+      g.rotation.y = spin.current * (1 - fade) + form.current * 0.34;
       g.rotation.x = MathUtils.lerp(0.26, 0, morph.current);
       g.rotation.z = MathUtils.lerp(0.18, 0, morph.current);
 
@@ -466,8 +544,10 @@ function Planet() {
       const wide = aspect > 1.1;
       const narrow = aspect < 0.9;
       // The flat map is wider than the globe, so it shifts further right to
-      // clear the copy panels that scroll past it.
-      const mapBias = morph.current * 0.6;
+      // clear the copy panels that scroll past it. The GCC is wider still and
+      // grows to the left, so it takes a while back; the tower then returns to
+      // the right-hand framing of the earlier chapters.
+      const mapBias = morph.current * 0.6 - gcc.current * 1.2 + form.current * 1.2;
       g.position.x = MathUtils.damp(
         g.position.x,
         wide ? 2.0 + mapBias : 0,
@@ -484,10 +564,14 @@ function Planet() {
     if (u) {
       u.uTime.value = state.clock.elapsedTime;
       u.uMorph.value = morph.current;
+      u.uGcc.value = gcc.current;
+      u.uForm.value = form.current;
       u.uPixelRatio.value = state.gl.getPixelRatio();
       u.uGlobeColor.value.lerpColors(DAY.globe, NIGHT.globe, k);
       u.uMapColor.value.lerpColors(DAY.map, NIGHT.map, k);
       u.uHotColor.value.lerpColors(DAY.hot, NIGHT.hot, k);
+      u.uGccColor.value.lerpColors(DAY.gcc, NIGHT.gcc, k);
+      u.uBuildColor.value.lerpColors(DAY.build, NIGHT.build, k);
     }
     if (rimMat.current) {
       rimMat.current.uniforms.uColor.value.lerpColors(
@@ -526,6 +610,9 @@ function Planet() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[globe, 3]} />
           <bufferAttribute attach="attributes-aMap" args={[map, 3]} />
+          <bufferAttribute attach="attributes-aGcc" args={[gulf, 3]} />
+          <bufferAttribute attach="attributes-aBuild" args={[build, 3]} />
+          <bufferAttribute attach="attributes-aTone" args={[tone, 1]} />
           <bufferAttribute attach="attributes-aRandom" args={[random, 1]} />
           <bufferAttribute attach="attributes-aDelay" args={[delay, 1]} />
         </bufferGeometry>
@@ -560,7 +647,7 @@ function Planet() {
       </mesh>
 
       <KingdomBeacon morph={morph} />
-      <KingdomCities morph={morph} />
+      <KingdomCities morph={morph} gcc={gcc} form={form} />
     </group>
   );
 }
