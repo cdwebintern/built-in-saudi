@@ -12,8 +12,8 @@ export default function AboutPage({
   setRequestLocale(locale);
 
   return (
-    // `data-cinema` matches the home page: night palette, no site bar, and the
-    // fixed chrome rendered inside about.
+    // `data-cinema` matches the home page: the cinematic palette, no site bar,
+    // and the fixed chrome rendered inside about.
     <main data-cinema className="cinema relative min-h-svh">
       <About />
     </main>

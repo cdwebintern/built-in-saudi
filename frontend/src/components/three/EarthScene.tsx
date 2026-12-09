@@ -44,7 +44,9 @@ const DAY = {
   map: new Color("#A8822E"),
   hot: new Color("#C9A24B"),
   atmosphere: new Color("#14A35E"),
-  surface: new Color("#0A1A14"),
+  // Pale sand body: the daylight planet has to sit on a cream sky, so it is
+  // the dots and the rim that draw it, not a dark occluder.
+  surface: new Color("#E9E1CB"),
 };
 const NIGHT = {
   globe: new Color("#3DDC97"),
@@ -231,17 +233,11 @@ function FrameController() {
 
 function ThemeDriver() {
   const ready = useRef(false);
-  // The home page is a single night shot: its palette must not flip to the
-  // light theme, which would put a pale planet behind pale text.
-  const cinema = useRef(false);
-
-  useEffect(() => {
-    cinema.current = document.querySelector("[data-cinema]") !== null;
-  }, []);
 
   useFrame((_, delta) => {
-    const target =
-      cinema.current || document.documentElement.classList.contains("dark") ? 1 : 0;
+    // The scene follows the theme: a sunlit planet under a cream sky by day,
+    // the night shot once `.dark` is on the document.
+    const target = document.documentElement.classList.contains("dark") ? 1 : 0;
     scroll.dark = ready.current
       ? MathUtils.damp(scroll.dark, target, 4, delta)
       : target;

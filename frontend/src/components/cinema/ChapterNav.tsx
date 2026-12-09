@@ -131,10 +131,11 @@ export default function ChapterNav({
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <span
-                  className={`absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-500 ${
+                  data-active={isActive}
+                  className={`chapter-node absolute left-1/2 top-1/2 block -translate-x-1/2 -translate-y-1/2 ${
                     isActive
-                      ? "size-2.5 bg-glow shadow-[0_0_0_5px_rgba(169,236,255,0.14),0_0_12px_currentColor]"
-                      : "size-1.5 bg-glow/40 group-hover:bg-glow group-hover:shadow-[0_0_0_3px_rgba(169,236,255,0.12)]"
+                      ? "size-2.5 bg-glow"
+                      : "size-1.5 bg-glow/40 group-hover:bg-glow"
                   }`}
                 />
               </button>
@@ -142,7 +143,7 @@ export default function ChapterNav({
           })}
         </div>
 
-        <p className="u-caps mt-1 text-center text-[10px] text-glow/85 [text-shadow:0_1px_8px_rgba(5,7,10,0.95)]">
+        <p className="chapter-caption u-caps mt-1 text-center text-[10px] text-glow/85">
           {pad(active)} {chapters[active]?.label}
         </p>
       </nav>

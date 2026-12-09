@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
 import { SITE } from "@/lib/site";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import ChapterNav, { type Chapter } from "./ChapterNav";
 import Cursor from "./Cursor";
 import { CHAPTER_KEYS } from "./chapters";
@@ -68,13 +69,16 @@ export default function CinemaChrome({
         </span>
       </HomeLink>
 
-      {current !== "contact" && (
-        <div className="fixed end-4 top-4 z-50 sm:end-6 sm:top-5">
+      {/* The site bar (and its theme switch) is hidden behind the cinema
+          chrome, so both controls live in this corner instead. */}
+      <div className="fixed end-4 top-4 z-50 flex items-center gap-2 sm:end-6 sm:top-5">
+        {current !== "contact" && (
           <Link href="/contact" className="bracket-btn px-4 py-2.5 text-[10px]">
             {tHeader("contact")}
           </Link>
-        </div>
-      )}
+        )}
+        <ThemeToggle />
+      </div>
 
       <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
 

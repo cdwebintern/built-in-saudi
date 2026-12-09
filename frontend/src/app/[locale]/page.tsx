@@ -21,8 +21,8 @@ export default function Home({
   // const t = useTranslations("Home");
 
   return (
-    // `data-cinema` forces the night palette and swaps the site bar for the
-    // fixed chrome rendered below.
+    // `data-cinema` carries the cinematic palette (light by default, night
+    // under `.dark`) and swaps the site bar for the fixed chrome below.
     <main data-cinema className="cinema relative min-h-svh">
       {/* Page-wide 3D background; the opening only provides the scroll range */}
       <EarthStage />

@@ -22,13 +22,15 @@ export default function Backdrop() {
         fill="none"
       >
         <defs>
+          {/* Ridge colours come from globals.css, so the landscape follows
+              the theme from day sand to dusk silhouette. */}
           <linearGradient id="ridge-far" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#16201f" />
-            <stop offset="1" stopColor="#080d0d" />
+            <stop className="cine-ridge-far-a" offset="0" />
+            <stop className="cine-ridge-far-b" offset="1" />
           </linearGradient>
           <linearGradient id="ridge-near" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#080c0c" />
-            <stop offset="1" stopColor="#030505" />
+            <stop className="cine-ridge-near-a" offset="0" />
+            <stop className="cine-ridge-near-b" offset="1" />
           </linearGradient>
         </defs>
         <path

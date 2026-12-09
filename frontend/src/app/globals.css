@@ -47,14 +47,32 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Cinema mode. The home page is one continuous night shot, so it carries its
-   own palette instead of inheriting the light/dark theme. Everything inside
-   `[data-cinema]` reads these values, including the fixed 3D stage.
+   Cinema mode. Every route is one continuous shot, so it carries its own
+   palette: the desert at first light, or the night version under `.dark`.
+   Everything inside `[data-cinema]` reads these values, including the fixed 3D
+   stage and the landscape behind it.
    --------------------------------------------------------------------------- */
 .cinema {
-  color-scheme: dark;
+  color-scheme: light;
   /* The holo glows bleed past their text block; never let that widen the page */
   overflow-x: clip;
+  /* Day palette: the Kingdom at first light. The night shot lives under .dark. */
+  --background: #f7f5ef;
+  --surface: #ffffff;
+  --surface-2: #efeade;
+  --border: #ddd6c4;
+  --foreground: #0b1a14;
+  --muted: #5c6f65;
+  --primary: #006c35;
+  --accent: #a8822e;
+  --glow: #0e8a4e;
+  /* Paper as channels, for the scrims and halos that sit over the scene */
+  --paper: 247 245 239;
+  --cloud: 186 176 146;
+}
+
+.dark .cinema {
+  color-scheme: dark;
   --background: #05070a;
   --surface: #081118;
   --surface-2: #0c1922;
@@ -64,9 +82,15 @@ body {
   --primary: #5fd6b4;
   --accent: #f0b49a;
   --glow: #a9ecff;
+  --paper: 5 7 10;
+  --cloud: 80 110 100;
 }
 
 body:has([data-cinema]) {
+  background: #f7f5ef;
+}
+
+.dark body:has([data-cinema]) {
   background: #05070a;
 }
 
@@ -91,7 +115,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   text-indent: 0.42em;
   line-height: 1.5;
   text-transform: uppercase;
-  text-shadow: 0 0 18px rgba(169, 236, 255, 0.28);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 26%, transparent);
 }
 
 /* Holographic pool behind a log. Two offset colours keep it from reading as
@@ -108,10 +132,18 @@ body:has([data-cinema]) > footer[data-site-footer] {
   z-index: -1;
   pointer-events: none;
   background:
+    radial-gradient(closest-side at 30% 38%, rgba(0, 108, 53, 0.2), transparent),
+    radial-gradient(closest-side at 70% 62%, rgba(168, 130, 46, 0.2), transparent),
+    radial-gradient(closest-side at 50% 50%, rgba(14, 138, 78, 0.14), transparent);
+  filter: blur(38px);
+  opacity: 0.9;
+}
+
+.dark .holo::before {
+  background:
     radial-gradient(closest-side at 30% 38%, rgba(17, 137, 107, 0.5), transparent),
     radial-gradient(closest-side at 70% 62%, rgba(14, 115, 151, 0.45), transparent),
     radial-gradient(closest-side at 50% 50%, rgba(14, 115, 151, 0.3), transparent);
-  filter: blur(38px);
   opacity: 0.75;
 }
 
@@ -126,9 +158,9 @@ body:has([data-cinema]) > footer[data-site-footer] {
     pointer-events: none;
     background: radial-gradient(
       74% 84% at 32% 50%,
-      rgba(5, 7, 10, 0.86) 0%,
-      rgba(5, 7, 10, 0.55) 58%,
-      rgba(5, 7, 10, 0) 84%
+      rgb(var(--paper) / 0.86) 0%,
+      rgb(var(--paper) / 0.55) 58%,
+      rgb(var(--paper) / 0) 84%
     );
     filter: blur(10px);
   }
@@ -145,9 +177,9 @@ body:has([data-cinema]) > footer[data-site-footer] {
     pointer-events: none;
     background: radial-gradient(
       72% 90% at 50% 50%,
-      rgba(5, 7, 10, 0.86) 0%,
-      rgba(5, 7, 10, 0.66) 62%,
-      rgba(5, 7, 10, 0) 95%
+      rgb(var(--paper) / 0.86) 0%,
+      rgb(var(--paper) / 0.66) 62%,
+      rgb(var(--paper) / 0) 95%
     );
     filter: blur(4px);
   }
@@ -163,16 +195,18 @@ body:has([data-cinema]) > footer[data-site-footer] {
   pointer-events: none;
   background: radial-gradient(
     58% 58% at 50% 50%,
-    rgba(5, 7, 10, 0.88) 0%,
-    rgba(5, 7, 10, 0.68) 45%,
-    rgba(5, 7, 10, 0) 78%
+    rgb(var(--paper) / 0.88) 0%,
+    rgb(var(--paper) / 0.68) 45%,
+    rgb(var(--paper) / 0) 78%
   );
   filter: blur(6px);
 }
 
 .log-header {
   display: flex;
-  text-shadow: 0 1px 6px rgba(5, 7, 10, 0.95), 0 0 2px rgba(5, 7, 10, 0.9);
+  text-shadow:
+    0 1px 6px rgb(var(--paper) / 0.95),
+    0 0 2px rgb(var(--paper) / 0.9);
   align-items: center;
   gap: 1em;
   font-family: var(--font-body);
@@ -193,7 +227,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
 }
 
 .log-title {
-  text-shadow: 0 2px 20px rgba(5, 7, 10, 0.7);
+  text-shadow: 0 2px 20px rgb(var(--paper) / 0.7);
   font-family: var(--font-display);
   font-size: clamp(26px, 3.2vw, 40px);
   font-weight: 400;
@@ -208,7 +242,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   line-height: 1.6;
   letter-spacing: 0.02em;
   color: color-mix(in srgb, var(--foreground) 92%, transparent);
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 1px 16px rgb(var(--paper) / 0.72);
 }
 
 .log-copy p + p {
@@ -260,12 +294,31 @@ body:has([data-cinema]) > footer[data-site-footer] {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #04060a;
+  background: #f7f5ef;
 }
 
 .cine-sky {
   position: absolute;
   inset: 0;
+  background:
+    radial-gradient(120% 70% at 68% 76%, rgba(168, 130, 46, 0.2), transparent 62%),
+    radial-gradient(85% 55% at 26% 74%, rgba(0, 108, 53, 0.12), transparent 72%),
+    linear-gradient(
+      to bottom,
+      #f8f6f0 0%,
+      #f6f2e7 34%,
+      #f1ead8 56%,
+      #eae1c9 76%,
+      #e3d7b8 88%,
+      #f2ecdd 100%
+    );
+}
+
+.dark .cine-backdrop {
+  background: #04060a;
+}
+
+.dark .cine-sky {
   background:
     radial-gradient(120% 70% at 68% 76%, rgba(95, 214, 180, 0.12), transparent 62%),
     radial-gradient(85% 55% at 26% 74%, rgba(94, 150, 128, 0.18), transparent 72%),
@@ -286,7 +339,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   height: 34%;
   background: radial-gradient(
     50% 100% at 50% 100%,
-    rgba(95, 214, 180, 0.12),
+    color-mix(in srgb, var(--glow) 16%, transparent),
     transparent 70%
   );
   filter: blur(26px);
@@ -308,7 +361,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   top: 6%;
   width: 58%;
   height: 22%;
-  background: radial-gradient(closest-side, rgba(80, 110, 100, 0.45), transparent 78%);
+  background: radial-gradient(closest-side, rgb(var(--cloud) / 0.5), transparent 78%);
 }
 
 .cine-cloud--b {
@@ -316,7 +369,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   top: 22%;
   width: 52%;
   height: 18%;
-  background: radial-gradient(closest-side, rgba(90, 120, 110, 0.4), transparent 78%);
+  background: radial-gradient(closest-side, rgb(var(--cloud) / 0.44), transparent 78%);
   animation-duration: 96s;
   animation-delay: -22s;
 }
@@ -326,7 +379,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   top: 38%;
   width: 62%;
   height: 17%;
-  background: radial-gradient(closest-side, rgba(82, 112, 104, 0.42), transparent 78%);
+  background: radial-gradient(closest-side, rgb(var(--cloud) / 0.46), transparent 78%);
   animation-duration: 82s;
   animation-delay: -46s;
 }
@@ -337,7 +390,11 @@ body:has([data-cinema]) > footer[data-site-footer] {
   top: 55%;
   width: 124%;
   height: 12%;
-  background: radial-gradient(closest-side, rgba(95, 214, 180, 0.14), transparent 80%);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 20%, transparent),
+    transparent 80%
+  );
   filter: blur(24px);
   animation-duration: 120s;
   animation-delay: -60s;
@@ -350,7 +407,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   height: 18%;
   background: radial-gradient(
     60% 100% at 50% 100%,
-    rgba(95, 214, 180, 0.14),
+    color-mix(in srgb, var(--glow) 18%, transparent),
     transparent 76%
   );
   filter: blur(14px);
@@ -360,7 +417,11 @@ body:has([data-cinema]) > footer[data-site-footer] {
   position: absolute;
   inset: auto 0 0;
   height: 40%;
-  background: linear-gradient(to top, rgba(4, 7, 7, 0.92), rgba(4, 7, 7, 0));
+  background: linear-gradient(
+    to top,
+    rgb(var(--paper) / 0.94),
+    rgb(var(--paper) / 0)
+  );
 }
 
 .cine-ridges {
@@ -373,6 +434,39 @@ body:has([data-cinema]) > footer[data-site-footer] {
   /* Terrain grows into frame as the page is scrubbed, the landscape's half of
      the camera fly-through. */
   transform: scaleY(calc(1 + var(--cine-p, 0) * 0.16));
+}
+
+/* Ridge fills per theme: sunlit dunes against the dusk silhouettes */
+.cine-ridge-far-a {
+  stop-color: #dcd2b6;
+}
+
+.cine-ridge-far-b {
+  stop-color: #c5b897;
+}
+
+.cine-ridge-near-a {
+  stop-color: #c9bc99;
+}
+
+.cine-ridge-near-b {
+  stop-color: #afa27f;
+}
+
+.dark .cine-ridge-far-a {
+  stop-color: #16201f;
+}
+
+.dark .cine-ridge-far-b {
+  stop-color: #080d0d;
+}
+
+.dark .cine-ridge-near-a {
+  stop-color: #080c0c;
+}
+
+.dark .cine-ridge-near-b {
+  stop-color: #030505;
 }
 
 @keyframes cine-drift {
@@ -399,6 +493,11 @@ body:has([data-cinema]) > footer[data-site-footer] {
     rgba(198, 245, 255, 0.045) 0 1px,
     transparent 1px 3px
   );
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+
+.dark .cine-scanlines {
   opacity: 0.32;
   mix-blend-mode: overlay;
 }
@@ -409,7 +508,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   inset: -60%;
   z-index: 36;
   pointer-events: none;
-  opacity: 0.09;
+  opacity: 0.05;
   mix-blend-mode: normal;
   filter: grayscale(1) contrast(1.5);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
@@ -433,6 +532,18 @@ body:has([data-cinema]) > footer[data-site-footer] {
 }
 
 .cine-vignette {
+  background: radial-gradient(
+    120% 90% at 50% 50%,
+    transparent 45%,
+    rgba(92, 86, 64, 0.24) 100%
+  );
+}
+
+.dark .cine-grain {
+  opacity: 0.09;
+}
+
+.dark .cine-vignette {
   background: radial-gradient(
     120% 90% at 50% 50%,
     transparent 45%,
@@ -492,7 +603,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   border-color: color-mix(in srgb, var(--foreground) 45%, transparent);
   background: color-mix(in srgb, var(--glow) 14%, transparent);
   box-shadow: inset 0 0 16px color-mix(in srgb, var(--glow) 22%, transparent);
-  color: #fff;
+  color: var(--foreground);
 }
 
 .bracket-btn:hover::before,
@@ -516,7 +627,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
 
 .cine-underline:hover {
   text-decoration-color: currentColor;
-  color: #fff;
+  color: var(--foreground);
 }
 
 /* Cursor: a ring that opens up over anything clickable */
@@ -544,7 +655,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   width: 24px;
   height: 24px;
   margin: -12px 0 0 -12px;
-  border: 1px solid rgba(198, 245, 255, 0.7);
+  border: 1px solid color-mix(in srgb, var(--glow) 70%, transparent);
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
@@ -557,7 +668,147 @@ body:has([data-cinema]) > footer[data-site-footer] {
 
 .cine-cursor[data-hover] {
   border-color: var(--accent);
-  background: rgba(240, 180, 154, 0.12);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* Chapter arc: nodes and the caption sit straight on the sky, so both need a
+   halo in the paper colour of the current theme. */
+.chapter-caption {
+  text-shadow: 0 1px 8px rgb(var(--paper) / 0.95);
+}
+
+.chapter-node {
+  border-radius: 9999px;
+  transition:
+    box-shadow 0.5s,
+    background-color 0.5s;
+}
+
+.chapter-node[data-active="true"] {
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--glow) 18%, transparent),
+    0 0 12px currentColor;
+}
+
+.group:hover .chapter-node[data-active="false"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 14%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+   Theme switch. A small disc that swaps a sun for a moon: the icons swing past
+   each other while a ring ripples out, so the click is felt before the palette
+   finishes settling.
+   --------------------------------------------------------------------------- */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  color: var(--foreground);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    background-color 0.3s,
+    transform 0.2s;
+}
+
+.theme-toggle:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  outline: 1px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.theme-toggle__disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition:
+    transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+.theme-toggle__sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-toggle__moon {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+.dark .theme-toggle__sun {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+
+.dark .theme-toggle__moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+/* The ring is always mounted so the burst can start on the very next frame */
+.theme-toggle__ring {
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--primary);
+  border-radius: 9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-toggle[data-spinning="true"] .theme-toggle__ring {
+  animation: theme-ripple 0.62s ease-out;
+}
+
+.theme-toggle[data-spinning="true"] .theme-toggle__disc {
+  animation: theme-pop 0.62s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+@keyframes theme-ripple {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes theme-pop {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(0.84) rotate(-14deg);
+  }
+  72% {
+    transform: scale(1.06) rotate(4deg);
+  }
 }
 
 @keyframes cine-caret {
@@ -578,7 +829,9 @@ body:has([data-cinema]) > footer[data-site-footer] {
 @media (prefers-reduced-motion: reduce) {
   .log-copy--caret > :last-child::after,
   .cine-cloud,
-  .cine-grain {
+  .cine-grain,
+  .theme-toggle[data-spinning="true"] .theme-toggle__ring,
+  .theme-toggle[data-spinning="true"] .theme-toggle__disc {
     animation: none;
   }
 }
