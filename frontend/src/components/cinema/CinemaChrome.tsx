@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
+import { SITE } from "@/lib/site";
 import ChapterNav, { type Chapter } from "./ChapterNav";
 import Cursor from "./Cursor";
 import { CHAPTER_KEYS } from "./chapters";
@@ -23,7 +24,7 @@ export default function CinemaChrome({
   chapters?: Chapter[];
   hint?: string;
   /** Page the chrome sits on; its own link is left out of the bottom rail. */
-  current?: "home" | "about" | "career" | "contact";
+  current?: "home" | "about" | "countryDesk" | "contact";
 } = {}) {
   const t = useTranslations("Story");
   const tHeader = useTranslations("Header");
@@ -34,18 +35,18 @@ export default function CinemaChrome({
       label: t(`chapters.${key}`),
     }));
 
-  const links: { href: "/" | "/about" | "/career"; label: string }[] =
+  const links: { href: "/" | "/about" | "/country-desk"; label: string }[] =
     current === "home"
       ? [
           { href: "/about", label: tHeader("about") },
-          { href: "/career", label: tHeader("career") },
+          { href: "/country-desk", label: tHeader("countryDesk") },
         ]
       : current === "about"
         ? [
             { href: "/", label: tHeader("home") },
-            { href: "/career", label: tHeader("career") },
+            { href: "/country-desk", label: tHeader("countryDesk") },
           ]
-        : current === "career"
+        : current === "countryDesk"
           ? [
               { href: "/", label: tHeader("home") },
               { href: "/about", label: tHeader("about") },
@@ -53,7 +54,7 @@ export default function CinemaChrome({
           : [
               { href: "/", label: tHeader("home") },
               { href: "/about", label: tHeader("about") },
-              { href: "/career", label: tHeader("career") },
+              { href: "/country-desk", label: tHeader("countryDesk") },
             ];
 
   return (
@@ -63,7 +64,7 @@ export default function CinemaChrome({
           <span className="size-1.5 rotate-45 bg-glow shadow-[0_0_10px_currentColor]" />
         </span>
         <span className="u-caps hidden text-[10px] text-foreground/75 transition-colors hover:text-foreground sm:block">
-          Built in Saudi
+          {SITE.name}
         </span>
       </HomeLink>
 
@@ -80,10 +81,10 @@ export default function CinemaChrome({
       <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
         <p className="u-caps pointer-events-auto text-[9px] text-foreground/45 sm:text-[10px]">
           © <Copyright />
-          <span className="hidden sm:inline"> Built in Saudi</span>
+          <span className="hidden sm:inline"> {SITE.name}</span>
         </p>
         <div className="u-caps pointer-events-auto flex items-center gap-4 text-[9px] text-foreground/55 sm:gap-5 sm:text-[10px]">
-          <a href="mailto:hello@builtinsaudi.com" className="cine-underline">
+          <a href={`mailto:${SITE.email}`} className="cine-underline">
             Email
           </a>
           {links.map((link) => (

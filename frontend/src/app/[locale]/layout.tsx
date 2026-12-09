@@ -31,7 +31,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 });
 export const metadata: Metadata = {
   title: "Built in Saudi",
-  description: "Built in Saudi",
+  description:
+    "Business advocacy that catalyses business to go global. Business setup, export advisory and country desks in 19 markets.",
 };
 
 export function generateStaticParams() {

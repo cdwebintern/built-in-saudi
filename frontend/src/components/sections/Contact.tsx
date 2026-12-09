@@ -3,9 +3,9 @@ import Backdrop from "@/components/cinema/Backdrop";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import ContactForm from "@/components/sections/ContactForm";
+import { SITE } from "@/lib/site";
 
-// Change this to the address that should receive enquiries
-const CONTACT_EMAIL = "hello@builtinsaudi.com";
+const CONTACT_EMAIL = SITE.email;
 
 const DETAILS = ["email", "office", "response"] as const;
 const STEPS = ["reply", "call", "plan"] as const;
@@ -21,6 +21,7 @@ export default function Contact() {
     { id: "form", label: t("chapters.form") },
     { id: "next", label: t("chapters.next") },
   ];
+  const offices = t.raw("offices.items") as string[];
 
   return (
     <>
@@ -80,6 +81,45 @@ export default function Contact() {
             </div>
           ))}
         </dl>
+
+        {/* Global fulfilment centres plus the direct lines */}
+        <div className="mx-auto grid w-full max-w-6xl gap-6 border-t border-border/40 px-6 py-6 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div>
+            <p className="u-caps text-accent/90">{t("offices.title")}</p>
+            <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+              {offices.map((office) => (
+                <li key={office} className="font-body text-sm text-foreground">
+                  {office}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="u-caps flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px]">
+            <a
+              href={SITE.phoneHref}
+              className="cine-underline text-muted hover:text-foreground"
+            >
+              {t("links.phone")}
+            </a>
+            <a
+              href={SITE.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="cine-underline text-muted hover:text-foreground"
+            >
+              {t("links.whatsapp")}
+            </a>
+            <a
+              href={SITE.zoom}
+              target="_blank"
+              rel="noreferrer"
+              className="cine-underline text-muted hover:text-foreground"
+            >
+              {t("links.zoom")}
+            </a>
+          </div>
+        </div>
       </section>
 
       {/* Log 01 — the enquiry */}

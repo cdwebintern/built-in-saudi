@@ -10,7 +10,7 @@ export default function Approach() {
   const steps = useTranslations("Approach.steps");
 
   return (
-    <Log id="approach" index={3} title={t("title")}>
+    <Log id="approach" index={4} title={t("title")}>
       <div className="log-copy">
         <p>{t("text")}</p>
       </div>

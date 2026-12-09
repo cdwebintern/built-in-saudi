@@ -4,6 +4,7 @@ import { use } from "react";
 
 import Mission from "@/components/sections/Mission";
 import Experience from "@/components/sections/Experience";
+import Services from "@/components/sections/Services";
 import Approach from "@/components/sections/Approach";
 import Closing from "@/components/sections/Closing";
 import Hero from "@/components/sections/Hero";
@@ -30,6 +31,7 @@ export default function Home({
       <Hero />
       <Mission />
       <Experience />
+      <Services />
       <Approach />
       <Closing />
     </main>

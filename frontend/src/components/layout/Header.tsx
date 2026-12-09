@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import { SITE } from "@/lib/site";
 // import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
 export default function Header() {
@@ -9,9 +10,9 @@ export default function Header() {
 
   const links = [
     { href: "/", label: t("home") },
-    { href: "/#mission", label: t("services") },
+    { href: "/#services", label: t("services") },
     { href: "/about", label: t("about") },
-    { href: "/career", label: t("career") },
+    { href: "/country-desk", label: t("countryDesk") },
     { href: "/contact", label: t("contact") },
   ];
 
@@ -23,7 +24,7 @@ export default function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <HomeLink className="flex items-center gap-2 text-lg font-semibold">
           <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-          Built in Saudi
+          {SITE.name}
         </HomeLink>
 
         <nav className="hidden items-center gap-8 md:flex">

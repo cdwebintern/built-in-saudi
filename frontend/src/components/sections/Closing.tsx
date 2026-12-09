@@ -1,16 +1,17 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Log from "@/components/cinema/Log";
+import { SITE } from "@/lib/site";
 
 const LINES = ["base", "range", "mode"] as const;
 
 const MODULES = [
-  "formation",
-  "headquarters",
-  "government",
-  "workforce",
-  "tax",
-  "marketEntry",
+  "businessSetup",
+  "export",
+  "advocacy",
+  "countryDesks",
+  "compliance",
+  "fulfilment",
 ] as const;
 
 // Logs 05 and 06. The base manifest, then the handover: one conversation, one
@@ -23,7 +24,7 @@ export default function Closing() {
 
   return (
     <>
-      <Log id="base" index={4} title={t("title")}>
+      <Log id="base" index={5} title={t("title")}>
         <dl className="space-y-4 border-t border-border/70 pt-6">
           {LINES.map((key) => (
             <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
@@ -55,7 +56,7 @@ export default function Closing() {
         </ul>
       </Log>
 
-      <Log id="contact" index={5} title={c("title")} align="center">
+      <Log id="contact" index={6} title={c("title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           {contactParagraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
@@ -64,7 +65,7 @@ export default function Closing() {
 
         <div className="mt-10 flex flex-col items-center gap-5">
           <a
-            href="mailto:hello@builtinsaudi.com"
+            href={`mailto:${SITE.email}`}
             className="bracket-btn px-6 py-3.5 text-[10px]"
           >
             {c("email")}

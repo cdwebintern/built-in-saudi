@@ -3,10 +3,12 @@ import { Link } from "@/i18n/navigation";
 import AboutStage from "@/components/three/AboutStage";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
+import { SITE } from "@/lib/site";
 
-const STATS = ["launched", "sectors", "approval", "partners"] as const;
+const STATS = ["desks", "centres", "continents", "team"] as const;
 const PRINCIPLES = ["mission", "vision"] as const;
-const VALUES = ["local", "momentum", "transparency", "partnership"] as const;
+const TEAM = ["support", "office", "experts"] as const;
+const VALUES = ["setup", "export", "advocacy", "support"] as const;
 
 // The about route is the same night shoot as the home page: an opening title
 // card over the monument, then logs 01–03 read as mission transmissions.
@@ -17,6 +19,7 @@ export default function About() {
   const chapters = [
     { id: "beginning", label: t("chapters.opening") },
     { id: "story", label: t("chapters.story") },
+    { id: "team", label: t("chapters.team") },
     { id: "values", label: t("chapters.values") },
     { id: "contact", label: t("chapters.contact") },
   ];
@@ -61,7 +64,7 @@ export default function About() {
       </section>
 
       {/* Log 01 — who we are, plus the numbers as a readout */}
-      <Log id="story" index={1} count={3} title={t("story.title")}>
+      <Log id="story" index={1} count={4} title={t("story.title")}>
         <div className="log-copy log-copy--caret">
           <p>{t("story.text")}</p>
         </div>
@@ -96,8 +99,33 @@ export default function About() {
         </dl>
       </Log>
 
-      {/* Log 02 — the principles, printed as a manifest */}
-      <Log id="values" index={2} count={3} title={t("values.title")}>
+      {/* Log 02 — the crew behind the desks */}
+      <Log id="team" index={2} count={4} title={t("team.title")}>
+        <div className="log-copy">
+          <p>{t("team.text")}</p>
+        </div>
+
+        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {TEAM.map((key, i) => (
+            <li key={key} className="border-t border-border/50 pt-3">
+              <p className="flex gap-3 text-sm">
+                <span className="u-caps pt-0.5 text-glow/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {t(`team.roles.${key}.title`)}
+                </span>
+              </p>
+              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+                {t(`team.roles.${key}.text`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Log>
+
+      {/* Log 03 — the principles, printed as a manifest */}
+      <Log id="values" index={3} count={4} title={t("values.title")}>
         <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {VALUES.map((key, i) => (
             <li key={key} className="border-t border-border/50 pt-3">
@@ -117,8 +145,8 @@ export default function About() {
         </ul>
       </Log>
 
-      {/* Log 03 — the handover */}
-      <Log id="contact" index={3} count={3} title={t("cta.title")} align="center">
+      {/* Log 04 — the handover */}
+      <Log id="contact" index={4} count={4} title={t("cta.title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           <p>{t("cta.text")}</p>
         </div>
@@ -128,10 +156,10 @@ export default function About() {
             {t("cta.button")}
           </Link>
           <a
-            href="mailto:hello@builtinsaudi.com"
+            href={`mailto:${SITE.email}`}
             className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
           >
-            hello@builtinsaudi.com
+            {SITE.email}
           </a>
         </div>
       </Log>

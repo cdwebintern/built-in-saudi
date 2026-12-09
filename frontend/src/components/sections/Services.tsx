@@ -1,69 +1,49 @@
 import { useTranslations } from "next-intl";
-import {
-  Building2,
-  Landmark,
-  ShieldCheck,
-  Users,
-  Calculator,
-  Handshake,
-} from "lucide-react";
-import Reveal from "@/components/effects/Reveal";
-import TiltCard from "@/components/ui/TiltCard";
+import { Link } from "@/i18n/navigation";
+import Log from "@/components/cinema/Log";
 
 const SERVICES = [
-  { key: "formation", Icon: Building2 },
-  { key: "headquarters", Icon: Landmark },
-  { key: "government", Icon: ShieldCheck },
-  { key: "workforce", Icon: Users },
-  { key: "tax", Icon: Calculator },
-  { key: "marketEntry", Icon: Handshake },
+  "businessSetup",
+  "export",
+  "advocacy",
+  "countryDesks",
+  "compliance",
+  "fulfilment",
 ] as const;
 
+// Log 03. The service manifest: what the team does, printed as a numbered
+// list so it reads as part of the same transmission as the other logs.
 export default function Services() {
   const t = useTranslations("Services");
+  const items = useTranslations("Services.items");
 
   return (
-    <section
-      id="services"
-      className="relative z-10 w-full scroll-mt-20 bg-background/90 py-24 lg:bg-background/75"
-    >
-      {/* Soft fade above the section: the scene melts into the page instead of
-          being cut by a hard edge */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-full h-40 bg-linear-to-b from-transparent to-background/90 lg:to-background/75"
-      />
-
-      <div className="mx-auto w-full max-w-6xl px-6">
-        <Reveal>
-          <div className="max-w-2xl text-start">
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              {t("title")}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              {t("subtitle")}
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map(({ key, Icon }, i) => (
-            <Reveal key={key} delay={(i % 3) * 0.12} className="h-full">
-              <TiltCard>
-                <div className="flex size-12 items-center justify-center rounded-xl bg-primary/15 text-primary transform-[translateZ(50px)] dark:text-glow">
-                  <Icon className="size-6" aria-hidden />
-                </div>
-                <h3 className="mt-5 text-xl font-semibold text-foreground transform-[translateZ(35px)]">
-                  {t(`items.${key}.title`)}
-                </h3>
-                <p className="mt-2 leading-relaxed text-muted transform-[translateZ(20px)]">
-                  {t(`items.${key}.description`)}
-                </p>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
+    <Log id="services" index={3} title={t("title")}>
+      <div className="log-copy">
+        <p>{t("subtitle")}</p>
       </div>
-    </section>
+
+      <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        {SERVICES.map((key, i) => (
+          <li key={key} className="border-t border-border/50 pt-3">
+            <p className="flex gap-3 text-sm">
+              <span className="u-caps pt-0.5 text-glow/50">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="font-medium text-foreground">
+                {items(`${key}.title`)}
+              </span>
+            </p>
+            <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+              {items(`${key}.description`)}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <Link href="/contact" className="bracket-btn mt-8 px-5 py-3 text-[10px]">
+        {t("cta")}
+      </Link>
+    </Log>
   );
 }

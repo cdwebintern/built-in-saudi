@@ -35,9 +35,9 @@ pnpm exec tsc --noEmit   # type check
 
 | Route      | Page                                                                  |
 | ---------- | --------------------------------------------------------------------- |
-| `/`        | Home: hero, mission, experience, approach, closing over the earth stage |
+| `/`        | Home: hero, mission, experience, services, approach, closing over the earth stage |
 | `/about`   | About: story, principles and contact over the monument stage           |
-| `/career`  | Career: perks, open roles, hiring process and application CTA          |
+| `/country-desk` | Country Desk: 19 country desks, global fulfilment centres and contact |
 | `/contact` | Contact: contact readout strip, enquiry form and next steps            |
 
 Every page lives under `src/app/[locale]/` and is wrapped in the shared layout in `src/app/[locale]/layout.tsx`.
@@ -51,7 +51,7 @@ src/
   components/
     cinema/            Fixed page furniture: backdrop, chrome, chapter nav, logs
     layout/            Site header and footer (hidden on cinema pages)
-    sections/          Page content sections (Hero, Mission, About, Career, ...)
+    sections/          Page content sections (Hero, Mission, About, CountryDesk, ...)
     three/             3D stages and scenes
     ui/                Small shared UI pieces
     effects/           Smooth scroll and reveal helpers

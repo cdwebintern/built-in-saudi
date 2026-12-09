@@ -1,224 +1,356 @@
 {
-  "Home": { "title": "Built in Saudi", "subtitle": "Foundation check" },
   "Header": {
     "home": "Home",
     "services": "Services",
     "about": "About",
-    "career": "Careers",
+    "countryDesk": "Country Desk",
     "contact": "Contact",
     "language": "العربية"
   },
-"Hero": {
-  "titleLine1": "We build the future",
-  "titleLine2": "from the Kingdom",
-  "description": "Launch you new business into the land of oppurtunities",
-  "primaryCta": "Get in touch",
-  "secondaryCta": "Our services"
-},
- "Services": {
-  "title": "Everything you need to launch in Saudi Arabia",
-  "subtitle": "From your first license to full operations, we guide international companies and local entrepreneurs through every step of setting up in the Kingdom.",
-  "items": {
-    "formation": {
-      "title": "Company Formation & Licensing",
-      "description": "Choose the right legal structure and obtain your investment license and commercial registration without delays."
-    },
-    "headquarters": {
-      "title": "Regional Headquarters Setup",
-      "description": "Establish your regional HQ in the Kingdom and meet the requirements to work with government entities."
-    },
-    "government": {
-      "title": "Government Approvals & Compliance",
-      "description": "We handle registrations, permits and filings across the relevant ministries and authorities, and keep you compliant."
-    },
-    "workforce": {
-      "title": "Visas, Hiring & Saudization",
-      "description": "Work visas, residency, recruitment support and guidance on meeting national workforce requirements."
-    },
-    "tax": {
-      "title": "Zakat, Tax & Accounting",
-      "description": "Tax registration, VAT, zakat and bookkeeping set up properly from day one."
-    },
-    "marketEntry": {
-      "title": "Market Entry & Local Partnerships",
-      "description": "Market research, office and location selection, and introductions to trusted local partners and suppliers."
-    }
-  }
-},
-"Journey": {
-  "navLabel": "Journey navigation",
-  "hint": "Scroll, swipe or use the arrow keys",
-  "nav": {
-    "start": "The world",
-    "market": "The Kingdom",
-    "process": "Your route",
-    "ready": "On the map"
+  "Hero": {
+    "titleLine1": "Make an impact",
+    "titleLine2": "globally",
+    "description": "Business advocacy catalyses business to go global",
+    "primaryCta": "Get in touch",
+    "secondaryCta": "Our services"
   },
-  "scenes": {
-    "market": {
-      "label": "01 / The world",
-      "title": "A world of founders, one opening",
-      "text": "Companies from every continent are looking at the Kingdom. The ones that move early get the licenses, the partners and the first clients."
-    },
-    "process": {
-      "label": "02 / The Kingdom",
-      "title": "The map is being redrawn",
-      "text": "Vision 2030 opened sectors that barely existed a decade ago, with new rules, new incentives and a market that rewards speed."
-    },
-    "ready": {
-      "label": "03 / Your place",
-      "title": "From a point on the map to an operating company",
-      "text": "We turn that pin on the map into a registered business with a team, a bank account and a first year of operation."
-    }
-  }
-},
-  "About": {
-  "badge": "About Built in Saudi",
-  "titleLine1": "Local roots.",
-  "titleLine2": "Global ambition.",
-  "description": "We are a Saudi market-entry partner helping founders and international companies turn the Kingdom's momentum into a registered, operating business.",
-  "primaryCta": "Start your journey",
-  "secondaryCta": "Explore services",
-  "chapters": {
-    "opening": "Opening",
-    "story": "Who we are",
-    "values": "Principles",
-    "contact": "Contact"
-  },
-  "stats": {
-    "launched": { "value": "120+", "label": "Companies launched in the Kingdom" },
-    "sectors": { "value": "12", "label": "Sectors served, from tech to industrial" },
-    "approval": { "value": "98%", "label": "Licenses approved on the first submission" },
-    "partners": { "value": "1", "label": "Dedicated team with you from day one" }
-  },
-  "story": {
-    "eyebrow": "Who we are",
-    "title": "One partner for the whole journey",
-    "text": "Consultancies hand you paperwork and agencies hand you slide decks. We stay with you from the first meeting to the day your doors open in Riyadh, Jeddah or Dammam, and long after.",
-    "mission": {
-      "title": "Make entry simple",
-      "text": "We turn regulations, ministries and paperwork into a clear plan with a single point of contact."
-    },
-    "vision": {
-      "title": "Build lasting roots",
-      "text": "Our success is measured by businesses that stay, grow and hire in the Kingdom long after launch."
-    }
-  },
-  "values": {
-    "eyebrow": "What guides us",
-    "title": "Principles we don't trade",
+  "Services": {
+    "title": "How we can support your business global journey",
+    "subtitle": "From your first export to a company operating in a new market, our country desks and global fulfilment centres take care of the route.",
+    "cta": "Speak to our experts",
     "items": {
-      "local": {
-        "title": "Local knowledge, honestly shared",
-        "text": "We tell you what will actually work in the Saudi market, including the parts you won't like."
+      "businessSetup": {
+        "title": "Business Setup Services",
+        "description": "Company formation, licensing and registration in your target market, from the first document to an operating business."
       },
-      "momentum": {
-        "title": "Momentum over perfection",
-        "text": "We move at the pace of the Kingdom, clearing one gate at a time instead of waiting for everything to be ready."
+      "export": {
+        "title": "Export Business Advisory",
+        "description": "Guidance on export markets, documentation and trade requirements, so your products reach buyers abroad."
       },
-      "transparency": {
-        "title": "Clear fees, clear timelines",
-        "text": "Every step, cost and approval is agreed up front. No surprises buried in the small print."
+      "advocacy": {
+        "title": "Business Advocacy",
+        "description": "We influence the policies and decisions that affect your business, so your interests are represented where it counts."
       },
-      "partnership": {
-        "title": "Partners, not vendors",
-        "text": "We measure ourselves by your first hire, your first client and your first full year of operations."
+      "countryDesks": {
+        "title": "Country Desks",
+        "description": "A local desk in 19 markets, from the GCC and Europe to Africa, Asia, the Americas and Australia."
+      },
+      "compliance": {
+        "title": "Compliance & Government Liaison",
+        "description": "Registrations, permits and filings handled directly with the ministries and authorities your sector depends on."
+      },
+      "fulfilment": {
+        "title": "Global Fulfilment Centres",
+        "description": "Nine centres across three continents that support setup, staffing and operations wherever you expand."
       }
     }
   },
-  "cta": {
-    "title": "Let's build it in the Kingdom",
-    "text": "Tell us where you want to be in two years, and we will map the route from here to there.",
-    "button": "Get in touch"
-  }
-},
+  "About": {
+    "badge": "About Built in Saudi",
+    "titleLine1": "Who we are",
+    "titleLine2": "Worldwide",
+    "description": "Built in Saudi is a business advocacy organization that helps small to medium-sized enterprises (SMEs) to start a successful export business. We provide our clients with the resources and guidance they need to navigate the complexities of international trade and overcome any obstacles that may arise.",
+    "primaryCta": "Book a free meeting",
+    "secondaryCta": "Explore our services",
+    "chapters": {
+      "opening": "About",
+      "story": "Who we are",
+      "team": "Meet the team",
+      "values": "How we help",
+      "contact": "Contact"
+    },
+    "stats": {
+      "desks": { "value": "19", "label": "Country desks worldwide" },
+      "centres": { "value": "9", "label": "Global fulfilment centres" },
+      "continents": { "value": "3", "label": "Continents covered" },
+      "team": { "value": "1", "label": "Dedicated team, always available" }
+    },
+    "story": {
+      "eyebrow": "Who we are",
+      "title": "Who we are",
+      "text": "We pride ourselves on our commitment to helping our clients succeed. Our team of dedicated professionals is always available to provide the tailored advice and support you need to take your business to the next level.",
+      "mission": {
+        "title": "Make an impact",
+        "text": "Business advocacy that catalyses business to go global, with the resources to navigate international trade."
+      },
+      "vision": {
+        "title": "One GCC, one business",
+        "text": "Unifying strength and limitless opportunities, so businesses can grow across the region and beyond."
+      }
+    },
+    "team": {
+      "title": "Meet the team",
+      "text": "A dedicated team of professionals across our country desks and global fulfilment centres, always available to give you the tailored advice and support you need.",
+      "roles": {
+        "support": {
+          "title": "Customer Support Leads",
+          "text": "Your first point of contact in every market, from the first meeting to the day your business is operating."
+        },
+        "office": {
+          "title": "Office Managers",
+          "text": "Keep each office running so your setup, filings and appointments move without delays."
+        },
+        "experts": {
+          "title": "Business setup & export experts",
+          "text": "Formation, licensing, documentation and market entry advice, matched to the market you are entering."
+        }
+      }
+    },
+    "values": {
+      "eyebrow": "How we can help",
+      "title": "Advocacy is empathy, compassion and community at work",
+      "items": {
+        "setup": {
+          "title": "Business setup",
+          "text": "Speak to our experts and start your business through any of our 19 country desks."
+        },
+        "export": {
+          "title": "Export experts",
+          "text": "Learn from the experts in export business, from the first document to your first buyer abroad."
+        },
+        "advocacy": {
+          "title": "Business advocacy",
+          "text": "We represent your business in the decisions and policies that affect it, at home and in your target market."
+        },
+        "support": {
+          "title": "Support, always available",
+          "text": "Our team provides the tailored advice and support you need, when you need it."
+        }
+      }
+    },
+    "cta": {
+      "title": "Let's take your business global",
+      "text": "“Global growth achieved, thanks.” — Harshel, Built in Saudi client",
+      "button": "Speak to our experts"
+    }
+  },
   "Story": {
     "chapters": {
       "beginning": "Beginning",
-      "mission": "Mission",
-      "experience": "Experience",
-      "approach": "Approach",
-      "base": "Base",
+      "mission": "Who we are",
+      "experience": "Why go global",
+      "services": "Services",
+      "approach": "How we work",
+      "base": "Country desks",
       "contact": "Contact"
     },
     "hint": "Scroll, swipe or use the arrow keys",
     "opening": {
-      "kicker": "A market-entry studio · Riyadh",
-      "title": "Built in Saudi",
-      "subtitle": "",
-      "role": "licensing · formation · launch in the Kingdom",
-      "cta": "Begin the journey",
-      "status": "the Kingdom is loading"
+      "kicker": "Built in Saudi · Worldwide",
+      "title": "Make an impact globally",
+      "subtitle": "Business advocacy catalyses business to go global",
+      "role": "business setup · export advisory · worldwide",
+      "cta": "Discover",
+      "status": "worldwide"
     },
     "mission": {
-      "title": "What we do",
-      "intro": "A market-entry studio for companies that intend to exist here, not just visit.",
+      "title": "Who we are",
+      "intro": "Built in Saudi is a business advocacy organization that helps small to medium-sized enterprises start a successful export business.",
       "lines": {
         "objective": {
           "label": "Objective",
-          "text": "Turn a foreign company into a licensed, operating business in the Kingdom."
+          "text": "Give our clients the resources and guidance they need to navigate the complexities of international trade and overcome any obstacles that may arise."
         },
         "crew": {
           "label": "Crew",
-          "text": "Founders, agencies and companies that want a real entity, not a slide deck."
+          "text": "A team of dedicated professionals, always available to provide the tailored advice and support you need to take your business to the next level."
         },
         "range": {
           "label": "Range",
-          "text": "Riyadh, Jeddah and Dammam. One team from the first call to the first invoice."
+          "text": "Nine global fulfilment centres across Canada, Saudi Arabia, the UAE, India, Georgia, Qatar, Nigeria, the UK and Oman."
         }
       }
     },
     "experience": {
-      "title": "The case for the Kingdom",
+      "title": "Global possibilities with Built in Saudi",
       "text": [
-        "Flight time: the largest economy in the region, and a government opening sectors faster than most companies can respond.",
-        "Specialties: full foreign ownership in most sectors, clear corporate tax, no personal income tax on salaries.",
-        "Reach: three continents within a short flight of Riyadh, with logistics and capital close enough to make the Kingdom a base rather than an outpost."
+        "Business advocacy catalyses business to go global. We help SMEs start a successful export business, with the guidance to navigate international trade.",
+        "Unifying strength, limitless opportunities: one GCC, one business. Learn from the experts in export business.",
+        "With country desks and global fulfilment centres, your business can be set up, staffed and supported wherever your next market is."
       ]
     },
     "approach": {
-      "title": "From first call to first invoice",
-      "text": "One sequence, one point of contact, no handoffs. You always know which gate you are at and what opens next.",
+      "title": "From first meeting to global operations",
+      "text": "One team, one sequence, no handoffs. You always know which gate you are at and what opens next, from a free meeting to a business operating in your target market.",
       "cta": "Start the route"
     },
     "base": {
-      "title": "Mission control",
+      "title": "Where we work",
       "lines": {
-        "base": { "label": "Base", "text": "Riyadh, Saudi Arabia." },
-        "range": { "label": "Range", "text": "Worldwide, remotely or on the ground." },
-        "mode": { "label": "Mode", "text": "On your own, or embedded in your crew." }
+        "base": { "label": "Base", "text": "Global fulfilment centres in Canada, Saudi Arabia, the UAE, India, Georgia, Qatar, Nigeria, the UK and Oman." },
+        "range": { "label": "Desks", "text": "Country desks in 19 markets, from the GCC to the Americas, Europe, Africa, Asia and Australia." },
+        "mode": { "label": "Mode", "text": "Meet us on Zoom, on WhatsApp, or on the ground." }
       },
-      "modulesTitle": "What we run"
+      "modulesTitle": "What we do"
     },
     "contact": {
-      "title": "Let's work together",
+      "title": "Let's take your business global",
       "text": [
-        "Whether you are a company entering the Kingdom or a founder with a licence to win, the next step is a conversation, not a proposal.",
-        "Tell us where you want to be in two years, and we will map the route from here to there."
+        "Whether you are starting your first export or setting up in a new country, the next step is a conversation, not a proposal.",
+        "Book a free meeting and tell us where you want your business to be."
       ],
       "email": "Contact by email",
       "form": "Or use the form",
-      "response": "Replies within one business day · Riyadh time"
+      "response": "Replies within one business day · Qatar time"
+    }
+  },
+  "WhySaudi": {
+    "eyebrow": "Why go global",
+    "title": "Global possibilities",
+    "subtitle": "One GCC, one business: unifying strength and limitless opportunities for companies ready to grow across borders.",
+    "items": {
+      "ownership": {
+        "title": "Unifying strength",
+        "text": "One market view across the GCC, so your business can grow regionally instead of one country at a time."
+      },
+      "tax": {
+        "title": "Limitless opportunities",
+        "text": "Nineteen country desks and nine fulfilment centres, ready to support your next market."
+      },
+      "gateway": {
+        "title": "Three continents",
+        "text": "Centres across the Americas, Europe, Africa and Asia keep you close to your buyers."
+      },
+      "momentum": {
+        "title": "Experts in export",
+        "text": "Learn from the experts in export business, with guidance on documentation, trade rules and market entry."
+      }
+    },
+    "stats": {
+      "desks": { "value": "19", "label": "Country desks worldwide" },
+      "centres": { "value": "9", "label": "Global fulfilment centres" },
+      "continents": { "value": "3", "label": "Continents covered" }
+    }
+  },
+  "Approach": {
+    "eyebrow": "How we work",
+    "title": "From first meeting to global operations",
+    "subtitle": "One sequence, one point of contact, no handoffs between agencies. You always know which step you are on and what comes next.",
+    "cta": "Book a free meeting",
+    "steps": {
+      "consult": {
+        "title": "Free meeting",
+        "text": "Book a free meeting on Zoom or WhatsApp and tell us where you want your business to go."
+      },
+      "structure": {
+        "title": "Plan",
+        "text": "We review your products, targets and structure, then set out the route, the fees and the timeline."
+      },
+      "license": {
+        "title": "Business setup",
+        "text": "Company formation, licensing and registration in your chosen market, handled by our country desk."
+      },
+      "launch": {
+        "title": "Market entry",
+        "text": "Bank account, office, visas and local partners, in the order the authorities require."
+      },
+      "operate": {
+        "title": "Export & growth",
+        "text": "Export documentation, compliance and ongoing advocacy, so you can keep growing across borders."
+      }
+    }
+  },
+  "CountryDesk": {
+    "badge": "Country desks · Built in Saudi",
+    "titleLine1": "Start your business",
+    "titleLine2": "in 19 markets",
+    "description": "From Canada to Mauritius, our country desks help you set up and grow with local knowledge, government liaison and on-the-ground support.",
+    "primaryCta": "Speak to our experts",
+    "secondaryCta": "Book a free meeting",
+    "generalApplicationSubject": "Country desk enquiry",
+    "chapters": {
+      "opening": "Opening",
+      "desks": "Country desks",
+      "centres": "Fulfilment centres",
+      "start": "Get started"
+    },
+    "desks": {
+      "title": "Our country desks",
+      "intro": "Start your business in any of our 19 markets. Speak to our experts and our business setup services handle the licensing, registration and launch.",
+      "note": "Speak to our experts · Business setup services",
+      "countries": [
+        "Saudi Arabia",
+        "Canada",
+        "United Kingdom",
+        "United States",
+        "United Arab Emirates",
+        "Qatar",
+        "Bahrain",
+        "Oman",
+        "Turkey",
+        "Egypt",
+        "Jordan",
+        "Georgia",
+        "Estonia",
+        "Germany",
+        "India",
+        "Nigeria",
+        "Mauritius",
+        "South Korea",
+        "Australia"
+      ]
+    },
+    "centres": {
+      "title": "Global fulfilment centres",
+      "intro": "Nine centres across three continents support our clients' setup and operations.",
+      "items": [
+        "British Columbia, Canada",
+        "Riyadh, Saudi Arabia",
+        "Dubai · Sharjah, UAE",
+        "Bangalore · Cochin, India",
+        "Tbilisi, Georgia",
+        "Doha, Qatar",
+        "Lagos, Nigeria",
+        "England, UK",
+        "Muscat, Oman"
+      ]
+    },
+    "start": {
+      "title": "Speak to our experts",
+      "text": "Join us on Zoom, message us on WhatsApp or send an email. We reply within one business day and the first meeting is always free.",
+      "email": "business@cdbusinessadvocacy.com",
+      "phone": "+974 6618 5309",
+      "whatsapp": "Book us on WhatsApp",
+      "zoom": "Join our Zoom"
     }
   },
   "Contact": {
     "badge": "Contact us",
-    "titleLine1": "Let's build your",
-    "titleLine2": "business in the Kingdom",
-    "description": "Tell us about your plans and we will come back with a clear next step, a timeline and an honest view of what it takes.",
+    "titleLine1": "We say yes",
+    "titleLine2": "with a smile",
+    "description": "To our business client's dream to go global. Connect with us in Doha, Riyadh, Dubai, London, Lagos, Tbilisi and beyond.",
     "chapters": {
       "opening": "Contact",
       "form": "Enquiry",
       "next": "Next steps"
     },
     "details": {
-      "email": { "label": "Email", "value": "hello@builtinsaudi.com" },
-      "office": { "label": "Office", "value": "Riyadh, Saudi Arabia" },
+      "email": { "label": "Email", "value": "business@cdbusinessadvocacy.com" },
+      "office": { "label": "Office", "value": "Doha, Qatar · Riyadh, Saudi Arabia" },
       "response": { "label": "Response time", "value": "Within one business day" }
+    },
+    "offices": {
+      "title": "Global fulfilment centres",
+      "items": [
+        "British Columbia, Canada",
+        "Riyadh, Saudi Arabia",
+        "Dubai · Sharjah, UAE",
+        "Bangalore · Cochin, India",
+        "Tbilisi, Georgia",
+        "Doha, Qatar",
+        "Lagos, Nigeria",
+        "England, UK",
+        "Muscat, Oman"
+      ]
+    },
+    "links": {
+      "phone": "+974 6618 5309",
+      "whatsapp": "Book us on WhatsApp",
+      "zoom": "Join our Zoom"
     },
     "form": {
       "eyebrow": "Send an enquiry",
-      "title": "Tell us about your project",
+      "title": "Tell us about your business",
       "name": "Full name",
       "namePlaceholder": "Your name",
       "email": "Email",
@@ -226,7 +358,7 @@
       "company": "Company (optional)",
       "companyPlaceholder": "Company name",
       "message": "How can we help?",
-      "messagePlaceholder": "What are you planning to set up, where, and by when?",
+      "messagePlaceholder": "Where are you based, and which market do you want to enter?",
       "submit": "Send message",
       "hint": "Opens your email app with the message ready to send.",
       "sent": "Your email app should be open with your message. If nothing happened, write to us directly at the email above."
@@ -240,169 +372,14 @@
           "text": "A real person reads your message and replies within one business day."
         },
         "call": {
-          "title": "We talk",
-          "text": "A short call to understand your structure, timelines and budget."
+          "title": "We meet",
+          "text": "A free meeting on Zoom or WhatsApp to understand your business and your target markets."
         },
         "plan": {
           "title": "You get a plan",
-          "text": "A written roadmap with steps, fees and approvals, before you commit."
+          "text": "A written route with steps, fees and approvals, before you commit."
         }
       }
-    }
-  },
-  "WhySaudi": {
-    "eyebrow": "Why Saudi Arabia",
-    "title": "The case for the Kingdom",
-    "subtitle": "It is not only the size of the market. It is how quickly a company can go from interest to operations here, with the right local partner.",
-    "items": {
-      "ownership": {
-        "title": "100% foreign ownership",
-        "text": "Full ownership is allowed in most sectors, so you keep control of the entity you build."
-      },
-      "tax": {
-        "title": "No personal income tax",
-        "text": "Corporate tax is clear and predictable, with no personal income tax on salaries."
-      },
-      "gateway": {
-        "title": "Three continents, one base",
-        "text": "Riyadh is a short flight from Europe, Asia and Africa, with logistics links that make the Kingdom a regional hub."
-      },
-      "momentum": {
-        "title": "A market in motion",
-        "text": "Giga-projects, privatization and new regulation are creating demand faster than most companies can respond."
-      }
-    },
-    "stats": {
-      "market": { "value": "$1.1tn", "label": "GDP, the largest economy in the region" },
-      "ownership": { "value": "100%", "label": "Foreign ownership allowed in most sectors" },
-      "reach": { "value": "3", "label": "Continents within a short flight" }
-    }
-  },
-  "Approach": {
-    "eyebrow": "How we work",
-    "title": "From first call to first invoice",
-    "subtitle": "One sequence, one point of contact, no handoffs between agencies. You always know which step you are on and what comes next.",
-    "cta": "Start your journey",
-    "steps": {
-      "consult": {
-        "title": "First call",
-        "text": "We map your goals, ownership structure and timeline, then tell you honestly what is possible."
-      },
-      "structure": {
-        "title": "Structure",
-        "text": "We choose the legal form, the activities and the capital that match how you plan to operate."
-      },
-      "license": {
-        "title": "Licensing",
-        "text": "Investment license, commercial registration and the ministry approvals your sector needs."
-      },
-      "launch": {
-        "title": "Launch",
-        "text": "Bank account, office, visas and the first hires, in the order the authorities require."
-      },
-      "operate": {
-        "title": "Operate",
-        "text": "Tax, zakat, renewals and compliance stay with us, so you can focus on the business."
-      }
-    }
-  },
-  "Career": {
-    "badge": "Careers at Built in Saudi",
-    "titleLine1": "Do work that",
-    "titleLine2": "crosses borders",
-    "description": "We help companies from around the world build real, operating businesses in the Kingdom. If you want your work to be measured in licenses won, teams hired and doors opened, we should talk.",
-    "primaryCta": "See open roles",
-    "secondaryCta": "Send us your CV",
-    "generalApplicationSubject": "Speculative application",
-    "chapters": {
-      "opening": "Intro",
-      "why": "Why join",
-      "roles": "Open roles",
-      "process": "Hiring",
-      "apply": "Apply"
-    },
-    "why": {
-      "eyebrow": "Why join us",
-      "title": "A small team with a wide view",
-      "items": {
-        "impact": {
-          "title": "Work that ships",
-          "text": "Every file you move and every call you make ends with a company that can legally hire, invoice and operate."
-        },
-        "ownership": {
-          "title": "Real ownership",
-          "text": "You run your own clients and cases from the first week, with support when you ask for it, not a queue of approvals."
-        },
-        "standards": {
-          "title": "Honest standards",
-          "text": "We quote what things actually cost and how long they take. That applies to our clients and to how we treat each other."
-        },
-        "growth": {
-          "title": "Front-row seat",
-          "text": "You learn the Saudi regulatory landscape as it changes, from the people writing the filings."
-        }
-      }
-    },
-    "roles": {
-      "eyebrow": "Open roles",
-      "title": "Where we need help right now",
-      "subtitle": "Each role links straight to the hiring inbox. Send your CV and a short note on what you have set up before.",
-      "applyCta": "Apply",
-      "applySubject": "Application",
-      "items": {
-        "advisory": {
-          "title": "Senior Market Entry Consultant",
-          "summary": "Own a portfolio of incoming companies from first call to commercial registration, and shape how we scope new engagements.",
-          "team": "Advisory",
-          "location": "Riyadh",
-          "type": "Full-time"
-        },
-        "government": {
-          "title": "Government Relations Specialist",
-          "summary": "Manage submissions, permits and relationships across the ministries and authorities our clients depend on.",
-          "team": "Government Relations",
-          "location": "Riyadh",
-          "type": "Full-time"
-        },
-        "operations": {
-          "title": "Corporate Services Associate",
-          "summary": "Keep client entities running: licenses, renewals, amendments and the paperwork behind every operating company.",
-          "team": "Operations",
-          "location": "Jeddah",
-          "type": "Full-time"
-        },
-        "finance": {
-          "title": "Tax & Accounting Lead",
-          "summary": "Own zakat, VAT and bookkeeping for our client portfolio, and build the processes behind a growing accounting practice.",
-          "team": "Finance",
-          "location": "Riyadh",
-          "type": "Full-time"
-        }
-      }
-    },
-    "process": {
-      "eyebrow": "How we hire",
-      "title": "Three conversations",
-      "text": "No take-home tasks unless the role genuinely needs one. You will meet the people you would work with, and get a decision either way.",
-      "steps": {
-        "apply": {
-          "title": "You apply",
-          "text": "Email your CV and a short note on the role you want and why. We read every application."
-        },
-        "meet": {
-          "title": "We meet",
-          "text": "Two conversations: one on your experience, one on a real client scenario we are working through."
-        },
-        "decide": {
-          "title": "We decide",
-          "text": "You hear back within a week of the final conversation, with an offer or clear feedback."
-        }
-      }
-    },
-    "cta": {
-      "title": "Nothing fits yet?",
-      "text": "We keep good people in mind before roles open. Tell us what you are good at and we will remember you when it does.",
-      "button": "Send a speculative application"
     }
   },
   "Footer": {

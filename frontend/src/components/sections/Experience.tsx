@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import Log from "@/components/cinema/Log";
 
-const STATS = ["market", "ownership", "reach"] as const;
+const STATS = ["desks", "centres", "continents"] as const;
 
 // Log 02. Centered over the map: the market case reads like a briefing, with
 // three numbers that stay legible against the particle field.
