@@ -1,6 +1,6 @@
 // Approximate lon/lat outline of Saudi Arabia. Enough detail to read as the
 // Kingdom as a particle map; swap in full GeoJSON if the shape must be exact.
-const OUTLINE: [number, number][] = [
+export const SAUDI_OUTLINE: [number, number][] = [
   [34.95, 29.37],
   [35.55, 29.75],
   [36.6, 29.9],
@@ -71,9 +71,9 @@ export function toMap(lon: number, lat: number, z = 0): [number, number, number]
 // Ray casting, with the outline treated as closed
 function inside(lon: number, lat: number) {
   let hit = false;
-  for (let i = 0, j = OUTLINE.length - 1; i < OUTLINE.length; j = i++) {
-    const [xi, yi] = OUTLINE[i];
-    const [xj, yj] = OUTLINE[j];
+  for (let i = 0, j = SAUDI_OUTLINE.length - 1; i < SAUDI_OUTLINE.length; j = i++) {
+    const [xi, yi] = SAUDI_OUTLINE[i];
+    const [xj, yj] = SAUDI_OUTLINE[j];
     if (
       yi > lat !== yj > lat &&
       lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
@@ -104,7 +104,7 @@ export function saudiMapPositions(count: number, seed = 11) {
   let maxLon = -180;
   let minLat = 90;
   let maxLat = -90;
-  for (const [lon, lat] of OUTLINE) {
+  for (const [lon, lat] of SAUDI_OUTLINE) {
     minLon = Math.min(minLon, lon);
     maxLon = Math.max(maxLon, lon);
     minLat = Math.min(minLat, lat);
@@ -138,5 +138,5 @@ export function saudiMapPositions(count: number, seed = 11) {
 }
 
 export function saudiOutlinePoints(scale = 1) {
-  return OUTLINE.map(([lon, lat]) => toMap(lon, lat, 0.32 * scale));
+  return SAUDI_OUTLINE.map(([lon, lat]) => toMap(lon, lat, 0.32 * scale));
 }
