@@ -544,13 +544,17 @@ function Planet() {
       const wide = aspect > 1.1;
       const narrow = aspect < 0.9;
       // The flat map is wider than the globe, so it shifts further right to
-      // clear the copy panels that scroll past it. The GCC is wider still and
-      // grows to the left, so it takes a while back; the tower then returns to
-      // the right-hand framing of the earlier chapters.
+      // clear the copy panels that scroll past it. The GCC is wider still, so
+      // it gets a larger offset of its own: both maps sit in the empty right
+      // column instead of drifting over the left-hand copy. The offset fades
+      // out as the tower forms, returning the closing act to its original
+      // framing.
       const mapBias = morph.current * 0.6 - gcc.current * 1.2 + form.current * 1.2;
+      const rightColumn =
+        morph.current * (1 - form.current) * (1.9 + gcc.current * 0.6);
       g.position.x = MathUtils.damp(
         g.position.x,
-        wide ? 2.0 + mapBias : 0,
+        wide ? 2.0 + mapBias + rightColumn : 0,
         4,
         delta,
       );
