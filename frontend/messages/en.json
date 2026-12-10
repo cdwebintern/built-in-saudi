@@ -370,58 +370,98 @@
     }
   },
   "CountryDesk": {
-    "badge": "Country desks · Built in Saudi",
-    "titleLine1": "Start your business",
-    "titleLine2": "in 19 markets",
-    "description": "From Canada to Mauritius, our country desks help you set up and grow with local knowledge, government liaison and on-the-ground support.",
-    "primaryCta": "Speak to our experts",
+    "badge": "Country desk · Saudi Arabia",
+    "titleLine1": "Business in",
+    "titleLine2": "Saudi Arabia",
+    "description": "A thriving, dynamic market at the centre of the Gulf. Our Riyadh desk covers market entry, licensing and the ground support a lasting base needs.",
+    "primaryCta": "Explore the market",
     "secondaryCta": "Book a free meeting",
     "generalApplicationSubject": "Country desk enquiry",
     "chapters": {
       "opening": "Opening",
-      "desks": "Country desks",
-      "centres": "Fulfilment centres",
+      "saudi": "Saudi Arabia",
+      "sectors": "Investment sectors",
+      "projects": "Major projects",
       "start": "Get started"
     },
-    "desks": {
-      "title": "Our country desks",
-      "intro": "Start your business in any of our 19 markets. Speak to our experts and our business setup services handle the licensing, registration and launch.",
-      "note": "Speak to our experts · Business setup services",
-      "countries": [
-        "Saudi Arabia",
-        "Canada",
-        "United Kingdom",
-        "United States",
-        "United Arab Emirates",
-        "Qatar",
-        "Bahrain",
-        "Oman",
-        "Turkey",
-        "Egypt",
-        "Jordan",
-        "Georgia",
-        "Estonia",
-        "Germany",
-        "India",
-        "Nigeria",
-        "Mauritius",
-        "South Korea",
-        "Australia"
+    "saudi": {
+      "title": "The Kingdom at a glance",
+      "eyebrow": "Market profile",
+      "lead": "Saudi Arabia, officially the Kingdom of Saudi Arabia, occupies the majority of the Arabian Peninsula. It is one of the largest countries in the world by land area and population, and Riyadh, the capital, is its political, economic and cultural hub.",
+      "body": "Starting a business here offers opportunities in a thriving and dynamic market. Comprehensive research comes first: it identifies the openings and tests local demand for a product or service. Entrepreneurs choose the Kingdom for its strategic location, its economy and the breadth of its sectors, while Vision 2030 continues to open the market to foreign investment and reduce the economy's dependence on oil.",
+      "imageAlt": "Riyadh skyline at dusk",
+      "imageLabel": "Riyadh · 24.7136° N, 46.6753° E",
+      "facts": [
+        {
+          "label": "Capital",
+          "value": "Riyadh"
+        },
+        {
+          "label": "Region",
+          "value": "Middle East"
+        },
+        {
+          "label": "Strategy",
+          "value": "Vision 2030"
+        },
+        {
+          "label": "Currency",
+          "value": "Saudi Riyal"
+        }
       ]
     },
-    "centres": {
-      "title": "Global fulfilment centres",
-      "intro": "Nine centres across three continents support our clients' setup and operations.",
+    "sectors": {
+      "title": "Investment sectors",
+      "intro": "Eleven sectors where the Kingdom is actively building capacity and welcoming foreign participation.",
       "items": [
-        "British Columbia, Canada",
-        "Riyadh, Saudi Arabia",
-        "Dubai · Sharjah, UAE",
-        "Bangalore · Cochin, India",
-        "Tbilisi, Georgia",
-        "Doha, Qatar",
-        "Lagos, Nigeria",
-        "England, UK",
-        "Muscat, Oman"
+        "Industrial & manufacturing",
+        "Transport & logistics",
+        "Human capital innovation",
+        "Information & communication technology",
+        "Financial services",
+        "Environmental services",
+        "Health care & life sciences",
+        "Chemicals",
+        "Real estate",
+        "Agriculture & food processing",
+        "Energy"
+      ]
+    },
+    "projects": {
+      "title": "Major projects",
+      "intro": "Giga-projects are redrawing the map and the supply chains around them. Each one sets the standard for what a Saudi base can plug into.",
+      "imageAlt": "Illustration of {project}",
+      "items": [
+        {
+          "key": "neom",
+          "name": "NEOM",
+          "location": "Tabuk Province",
+          "note": "A new region on the Red Sea built around a linear city, clean industry and advanced manufacturing."
+        },
+        {
+          "key": "redSea",
+          "name": "The Red Sea",
+          "location": "West Coast",
+          "note": "Regenerative tourism across an archipelago of islands, with its own airport and marine protections."
+        },
+        {
+          "key": "qiddiya",
+          "name": "Qiddiya",
+          "location": "Riyadh",
+          "note": "Entertainment, sport and culture at capital scale, anchored by theme parks and major venues."
+        },
+        {
+          "key": "diriyah",
+          "name": "Diriyah",
+          "location": "Riyadh",
+          "note": "The first Saudi state's mud-brick capital, restored as a cultural and hospitality district."
+        },
+        {
+          "key": "kingSalmanPark",
+          "name": "King Salman Park",
+          "location": "Riyadh",
+          "note": "One of the world's largest urban parks, with homes, museums and a royal arts complex."
+        }
       ]
     },
     "start": {

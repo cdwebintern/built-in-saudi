@@ -1,22 +1,38 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Backdrop from "@/components/cinema/Backdrop";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import { SITE } from "@/lib/site";
 
+type Fact = { label: string; value: string };
+type Project = { key: string; name: string; location: string; note: string };
+
+// Photography lives in /public/images/country-desk. Replace a file, keep the
+// name, and the layout stays intact.
+const PROJECT_IMAGES: Record<string, string> = {
+  neom: "/images/country-desk/project-neom.webp",
+  redSea: "/images/country-desk/project-red-sea.webp",
+  qiddiya: "/images/country-desk/project-qiddiya.webp",
+  diriyah: "/images/country-desk/project-diriyah.webp",
+  kingSalmanPark: "/images/country-desk/project-king-salman-park.webp",
+};
+
 // The country desk route follows the same night shoot as the rest of the site:
-// an opening title card over the dusk landscape, then the desks and centres as
-// numbered manifests.
+// an opening title card over the dusk landscape, then the Saudi market profile
+// and its giga-projects before the handover.
 export default function CountryDesk() {
   const t = useTranslations("CountryDesk");
   const story = useTranslations("Story");
-  const countries = t.raw("desks.countries") as string[];
-  const centres = t.raw("centres.items") as string[];
+  const facts = t.raw("saudi.facts") as Fact[];
+  const sectors = t.raw("sectors.items") as string[];
+  const projects = t.raw("projects.items") as Project[];
 
   const chapters = [
     { id: "beginning", label: t("chapters.opening") },
-    { id: "desks", label: t("chapters.desks") },
-    { id: "centres", label: t("chapters.centres") },
+    { id: "saudi", label: t("chapters.saudi") },
+    { id: "sectors", label: t("chapters.sectors") },
+    { id: "projects", label: t("chapters.projects") },
     { id: "start", label: t("chapters.start") },
   ];
 
@@ -54,12 +70,10 @@ export default function CountryDesk() {
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">
-          {t("description")}
-        </p>
+        <p className="section-desc mt-7 max-w-[34em]">{t("description")}</p>
 
         <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
-          <a href="#desks" className="bracket-btn">
+          <a href="#saudi" className="bracket-btn">
             {t("primaryCta")}
           </a>
           <a
@@ -71,54 +85,110 @@ export default function CountryDesk() {
         </div>
       </section>
 
-      {/* Log 01 — the country desks, printed as a manifest */}
-      <Log id="desks" index={1} count={3} title={t("desks.title")}>
-        <div className="log-copy log-copy--caret">
-          <p>{t("desks.intro")}</p>
+      {/* Log 01 — the Saudi market profile */}
+      <Log id="saudi" index={1} count={4} title={t("saudi.title")} wide>
+        <p className="u-caps text-accent/90">{t("saudi.eyebrow")}</p>
+
+        <div className="mt-6 grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-start">
+          <div className="log-copy">
+            <p>{t("saudi.lead")}</p>
+            <p>{t("saudi.body")}</p>
+          </div>
+
+          <figure className="group relative overflow-hidden border border-border/60 bg-surface/40">
+            <div className="relative aspect-4/3 w-full">
+              <Image
+                src="/images/country-desk/saudi-map.webp"
+                alt={t("saudi.imageAlt")}
+                fill
+                sizes="(min-width: 768px) 40vw, 100vw"
+                className="object-cover transition duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"
+            />
+            <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
+              {t("saudi.imageLabel")}
+            </span>
+          </figure>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {countries.map((country, i) => (
-            <li key={country} className="border-t border-border/50 pt-3">
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border/60 pt-6 sm:grid-cols-4">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="u-caps text-[9px] text-muted">{fact.label}</dt>
+              <dd className="mt-2 font-display text-lg leading-snug text-foreground">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Log>
+
+      {/* Log 02 — the investment sectors */}
+      <Log id="sectors" index={2} count={4} title={t("sectors.title")} wide>
+        <div className="log-copy log-copy--caret">
+          <p>{t("sectors.intro")}</p>
+        </div>
+
+        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {sectors.map((sector, i) => (
+            <li key={sector} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
                 <span className="u-caps pt-0.5 text-glow/50">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-medium text-foreground">{country}</span>
-              </p>
-              <p className="mt-1 ps-8 text-[12px] leading-relaxed text-muted">
-                {t("desks.note")}
+                <span className="font-medium text-foreground">{sector}</span>
               </p>
             </li>
           ))}
         </ul>
       </Log>
 
-      {/* Log 02 — the fulfilment centres */}
-      <Log id="centres" index={2} count={3} title={t("centres.title")}>
+      {/* Log 03 — the giga-projects */}
+      <Log id="projects" index={3} count={4} title={t("projects.title")} wide>
         <div className="log-copy">
-          <p>{t("centres.intro")}</p>
+          <p>{t("projects.intro")}</p>
         </div>
 
-        <ul className="mt-6 border-t border-border/70">
-          {centres.map((centre, i) => (
-            <li
-              key={centre}
-              className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[3.5rem_1fr] sm:gap-5"
-            >
-              <span className="u-caps pt-1 text-glow/60">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="font-body text-[15px] font-medium tracking-wide text-foreground">
-                {centre}
-              </span>
+        <ul className="mt-8 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, i) => (
+            <li key={project.key} className="group border-t border-border/50 pt-3">
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-surface/40">
+                <Image
+                  src={PROJECT_IMAGES[project.key]}
+                  alt={t("projects.imageAlt", { project: project.name })}
+                  fill
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover opacity-90 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
+                />
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent"
+                />
+                <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <h3 className="mt-3 font-display text-lg leading-snug text-foreground transition-colors group-hover:text-accent">
+                {project.name}
+              </h3>
+              <p className="u-caps mt-2 text-[9px] text-accent/90">
+                {project.location}
+              </p>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted">
+                {project.note}
+              </p>
             </li>
           ))}
         </ul>
       </Log>
 
-      {/* Log 03 — the handover */}
-      <Log id="start" index={3} count={3} title={t("start.title")} align="center">
+      {/* Log 04 — the handover */}
+      <Log id="start" index={4} count={4} title={t("start.title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           <p>{t("start.text")}</p>
         </div>
