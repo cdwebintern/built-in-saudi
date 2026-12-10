@@ -9,6 +9,7 @@ export default function Log({
   title,
   align = "left",
   count = LOG_COUNT,
+  wide = false,
   children,
   className = "",
 }: {
@@ -19,6 +20,8 @@ export default function Log({
   align?: "left" | "center";
   /** Total logs on this page. Defaults to the home page's journey length. */
   count?: number;
+  /** Let the log run to the full column width for media and card grids. */
+  wide?: boolean;
   children: ReactNode;
   className?: string;
 }) {
@@ -35,7 +38,9 @@ export default function Log({
           className={`holo w-full ${
             centered
               ? "holo--center max-w-[42em] text-center"
-              : "max-w-[36em] text-start"
+              : wide
+                ? "max-w-[64em] text-start"
+                : "max-w-[36em] text-start"
           }`}
         >
           {!centered && (
