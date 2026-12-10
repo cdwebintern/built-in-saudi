@@ -103,7 +103,7 @@ export default function ChapterNav({
       <nav
         aria-label={hint}
         data-started={started}
-        className="fixed inset-x-0 top-16 z-50 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0 data-[started=false]:pointer-events-none sm:top-5"
+        className="fixed inset-x-0 top-16 z-50 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0 data-[started=false]:pointer-events-none"
       >
         <div className="relative h-12">
           <svg
