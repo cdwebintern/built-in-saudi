@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import CinemaColophon from "@/components/cinema/CinemaColophon";
 import { use } from "react";
 
 import ServicesPage from "@/components/sections/ServicesPage";
@@ -16,6 +17,7 @@ export default function ServicesRoute({
     // and the fixed chrome rendered inside services.
     <main data-cinema className="cinema relative min-h-svh">
       <ServicesPage />
+      <CinemaColophon />
     </main>
   );
 }

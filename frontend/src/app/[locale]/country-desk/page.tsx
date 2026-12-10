@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import CinemaColophon from "@/components/cinema/CinemaColophon";
 import { use } from "react";
 
 import CountryDesk from "@/components/sections/CountryDesk";
@@ -16,6 +17,7 @@ export default function CountryDeskPage({
     // and the fixed chrome rendered inside country desk.
     <main data-cinema className="cinema relative min-h-svh">
       <CountryDesk />
+      <CinemaColophon />
     </main>
   );
 }

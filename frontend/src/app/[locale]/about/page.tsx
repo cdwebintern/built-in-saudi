@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import CinemaColophon from "@/components/cinema/CinemaColophon";
 import { use } from "react";
 
 import About from "@/components/sections/About";
@@ -16,6 +17,7 @@ export default function AboutPage({
     // and the fixed chrome rendered inside about.
     <main data-cinema className="cinema relative min-h-svh">
       <About />
+      <CinemaColophon />
     </main>
   );
 }

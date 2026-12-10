@@ -7,13 +7,6 @@ import ChapterNav, { type Chapter } from "./ChapterNav";
 import Cursor from "./Cursor";
 import { CHAPTER_KEYS } from "./chapters";
 
-// Prerendering forbids reading the clock, so cache the year instead of making
-// the whole route dynamic for one line of chrome.
-async function Copyright() {
-  "use cache";
-  return <>{new Date().getFullYear()}</>;
-}
-
 // Fixed furniture for the cinema routes: it replaces the site bar entirely, so
 // navigation lives in the brand, the arc and the bottom rail.
 export default function CinemaChrome({
@@ -35,28 +28,6 @@ export default function CinemaChrome({
       id: key,
       label: t(`chapters.${key}`),
     }));
-
-  const links: { href: "/" | "/about" | "/country-desk"; label: string }[] =
-    current === "home"
-      ? [
-          { href: "/about", label: tHeader("about") },
-          { href: "/country-desk", label: tHeader("countryDesk") },
-        ]
-      : current === "about"
-        ? [
-            { href: "/", label: tHeader("home") },
-            { href: "/country-desk", label: tHeader("countryDesk") },
-          ]
-        : current === "countryDesk"
-          ? [
-              { href: "/", label: tHeader("home") },
-              { href: "/about", label: tHeader("about") },
-            ]
-          : [
-              { href: "/", label: tHeader("home") },
-              { href: "/about", label: tHeader("about") },
-              { href: "/country-desk", label: tHeader("countryDesk") },
-            ];
 
   // Primary destinations sit beside the wordmark.
   const navLinks = [
@@ -127,23 +98,6 @@ export default function CinemaChrome({
           <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
         </div>
       </header>
-
-      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
-        <p className="u-caps pointer-events-auto text-[9px] text-foreground/45 sm:text-[10px]">
-          © <Copyright />
-          <span className="hidden sm:inline"> {SITE.name}</span>
-        </p>
-        <div className="u-caps pointer-events-auto flex items-center gap-4 text-[9px] text-foreground/55 sm:gap-5 sm:text-[10px]">
-          <a href={`mailto:${SITE.email}`} className="cine-underline">
-            Email
-          </a>
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="cine-underline">
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </div>
 
       <div aria-hidden className="cine-grain" />
       <div aria-hidden className="cine-scanlines" />

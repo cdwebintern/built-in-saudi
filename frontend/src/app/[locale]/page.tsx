@@ -1,5 +1,6 @@
 // import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
+import CinemaColophon from "@/components/cinema/CinemaColophon";
 import { use } from "react";
 
 import Mission from "@/components/sections/Mission";
@@ -34,6 +35,7 @@ export default function Home({
       <Services />
       <Approach />
       <Closing />
+      <CinemaColophon />
     </main>
   );
 }

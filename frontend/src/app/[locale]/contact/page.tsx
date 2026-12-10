@@ -1,4 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
+import CinemaColophon from "@/components/cinema/CinemaColophon";
 import { use } from "react";
 
 import Contact from "@/components/sections/Contact";
@@ -16,6 +17,7 @@ export default function ContactPage({
     // and the fixed chrome rendered inside contact.
     <main data-cinema className="cinema relative min-h-svh">
       <Contact />
+      <CinemaColophon />
     </main>
   );
 }
