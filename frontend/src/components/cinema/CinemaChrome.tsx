@@ -71,12 +71,12 @@ export default function CinemaChrome({
     <>
       {/* Sticky and in flow, so the opening section starts below it. The bar
           paints nothing of its own: the fixed stage shows straight through it.
-          The blurred band is masked to fade out below the nav row, so scrolled
-          sections soften away instead of running over the links. */}
+          The blurred band is masked to fade out below the bar, so scrolled
+          sections soften away instead of running over the links and arc. */}
       <header className="sticky top-0 z-30">
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 h-24 backdrop-blur-md backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,#000_0,#000_4rem,transparent_6rem)]"
+          className="pointer-events-none fixed inset-x-0 top-0 h-40 backdrop-blur-md backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,#000_0,#000_7rem,transparent_9.5rem)]"
         />
         <div className="relative flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
@@ -89,8 +89,8 @@ export default function CinemaChrome({
               </span>
             </HomeLink>
 
-            {/* The chapter arc drops to its own line so this row can carry the
-                primary links without fighting it for space. */}
+            {/* Primary destinations sit on the brand row; the arc owns the row
+                below it. */}
             <nav
               aria-label={tHeader("primaryNav")}
               className="ms-3 hidden items-center gap-5 border-s border-border/60 ps-5 lg:flex"
@@ -121,9 +121,13 @@ export default function CinemaChrome({
             <ThemeToggle />
           </div>
         </div>
-      </header>
 
-      <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
+        {/* The arc lives in the bar, so it can never be overlapped by a
+            section scrolling up behind it. */}
+        <div className="relative -mt-8 flex justify-center pb-1">
+          <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
+        </div>
+      </header>
 
       <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex items-end justify-between gap-4 sm:inset-x-6 sm:bottom-5">
         <p className="u-caps pointer-events-auto text-[9px] text-foreground/45 sm:text-[10px]">

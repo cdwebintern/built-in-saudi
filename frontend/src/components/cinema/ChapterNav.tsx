@@ -99,11 +99,13 @@ export default function ChapterNav({
 
   return (
     <>
-      {/* Shallow arc with one node per log, the reference's chapter map */}
+      {/* Shallow arc with one node per log, the reference's chapter map. It
+          sits in the sticky bar's own row, so scrolled sections pass beneath
+          the whole bar instead of crossing the arc. */}
       <nav
         aria-label={hint}
         data-started={started}
-        className="fixed inset-x-0 top-16 z-50 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0 data-[started=false]:pointer-events-none"
+        className="relative z-10 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0 data-[started=false]:pointer-events-none"
       >
         <div className="relative h-12">
           <svg
