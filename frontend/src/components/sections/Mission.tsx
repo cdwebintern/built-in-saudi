@@ -18,7 +18,7 @@ export default function Mission() {
         {LINES.map((key) => (
           <div key={key} className="grid gap-1.5 sm:grid-cols-[6.5rem_1fr] sm:gap-6">
             <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>
-            <dd className="log-copy text-[clamp(13px,1.15vw,16px)]">
+            <dd className="log-copy">
               {t(`lines.${key}.text`)}
             </dd>
           </div>

@@ -18,7 +18,7 @@ export default function Hero() {
         {t("title")}
       </h1>
 
-      <p className="mt-7 font-body text-sm tracking-[0.08em] text-foreground/85 sm:text-base">
+      <p className="section-desc mt-7">
         {t("subtitle")}
       </p>
       <p className="u-caps mt-3 text-muted">{t("role")}</p>
