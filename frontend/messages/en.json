@@ -2,9 +2,9 @@
   "Header": {
     "home": "Home",
     "services": "Services",
+    "blog": "Blog",
     "about": "About",
     "countryDesk": "Country Desk",
-    "career": "Career",
     "contact": "Contact",
     "primaryNav": "Primary",
     "language": "العربية"
@@ -140,10 +140,22 @@
       "contact": "Contact"
     },
     "stats": {
-      "desks": { "value": "19", "label": "Country desks worldwide" },
-      "centres": { "value": "9", "label": "Global fulfilment centres" },
-      "continents": { "value": "3", "label": "Continents covered" },
-      "team": { "value": "1", "label": "Dedicated team, always available" }
+      "desks": {
+        "value": "19",
+        "label": "Country desks worldwide"
+      },
+      "centres": {
+        "value": "9",
+        "label": "Global fulfilment centres"
+      },
+      "continents": {
+        "value": "3",
+        "label": "Continents covered"
+      },
+      "team": {
+        "value": "1",
+        "label": "Dedicated team, always available"
+      }
     },
     "story": {
       "eyebrow": "Who we are",
@@ -266,9 +278,18 @@
     "base": {
       "title": "Where we work",
       "lines": {
-        "base": { "label": "Base", "text": "Global fulfilment centres in Canada, Saudi Arabia, the UAE, India, Georgia, Qatar, Nigeria, the UK and Oman." },
-        "range": { "label": "Desks", "text": "Country desks in 19 markets, from the GCC to the Americas, Europe, Africa, Asia and Australia." },
-        "mode": { "label": "Mode", "text": "Meet us on Zoom, on WhatsApp, or on the ground." }
+        "base": {
+          "label": "Base",
+          "text": "Global fulfilment centres in Canada, Saudi Arabia, the UAE, India, Georgia, Qatar, Nigeria, the UK and Oman."
+        },
+        "range": {
+          "label": "Desks",
+          "text": "Country desks in 19 markets, from the GCC to the Americas, Europe, Africa, Asia and Australia."
+        },
+        "mode": {
+          "label": "Mode",
+          "text": "Meet us on Zoom, on WhatsApp, or on the ground."
+        }
       },
       "modulesTitle": "What we do"
     },
@@ -306,9 +327,18 @@
       }
     },
     "stats": {
-      "desks": { "value": "19", "label": "Country desks worldwide" },
-      "centres": { "value": "9", "label": "Global fulfilment centres" },
-      "continents": { "value": "3", "label": "Continents covered" }
+      "desks": {
+        "value": "19",
+        "label": "Country desks worldwide"
+      },
+      "centres": {
+        "value": "9",
+        "label": "Global fulfilment centres"
+      },
+      "continents": {
+        "value": "3",
+        "label": "Continents covered"
+      }
     }
   },
   "Approach": {
@@ -414,9 +444,18 @@
       "next": "Next steps"
     },
     "details": {
-      "email": { "label": "Email", "value": "business@cdbusinessadvocacy.com" },
-      "office": { "label": "Office", "value": "Doha, Qatar · Riyadh, Saudi Arabia" },
-      "response": { "label": "Response time", "value": "Within one business day" }
+      "email": {
+        "label": "Email",
+        "value": "business@cdbusinessadvocacy.com"
+      },
+      "office": {
+        "label": "Office",
+        "value": "Doha, Qatar · Riyadh, Saudi Arabia"
+      },
+      "response": {
+        "label": "Response time",
+        "value": "Within one business day"
+      }
     },
     "offices": {
       "title": "Global fulfilment centres",
@@ -473,5 +512,22 @@
   },
   "Footer": {
     "rights": "All rights reserved."
+  },
+  "Blog": {
+    "badge": "Journal",
+    "titleLine1": "Notes from",
+    "titleLine2": "the market",
+    "description": "Field notes on entering Saudi Arabia and the wider Gulf: setup sequences, market behaviour and the decisions that decide whether a base earns its keep.",
+    "chapters": {
+      "opening": "Opening",
+      "posts": "Entries"
+    },
+    "index": {
+      "title": "Latest entries",
+      "intro": "Written by the team that files the licences, sits in the meetings and follows the paperwork through."
+    },
+    "read": "Read entry",
+    "back": "All entries",
+    "minutes": "{minutes} min read"
   }
 }

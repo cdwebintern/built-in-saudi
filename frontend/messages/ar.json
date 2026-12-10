@@ -1,10 +1,12 @@
 {
-  "Home": { "title": "صُنع في السعودية", "subtitle": "التحقق من الأساس" },
+  "Home": {
+    "title": "صُنع في السعودية",
+    "subtitle": "التحقق من الأساس"
+  },
   "Header": {
     "home": "الرئيسية",
     "services": "الخدمات",
     "about": "من نحن",
-    "career": "الوظائف",
     "contact": "تواصل معنا",
     "language": "English"
   },
