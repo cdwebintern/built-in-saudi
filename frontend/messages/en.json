@@ -551,7 +551,8 @@
     }
   },
   "Footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "social": "Social links"
   },
   "Blog": {
     "badge": "Journal",
