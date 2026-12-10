@@ -9,6 +9,7 @@ import { Inter, IBM_Plex_Sans_Arabic, Cabin, Exo_2 } from "next/font/google";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SiteLoader from "@/components/layout/SiteLoader";
 import WhatsAppButton from "@/components/cinema/WhatsAppButton";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
@@ -59,7 +60,11 @@ export default async function LocaleLayout({
   suppressHydrationWarning
 >
       <body>
-         <SmoothScroll />
+        <noscript>
+          <style>{`[data-site-loader]{display:none!important}html,body{overflow:auto!important;scrollbar-gutter:auto!important}`}</style>
+        </noscript>
+        <SiteLoader />
+        <SmoothScroll />
         <NextIntlClientProvider>
           <ThemeProvider>
                <Header />

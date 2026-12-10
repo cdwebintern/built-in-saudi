@@ -860,6 +860,7 @@ export default function EarthScene() {
       gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
       style={{ width: "100%", height: "100%" }}
     >
+      <SceneReady />
       <ThemeDriver />
       <NightSky count={isMobile ? 700 : 1800} />
       <AmbientField count={isMobile ? 260 : 520} />
@@ -868,6 +869,20 @@ export default function EarthScene() {
       <CameraRig />
     </Canvas>
   );
+}
+
+// Signals the first-visit curtain that the opening shot has a frame to show.
+function SceneReady() {
+  const fired = useRef(false);
+
+  useFrame(() => {
+    if (fired.current) return;
+    fired.current = true;
+    document.documentElement.dataset.scene = "ready";
+    window.dispatchEvent(new Event("site:scene-ready"));
+  });
+
+  return null;
 }
 
 function NightSky({ count }: { count: number }) {

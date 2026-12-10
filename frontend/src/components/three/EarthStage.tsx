@@ -71,6 +71,7 @@ export default function EarthStage() {
     <div
       ref={ref}
       aria-hidden
+      data-earth-stage
       className="pointer-events-none fixed inset-0 z-0 bg-background"
     >
       <Backdrop />
