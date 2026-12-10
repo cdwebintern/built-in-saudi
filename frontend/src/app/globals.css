@@ -652,47 +652,6 @@ body:has([data-cinema]) > footer[data-site-footer] {
   color: var(--foreground);
 }
 
-/* Cursor: a ring that opens up over anything clickable */
-/* The ring replaces the system cursor, but only where a pointer can hover;
-   touch devices and keyboard users keep their normal affordances. */
-@media (pointer: fine) {
-  .cinema,
-  .cinema a,
-  .cinema button {
-    cursor: none;
-  }
-}
-
-@media (pointer: coarse) {
-  .cine-cursor {
-    display: none;
-  }
-}
-
-.cine-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -12px;
-  border: 1px solid color-mix(in srgb, var(--glow) 70%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.2s, border-color 0.2s, background-color 0.2s;
-}
-
-.cine-cursor[data-on] {
-  opacity: 1;
-}
-
-.cine-cursor[data-hover] {
-  border-color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
-}
-
 /* Chapter arc: nodes and the caption sit straight on the sky, so both need a
    halo in the paper colour of the current theme. */
 .chapter-caption {

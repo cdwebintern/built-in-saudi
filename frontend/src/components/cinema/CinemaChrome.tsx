@@ -4,7 +4,6 @@ import HomeLink from "@/components/layout/HomeLink";
 import { SITE } from "@/lib/site";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import ChapterNav, { type Chapter } from "./ChapterNav";
-import Cursor from "./Cursor";
 import { CHAPTER_KEYS } from "./chapters";
 
 // Fixed furniture for the cinema routes: it replaces the site bar entirely, so
@@ -102,7 +101,6 @@ export default function CinemaChrome({
       <div aria-hidden className="cine-grain" />
       <div aria-hidden className="cine-scanlines" />
       <div aria-hidden className="cine-vignette" />
-      <Cursor />
     </>
   );
 }
