@@ -149,16 +149,6 @@ export default function ChapterNav({
           {pad(active)} {chapters[active]?.label}
         </p>
       </nav>
-
-      {/* Scroll cue: only while the opening is on screen */}
-      <div
-        aria-hidden
-        className={`pointer-events-none fixed inset-x-0 bottom-16 z-50 flex flex-col items-center gap-2 text-glow/70 transition-opacity duration-500 sm:bottom-6 ${
-          active === 0 ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <span className="block h-8 w-px bg-gradient-to-b from-glow/80 to-transparent motion-safe:animate-pulse" />
-      </div>
     </>
   );
 }
