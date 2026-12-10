@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import AboutStage from "@/components/three/AboutStage";
@@ -7,7 +8,12 @@ import { SITE } from "@/lib/site";
 
 const STATS = ["desks", "centres", "continents", "team"] as const;
 const PRINCIPLES = ["mission", "vision"] as const;
-const TEAM = ["support", "office", "experts"] as const;
+const TEAM = [
+  { key: "layla", image: "/images/team/layla.jpg" },
+  { key: "omar", image: "/images/team/omar.jpg" },
+  { key: "sara", image: "/images/team/sara.jpg" },
+  { key: "yusuf", image: "/images/team/yusuf.jpg" },
+] as const;
 const VALUES = ["setup", "export", "advocacy", "support"] as const;
 
 // The about route is the same night shoot as the home page: an opening title
@@ -105,28 +111,45 @@ export default function About() {
           <p>{t("team.text")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-          {TEAM.map((key, i) => (
-            <li key={key} className="border-t border-border/50 pt-3">
-              <p className="flex gap-3 text-sm">
-                <span className="u-caps pt-0.5 text-glow/50">
+        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+          {TEAM.map(({ key, image }, i) => (
+            <li key={key} className="group border-t border-border/50 pt-3">
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface/40">
+                <Image
+                  src={image}
+                  alt={t(`team.people.${key}.name`)}
+                  fill
+                  sizes="(min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-top opacity-90 grayscale-[35%] transition duration-700 group-hover:opacity-100 group-hover:grayscale-0"
+                />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
+                <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-medium text-foreground">
-                  {t(`team.roles.${key}.title`)}
-                </span>
+              </div>
+              <p className="mt-3 font-display text-lg leading-snug text-foreground">
+                {t(`team.people.${key}.name`)}
               </p>
-              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
-                {t(`team.roles.${key}.text`)}
+              <p className="u-caps mt-2 text-[9px] text-accent/90">
+                {t(`team.people.${key}.role`)}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+                {t(`team.people.${key}.desk`)}
               </p>
             </li>
           ))}
         </ul>
       </Log>
 
-      {/* Log 03 — the principles, printed as a manifest */}
+      {/* Log 03 — the setup desk: the offer, then the four services */}
       <Log id="values" index={3} count={4} title={t("values.title")}>
-        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <p className="u-caps text-accent/90">{t("values.eyebrow")}</p>
+
+        <div className="log-copy mt-4">
+          <p>{t("values.intro")}</p>
+        </div>
+
+        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           {VALUES.map((key, i) => (
             <li key={key} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
@@ -143,14 +166,17 @@ export default function About() {
             </li>
           ))}
         </ul>
+
+        <Link
+          href="/contact"
+          className="bracket-btn mt-9 inline-flex px-5 py-3 text-[10px]"
+        >
+          {t("values.cta")}
+        </Link>
       </Log>
 
       {/* Log 04 — the handover */}
       <Log id="contact" index={4} count={4} title={t("cta.title")} align="center">
-        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
-          <p>{t("cta.text")}</p>
-        </div>
-
         <div className="mt-10 flex flex-col items-center gap-5">
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("cta.button")}

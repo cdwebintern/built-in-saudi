@@ -8,44 +8,75 @@ import {
   CanvasTexture,
   Color,
   MathUtils,
+  QuadraticBezierCurve3,
   SRGBColorSpace,
+  Vector3,
   type Group,
   type MeshBasicMaterial,
-  type MeshStandardMaterial,
+  type PointsMaterial,
 } from "three";
 
 // ---------------------------------------------------------------------------
-// Look of the about scene in each theme.
-// A faceted sandstone monument rises in stacked slabs, with a gold ring and a
-// small floating gem. Same palette as the desert journey on the home page.
+// The about scene: the desk network itself.
+// The home page opens on a planet that folds into the Kingdom and rises into a
+// tower. The about page needs its own object, so its backdrop is the working
+// network: a wireframe globe with one marker per country desk, thin trade
+// routes arcing off the surface and three gold orbit rings turning against it.
+// Same palette as the rest of the site, same slow drift.
 // ---------------------------------------------------------------------------
-const NIGHT = {
-  stone: new Color("#2f5545"),
-  stoneTop: new Color("#456f5b"),
-  gold: new Color("#E8C77A"),
-  glow: new Color("#3DDC97"),
-};
 const DAY = {
-  stone: new Color("#c2a56d"),
-  stoneTop: new Color("#dcc38e"),
-  gold: new Color("#A8822E"),
+  line: new Color("#146B4A"),
+  node: new Color("#A8822E"),
+  route: new Color("#1E7A5E"),
   glow: new Color("#14A35E"),
 };
+const NIGHT = {
+  line: new Color("#3DDC97"),
+  node: new Color("#E8C77A"),
+  route: new Color("#3DDC97"),
+  glow: new Color("#3DDC97"),
+};
 
-// Stacked slabs: w = footprint, h = height, y = center height, rot = yaw,
-// tone = how much the slab is lifted toward the highlight color.
-const BLOCKS = [
-  { w: 3.6, h: 0.45, y: -1.75, rot: 0.1, tone: 0.55 },
-  { w: 3.05, h: 0.42, y: -1.3, rot: -0.16, tone: 0.68 },
-  { w: 2.5, h: 0.4, y: -0.88, rot: 0.24, tone: 0.8 },
-  { w: 2.0, h: 0.38, y: -0.48, rot: -0.3, tone: 0.92 },
-  { w: 1.55, h: 0.36, y: -0.1, rot: 0.38, tone: 1.02 },
-  { w: 1.15, h: 0.34, y: 0.26, rot: -0.45, tone: 1.1 },
-  { w: 0.8, h: 0.32, y: 0.6, rot: 0.55, tone: 1.16 },
-  { w: 0.5, h: 0.3, y: 0.92, rot: -0.62, tone: 1.22 },
-];
+const RADIUS = 2;
+// One marker per country desk.
+const DESKS = 19;
+// Every route joins a desk to the desk seven places around the globe, which
+// spreads the arcs evenly instead of clustering them into one belt.
+const ROUTE_STEP = 7;
+const ROUTES = 8;
 
-// Soft round glow used under the monument
+// Even coverage of a sphere: the golden-angle spiral, so the markers never
+// bunch at a pole however many desks the company opens.
+function deskPoints(count: number, radius: number) {
+  const points: Vector3[] = [];
+  const golden = Math.PI * (3 - Math.sqrt(5));
+
+  for (let i = 0; i < count; i++) {
+    const y = 1 - (i / (count - 1)) * 2;
+    const ring = Math.sqrt(Math.max(0, 1 - y * y));
+    const theta = golden * i;
+    points.push(
+      new Vector3(
+        Math.cos(theta) * ring * radius,
+        y * radius,
+        Math.sin(theta) * ring * radius,
+      ),
+    );
+  }
+
+  return points;
+}
+
+// A route lifts off the surface at its midpoint, so the arcs read as traffic
+// between desks rather than as chords cut through the globe.
+function routeCurve(from: Vector3, to: Vector3, radius: number) {
+  const mid = from.clone().add(to).multiplyScalar(0.5);
+  if (mid.lengthSq() < 0.01) mid.set(0, 1, 0);
+  mid.normalize().multiplyScalar(radius * 1.28);
+  return new QuadraticBezierCurve3(from, mid, to.clone());
+}
+
+// Soft round glow used under the network
 function makeGlowTexture() {
   const size = 256;
   const c = document.createElement("canvas");
@@ -69,27 +100,38 @@ function makeGlowTexture() {
   return tex;
 }
 
-function Monument() {
+function Network() {
   const group = useRef<Group>(null);
-  const ring = useRef<Group>(null);
-  const gem = useRef<Group>(null);
-  const stoneMats = useRef<(MeshStandardMaterial | null)[]>([]);
-  const gemMat = useRef<MeshStandardMaterial>(null);
-  const ringMat = useRef<MeshBasicMaterial>(null);
+  const ringGroups = useRef<(Group | null)[]>([]);
+  const ringMats = useRef<(MeshBasicMaterial | null)[]>([]);
+  const routeMats = useRef<(MeshBasicMaterial | null)[]>([]);
+  const lineMat = useRef<MeshBasicMaterial>(null);
+  const shellMat = useRef<MeshBasicMaterial>(null);
   const glowMat = useRef<MeshBasicMaterial>(null);
+  const nodeMat = useRef<PointsMaterial>(null);
   const dark = useRef(0);
   const mouse = useRef({ x: 0, y: 0 });
+  const progress = useRef(0);
+  const spin = useRef(0);
 
   // Safe: this component never renders on the server
   const glowTexture = useMemo(() => makeGlowTexture(), []);
-  // Pre-mixed slab colors, so the frame loop allocates nothing
-  const slabColors = useMemo(
+  const points = useMemo(() => deskPoints(DESKS, RADIUS), []);
+  const nodePositions = useMemo(() => {
+    const arr = new Float32Array(DESKS * 3);
+    points.forEach((p, i) => {
+      arr[i * 3] = p.x;
+      arr[i * 3 + 1] = p.y;
+      arr[i * 3 + 2] = p.z;
+    });
+    return arr;
+  }, [points]);
+  const routes = useMemo(
     () =>
-      BLOCKS.map((b) => ({
-        day: DAY.stone.clone().lerp(DAY.stoneTop, b.tone),
-        night: NIGHT.stone.clone().lerp(NIGHT.stoneTop, b.tone),
-      })),
-    [],
+      Array.from({ length: ROUTES }, (_, i) =>
+        routeCurve(points[i], points[(i + ROUTE_STEP) % DESKS], RADIUS),
+      ),
+    [points],
   );
   const reduceMotion = useMemo(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -107,44 +149,88 @@ function Monument() {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  useFrame((state, delta) => {
-    const k = dark.current;
-    const target = document.documentElement.classList.contains("dark") ? 1 : 0;
-    dark.current = MathUtils.damp(k, target, 4, delta);
+  // Page progress, so scrolling turns the network instead of leaving it to
+  // idle spin alone. rAF-throttled: this rides the same frames as Lenis.
+  useEffect(() => {
+    let frame = 0;
 
+    const read = () => {
+      frame = 0;
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight;
+      progress.current =
+        max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+
+  useFrame((state, delta) => {
+    const target = document.documentElement.classList.contains("dark") ? 1 : 0;
+    dark.current = MathUtils.damp(dark.current, target, 4, delta);
+
+    const k = dark.current;
     const t = state.clock.elapsedTime;
+
+    spin.current = MathUtils.damp(spin.current, progress.current * 1.7, 4, delta);
 
     const g = group.current;
     if (g) {
-      g.rotation.y = reduceMotion ? 0.35 : t * 0.16 + 0.35;
-      g.position.y = reduceMotion ? 0 : Math.sin(t * 0.7) * 0.07;
-    }
-    if (ring.current) {
-      ring.current.rotation.z = reduceMotion ? 0 : t * -0.28;
-    }
-    if (gem.current) {
-      gem.current.rotation.y = reduceMotion ? 0 : t * 0.5;
-      gem.current.position.y = 1.8 + (reduceMotion ? 0 : Math.sin(t * 1.1) * 0.08);
+      g.rotation.y = (reduceMotion ? 0.45 : t * 0.11) + spin.current;
+      g.rotation.x = MathUtils.lerp(0.18, 0.3, k);
+      g.position.y = reduceMotion ? 0 : Math.sin(t * 0.55) * 0.08;
+
+      // The copy owns the left column, so the network keeps to the right and
+      // shrinks into the free space above the text on phones.
+      const aspect = state.size.width / state.size.height;
+      const narrow = aspect < 0.9;
+      g.position.x = MathUtils.damp(g.position.x, narrow ? 0 : 1.2, 3, delta);
+      g.scale.setScalar(MathUtils.damp(g.scale.x, narrow ? 0.72 : 1, 3, delta));
     }
 
-    // Fade every material between the day and night palettes
-    const k2 = dark.current;
-    stoneMats.current.forEach((m, i) => {
-      const colors = slabColors[i];
-      if (!m || !colors) return;
-      m.color.lerpColors(colors.day, colors.night, k2);
+    ringGroups.current.forEach((ring, i) => {
+      if (!ring) return;
+      ring.rotation.z = reduceMotion ? i : t * (i % 2 === 0 ? 0.14 : -0.18) + i;
     });
-    if (gemMat.current) {
-      gemMat.current.color.lerpColors(DAY.gold, NIGHT.gold, k2);
-      gemMat.current.emissive.lerpColors(DAY.glow, NIGHT.glow, k2);
+
+    // Fade every material between the day and night palettes
+    if (lineMat.current) {
+      lineMat.current.color.lerpColors(DAY.line, NIGHT.line, k);
+      lineMat.current.opacity = MathUtils.lerp(0.3, 0.42, k);
     }
-    if (ringMat.current) {
-      ringMat.current.color.lerpColors(DAY.gold, NIGHT.gold, k2);
-      ringMat.current.opacity = MathUtils.lerp(0.7, 0.95, k2);
+    if (nodeMat.current) {
+      nodeMat.current.color.lerpColors(DAY.node, NIGHT.node, k);
+      nodeMat.current.opacity =
+        MathUtils.lerp(0.85, 1, k) * (reduceMotion ? 1 : 0.82 + 0.18 * Math.sin(t * 1.8));
+    }
+    routeMats.current.forEach((m) => {
+      if (!m) return;
+      m.color.lerpColors(DAY.route, NIGHT.route, k);
+      m.opacity = MathUtils.lerp(0.22, 0.4, k);
+    });
+    ringMats.current.forEach((m) => {
+      if (!m) return;
+      m.color.lerpColors(DAY.node, NIGHT.node, k);
+      m.opacity = MathUtils.lerp(0.35, 0.6, k);
+    });
+    if (shellMat.current) {
+      shellMat.current.color.lerpColors(DAY.glow, NIGHT.glow, k);
+      shellMat.current.opacity = MathUtils.lerp(0.05, 0.12, k);
     }
     if (glowMat.current) {
-      glowMat.current.color.lerpColors(DAY.glow, NIGHT.glow, k2);
-      glowMat.current.opacity = MathUtils.lerp(0.16, 0.3, k2);
+      glowMat.current.color.lerpColors(DAY.glow, NIGHT.glow, k);
+      glowMat.current.opacity = MathUtils.lerp(0.14, 0.28, k);
     }
 
     if (reduceMotion) return;
@@ -167,56 +253,100 @@ function Monument() {
 
   return (
     <group ref={group}>
-      {/* Sandstone slabs */}
-      {BLOCKS.map((b, i) => (
-        <mesh key={i} position={[0, b.y, 0]} rotation={[0, b.rot, 0]}>
-          <boxGeometry args={[b.w, b.h, b.w * 0.86]} />
-          <meshStandardMaterial
+      {/* The globe itself, drawn only where the geodesic edges are */}
+      <mesh>
+        <icosahedronGeometry args={[RADIUS, 2]} />
+        <meshBasicMaterial
+          ref={lineMat}
+          color="#3DDC97"
+          wireframe
+          transparent
+          opacity={0.35}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Interior wash, so the sphere has volume rather than reading as mesh */}
+      <mesh scale={0.86}>
+        <sphereGeometry args={[RADIUS, 24, 24]} />
+        <meshBasicMaterial
+          ref={shellMat}
+          color="#3DDC97"
+          transparent
+          opacity={0.1}
+          blending={AdditiveBlending}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </mesh>
+
+      {/* Trade routes between desks */}
+      {routes.map((curve, i) => (
+        <mesh key={i}>
+          <tubeGeometry args={[curve, 32, 0.008, 4, false]} />
+          <meshBasicMaterial
             ref={(m) => {
-              stoneMats.current[i] = m;
+              routeMats.current[i] = m;
             }}
-            color="#3f6f59"
-            roughness={0.85}
-            metalness={0.08}
-            flatShading
+            color="#3DDC97"
+            transparent
+            opacity={0.35}
+            depthWrite={false}
+            toneMapped={false}
           />
         </mesh>
       ))}
 
-      {/* Floating gem above the stack */}
-      <group ref={gem} position={[0, 1.8, 0]}>
-        <mesh>
-          <octahedronGeometry args={[0.32, 0]} />
-          <meshStandardMaterial
-            ref={gemMat}
-            color="#E8C77A"
-            emissive="#3DDC97"
-            emissiveIntensity={0.5}
-            metalness={0.5}
-            roughness={0.25}
-            flatShading
-          />
-        </mesh>
+      {/* One marker per country desk */}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          ref={nodeMat}
+          color="#E8C77A"
+          size={0.13}
+          sizeAttenuation
+          transparent
+          opacity={1}
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </points>
 
-        {/* Gold orbit ring */}
-        <group ref={ring} rotation={[Math.PI / 2.4, 0, 0]}>
+      {/* Orbit rings: the network's bearings */}
+      {[
+        { radius: 2.45, tilt: [Math.PI / 2.6, 0, 0.35] },
+        { radius: 2.75, tilt: [Math.PI / 2.15, 0.45, 0] },
+        { radius: 3.05, tilt: [Math.PI / 1.85, 0, 0.95] },
+      ].map((ring, i) => (
+        <group
+          key={ring.radius}
+          ref={(el) => {
+            ringGroups.current[i] = el;
+          }}
+          rotation={ring.tilt as [number, number, number]}
+        >
           <mesh>
-            <torusGeometry args={[2.05, 0.018, 8, 140]} />
+            <torusGeometry args={[ring.radius, 0.009, 6, 180]} />
             <meshBasicMaterial
-              ref={ringMat}
+              ref={(m) => {
+                ringMats.current[i] = m;
+              }}
               color="#C9A24B"
               transparent
-              opacity={0.9}
-              toneMapped={false}
+              opacity={0.5}
               depthWrite={false}
+              toneMapped={false}
             />
           </mesh>
         </group>
-      </group>
+      ))}
 
       {/* Glow on the ground */}
-      <mesh position={[0, -2.15, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[9, 9]} />
+      <mesh position={[0, -2.7, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[10, 10]} />
         <meshBasicMaterial
           ref={glowMat}
           map={glowTexture}
@@ -252,15 +382,13 @@ export default function AboutScene() {
     <div ref={host} className="h-full w-full">
       <Canvas
         frameloop={active ? "always" : "never"}
-        camera={{ position: [0, 0.7, 8.5], fov: 42, near: 0.1, far: 60 }}
+        camera={{ position: [0, 0.7, 8.8], fov: 42, near: 0.1, far: 60 }}
         dpr={[1, 1.5]}
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         style={{ width: "100%", height: "100%" }}
       >
-        <ambientLight intensity={0.55} />
-        {/* Key light from the front-left, so slab faces toward you are lit */}
-        <directionalLight position={[-5, 7, 6]} intensity={2.6} color="#ffe9b8" />
-        <pointLight position={[0, -1.4, 3]} intensity={4} color="#C9A24B" />
+        <ambientLight intensity={0.6} />
+        <directionalLight position={[-5, 7, 6]} intensity={1.6} color="#ffe9b8" />
 
         <Sparkles
           count={isMobile ? 30 : 70}
@@ -272,7 +400,7 @@ export default function AboutScene() {
           color="#C9A24B"
         />
 
-        <Monument />
+        <Network />
       </Canvas>
     </div>
   );

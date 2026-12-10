@@ -136,7 +136,7 @@
       "opening": "About",
       "story": "Who we are",
       "team": "Meet the team",
-      "values": "How we help",
+      "values": "Business setup",
       "contact": "Contact"
     },
     "stats": {
@@ -161,24 +161,34 @@
     "team": {
       "title": "Meet the team",
       "text": "A dedicated team of professionals across our country desks and global fulfilment centres, always available to give you the tailored advice and support you need.",
-      "roles": {
-        "support": {
-          "title": "Customer Support Leads",
-          "text": "Your first point of contact in every market, from the first meeting to the day your business is operating."
+      "people": {
+        "layla": {
+          "name": "Layla Al-Harbi",
+          "role": "Customer Support Lead",
+          "desk": "Riyadh desk · Saudi Arabia"
         },
-        "office": {
-          "title": "Office Managers",
-          "text": "Keep each office running so your setup, filings and appointments move without delays."
+        "omar": {
+          "name": "Omar Haddad",
+          "role": "Office Manager",
+          "desk": "Jeddah office · Saudi Arabia"
         },
-        "experts": {
-          "title": "Business setup & export experts",
-          "text": "Formation, licensing, documentation and market entry advice, matched to the market you are entering."
+        "sara": {
+          "name": "Sara Nassar",
+          "role": "Business setup specialist",
+          "desk": "Formation & licensing · Doha"
+        },
+        "yusuf": {
+          "name": "Yusuf Rahman",
+          "role": "Export & market entry advisor",
+          "desk": "Trade documentation · Dubai"
         }
       }
     },
     "values": {
-      "eyebrow": "How we can help",
-      "title": "Advocacy is empathy, compassion and community at work",
+      "eyebrow": "Start your business in Saudi Arabia",
+      "title": "Business setup services",
+      "intro": "Speak to our experts about setting up in the Kingdom, then grow through any of our 19 country desks. We handle the formation, the licensing and the introductions, so you can keep your attention on the market.",
+      "cta": "Speak to our experts",
       "items": {
         "setup": {
           "title": "Business setup",
@@ -200,7 +210,6 @@
     },
     "cta": {
       "title": "Let's take your business global",
-      "text": "“Global growth achieved, thanks.” — Harshel, Built in Saudi client",
       "button": "Speak to our experts"
     }
   },
