@@ -13,7 +13,7 @@ export default async function CinemaColophon() {
   return (
     <div
       data-cinema-colophon
-      className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-border/40 px-4 pb-8 pt-6 sm:px-6"
+      className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-4 pb-8 pt-6 sm:px-6"
     >
       <p className="u-caps text-[9px] text-foreground/45 sm:text-[10px]">
         © <CurrentYear /> {SITE.name}
