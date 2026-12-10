@@ -29,7 +29,7 @@ export default function Closing() {
           {LINES.map((key) => (
             <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
               <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>
-              <dd className="log-copy text-[clamp(14px,1.35vw,18px)]">
+              <dd className="log-copy text-[clamp(13px,1.15vw,16px)]">
                 {t(`lines.${key}.text`)}
               </dd>
             </div>

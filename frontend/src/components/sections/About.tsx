@@ -46,7 +46,7 @@ export default function About() {
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="mt-7 max-w-[34em] font-body text-base tracking-[0.08em] text-foreground/85 sm:text-xl">
+        <p className="mt-7 max-w-[34em] font-body text-sm tracking-[0.08em] text-foreground/85 sm:text-base">
           {t("description")}
         </p>
 
