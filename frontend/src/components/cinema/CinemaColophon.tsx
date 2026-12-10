@@ -1,4 +1,6 @@
+import { getTranslations } from "next-intl/server";
 import { SITE } from "@/lib/site";
+import SocialLinks from "@/components/ui/SocialLinks";
 
 // Prerendering forbids reading the clock, so cache the year instead of making
 // the whole route dynamic for one line of chrome.
@@ -10,14 +12,20 @@ async function CurrentYear() {
 // Signs off the cinema pages in the page flow: the copyright and the review
 // prompt scroll with the content instead of hanging in the fixed furniture.
 export default async function CinemaColophon() {
+  const t = await getTranslations("Footer");
+
   return (
     <div
       data-cinema-colophon
       className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-4 pb-8 pt-6 sm:px-6"
     >
-      <p className="u-caps text-[9px] text-foreground/45 sm:text-[10px]">
-        © <CurrentYear /> {SITE.name}
-      </p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p className="u-caps text-[9px] text-foreground/45 sm:text-[10px]">
+          © <CurrentYear /> {SITE.name}
+        </p>
+
+        <SocialLinks label={t("social")} className="gap-3" />
+      </div>
 
       <a
         href={SITE.googleReview}
