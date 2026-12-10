@@ -1,0 +1,149 @@
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import Backdrop from "@/components/cinema/Backdrop";
+import CinemaChrome from "@/components/cinema/CinemaChrome";
+import Log from "@/components/cinema/Log";
+import { SITE } from "@/lib/site";
+
+const SERVICES = [
+  "businessAdvocacy",
+  "businessIntelligence",
+  "businessMapping",
+  "corporateProfiling",
+  "corporateTradeAmbassador",
+  "countryEntryStrategy",
+  "globalExhibitionPass",
+  "internationalTradeSupport",
+  "licensingProcess",
+  "meetingTradeAmbassador",
+  "samplePrototype",
+  "virtualBusinessNetwork",
+] as const;
+
+// The services route continues the night shoot: an opening title card over the
+// dusk landscape, then the service manifest and the markets it is offered in.
+export default function ServicesPage() {
+  const t = useTranslations("ServicesPage");
+  const items = useTranslations("ServicesPage.services.items");
+  const story = useTranslations("Story");
+
+  const chapters = [
+    { id: "beginning", label: t("chapters.opening") },
+    { id: "services", label: t("chapters.services") },
+    { id: "markets", label: t("chapters.markets") },
+    { id: "contact", label: t("chapters.contact") },
+  ];
+
+  return (
+    <>
+      {/* Fixed dusk landscape, same backdrop as the home stage */}
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 z-0 bg-background"
+      >
+        <Backdrop />
+        <div className="absolute inset-0 bg-background/25 lg:bg-transparent lg:bg-linear-to-r lg:from-background/60 lg:via-background/15 lg:to-transparent" />
+      </div>
+
+      <CinemaChrome
+        chapters={chapters}
+        hint={story("hint")}
+        current="services"
+      />
+
+      {/* Opening credits */}
+      <section
+        id="beginning"
+        data-chapter="beginning"
+        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+      >
+        <p className="u-caps text-accent/90">{t("badge")}</p>
+
+        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+          <span className="block">{t("titleLine1")}</span>
+          <span className="block">{t("titleLine2")}</span>
+        </h1>
+
+        <p className="mt-7 max-w-[34em] font-body text-sm tracking-[0.08em] text-foreground/85 sm:text-base">
+          {t("description")}
+        </p>
+
+        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+          <a href="#services" className="bracket-btn">
+            {t("primaryCta")}
+          </a>
+          <Link
+            href="/contact"
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {t("secondaryCta")}
+          </Link>
+        </div>
+      </section>
+
+      {/* Log 01 — the service manifest */}
+      <Log id="services" index={1} count={3} title={t("services.title")}>
+        <div className="log-copy log-copy--caret">
+          <p>{t("services.intro")}</p>
+        </div>
+
+        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          {SERVICES.map((key, i) => (
+            <li key={key} className="border-t border-border/50 pt-3">
+              <p className="flex gap-3 text-sm">
+                <span className="u-caps pt-0.5 text-glow/50">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-medium text-foreground">
+                  {items(`${key}.title`)}
+                </span>
+              </p>
+              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+                {items(`${key}.description`)}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Log>
+
+      {/* Log 02 — the markets the setup desk covers */}
+      <Log id="markets" index={2} count={3} title={t("markets.title")}>
+        <div className="log-copy log-copy--caret">
+          <p>{t("markets.intro")}</p>
+        </div>
+
+        <Link
+          href="/country-desk"
+          className="bracket-btn mt-8 px-5 py-3 text-[10px]"
+        >
+          {t("markets.cta")}
+        </Link>
+      </Log>
+
+      {/* Log 03 — the handover */}
+      <Log
+        id="contact"
+        index={3}
+        count={3}
+        title={t("contact.title")}
+        align="center"
+      >
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+          <p>{t("contact.text")}</p>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-5">
+          <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
+            {t("contact.button")}
+          </Link>
+          <a
+            href={`mailto:${SITE.email}`}
+            className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
+          >
+            {SITE.email}
+          </a>
+        </div>
+      </Log>
+    </>
+  );
+}

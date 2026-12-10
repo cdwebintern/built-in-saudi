@@ -47,6 +47,84 @@
       }
     }
   },
+  "ServicesPage": {
+    "badge": "Services · Built in Saudi",
+    "titleLine1": "How we can support",
+    "titleLine2": "your global journey",
+    "description": "From company formation to fulfilment, we handle the route into a new market: setup, licensing, compliance and the local desk that keeps it running.",
+    "primaryCta": "Explore the services",
+    "secondaryCta": "Book a free meeting",
+    "chapters": {
+      "opening": "Services",
+      "services": "What we do",
+      "markets": "Markets",
+      "contact": "Get started"
+    },
+    "services": {
+      "title": "What we do",
+      "intro": "Twelve services, one route: from the market study and the licensing file to the ambassador who represents your interests and the network that keeps the business running.",
+      "items": {
+        "businessAdvocacy": {
+          "title": "Business Advocacy",
+          "description": "We influence the policies and decisions that affect your business, so your interests are represented where it counts."
+        },
+        "businessIntelligence": {
+          "title": "Business Intelligence",
+          "description": "Market research and competitive reporting on the sectors, buyers and regulations that shape your target market."
+        },
+        "businessMapping": {
+          "title": "Business Mapping",
+          "description": "We map the route to market: the authorities, partners, suppliers and distribution channels your entry depends on."
+        },
+        "corporateProfiling": {
+          "title": "Corporate Profiling",
+          "description": "A due-diligence profile of the partners, agents and competitors you plan to work with before you commit."
+        },
+        "corporateTradeAmbassador": {
+          "title": "Corporate Trade Ambassador",
+          "description": "A named trade ambassador representing your company in the market, from introductions to negotiations."
+        },
+        "countryEntryStrategy": {
+          "title": "Country Entry Strategy",
+          "description": "A staged plan for entering the market: entity type, licensing route, timing and the cost of getting there."
+        },
+        "globalExhibitionPass": {
+          "title": "Global Exhibition Pass",
+          "description": "Access to international trade fairs and exhibitions, with the stand, the schedule and the follow-up handled."
+        },
+        "internationalTradeSupport": {
+          "title": "International Trade Support",
+          "description": "Export documentation, Incoterms, shipping and customs guidance from the first order to repeat trade."
+        },
+        "licensingProcess": {
+          "title": "Licensing Process",
+          "description": "Registrations, permits and filings handled directly with the ministries and authorities your sector depends on."
+        },
+        "meetingTradeAmbassador": {
+          "title": "Meeting Trade Ambassador",
+          "description": "A working session with our trade ambassador in the market, covering the route, the contacts and the next steps."
+        },
+        "samplePrototype": {
+          "title": "Sample / Prototype · Local Availability",
+          "description": "We place samples and prototypes in the market so buyers can test them, and report on local availability and demand."
+        },
+        "virtualBusinessNetwork": {
+          "title": "Virtual Business Network",
+          "description": "A remote desk that keeps your company present in the market without a local office, team or address."
+        }
+      }
+    },
+    "markets": {
+      "title": "Start your business in any market",
+      "intro": "Our country desks cover the Gulf, Europe, Africa, Asia and the Americas, backed by global fulfilment centres. Wherever you want to land, the local desk handles the licensing, registration and launch.",
+      "cta": "See the country desks"
+    },
+    "contact": {
+      "title": "Tell us where you want to grow",
+      "text": "One conversation, one inbox, one person on your file. Send us the market you have in mind and we will come back with the route, the documents and the timeline.",
+      "button": "Start the conversation"
+    }
+  },
   "About": {
     "badge": "About Built in Saudi",
     "titleLine1": "Who we are",
