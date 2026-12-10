@@ -157,7 +157,6 @@ export default function ChapterNav({
           active === 0 ? "opacity-100" : "opacity-0"
         }`}
       >
-        <span className="u-caps text-[10px]">{hint}</span>
         <span className="block h-8 w-px bg-gradient-to-b from-glow/80 to-transparent motion-safe:animate-pulse" />
       </div>
     </>
