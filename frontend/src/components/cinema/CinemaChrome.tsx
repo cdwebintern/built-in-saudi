@@ -17,7 +17,7 @@ export default function CinemaChrome({
   chapters?: Chapter[];
   hint?: string;
   /** Page the chrome sits on; its own link is left out of the bottom rail. */
-  current?: "home" | "about" | "services" | "countryDesk" | "contact";
+  current?: "home" | "about" | "services" | "blog" | "countryDesk" | "contact";
 } = {}) {
   const t = useTranslations("Story");
   const tHeader = useTranslations("Header");
@@ -33,7 +33,7 @@ export default function CinemaChrome({
     { href: "/about", label: tHeader("about") },
     { href: "/services", label: tHeader("services") },
     { href: "/country-desk", label: tHeader("countryDesk") },
-    { href: "/contact", label: tHeader("career") },
+    { href: "/blog", label: tHeader("blog") },
   ] as const;
 
   return (

@@ -13,6 +13,7 @@ export default function Header() {
     { href: "/services", label: t("services") },
     { href: "/about", label: t("about") },
     { href: "/country-desk", label: t("countryDesk") },
+    { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },
   ];
 
