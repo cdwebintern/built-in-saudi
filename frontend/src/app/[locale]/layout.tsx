@@ -9,6 +9,7 @@ import { Inter, IBM_Plex_Sans_Arabic, Cabin, Exo_2 } from "next/font/google";
 import SmoothScroll from "@/components/effects/SmoothScroll";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import WhatsAppButton from "@/components/cinema/WhatsAppButton";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-latin" });
 // Cinema typography: Cabin for wide-tracked titles, Exo 2 for the log copy.
@@ -64,6 +65,9 @@ export default async function LocaleLayout({
                <Header />
     {children}
     <Footer />
+            {/* A direct child of <body>: no page wrapper, transform or
+                overflow clip can move or hide the floating action. */}
+            <WhatsAppButton />
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

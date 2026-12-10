@@ -92,12 +92,18 @@ html {
   --cloud: 80 110 100;
 }
 
+/* The floating WhatsApp action hangs off <body>, outside `.cinema`, so the
+   body carries the two cinema tokens it paints with. */
 body:has([data-cinema]) {
   background: #f7f5ef;
+  --surface: #ffffff;
+  --glow: #0e8a4e;
 }
 
 .dark body:has([data-cinema]) {
   background: #05070a;
+  --surface: #081118;
+  --glow: #a9ecff;
 }
 
 /* The home page ships its own fixed chrome; the site bar would fight it. */
