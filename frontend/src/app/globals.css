@@ -46,6 +46,12 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Anchors land clear of the sticky cinema bar. The smooth glide itself comes
+   from Lenis; CSS smooth scrolling would fight it and stutter. */
+html {
+  scroll-padding-top: 6rem;
+}
+
 /* ---------------------------------------------------------------------------
    Cinema mode. Every route is one continuous shot, so it carries its own
    palette: the desert at first light, or the night version under `.dark`.
