@@ -2,15 +2,15 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #F7F5EF;
+  --background: #F8FAFC;
   --surface: #FFFFFF;
-  --surface-2: #EFEBE0;
-  --border: #DDD6C4;
-  --foreground: #0B1A14;
-  --muted: #5C6F65;
-  --primary: #006C35;
-  --accent: #A8822E;
-  --glow: #14A35E;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --foreground: #011E28;
+  --muted: #64748B;
+  --primary: #035772;
+  --accent: #DFA82C;
+  --glow: #057B9F;
   /* Every section description under a heading reads this size, so the copy
      stays uniform from route to route. */
   --desc-size: clamp(12.5px, 1.18vw, 16px);
@@ -65,19 +65,20 @@ html {
   color-scheme: light;
   /* The holo glows bleed past their text block; never let that widen the page */
   overflow-x: clip;
-  /* Day palette: the Kingdom at first light. The night shot lives under .dark. */
-  --background: #f7f5ef;
+  /* Day palette: cool slate and teal under a sober institutional light. The
+     night shot lives under .dark. */
+  --background: #f8fafc;
   --surface: #ffffff;
-  --surface-2: #efeade;
-  --border: #ddd6c4;
-  --foreground: #0b1a14;
-  --muted: #5c6f65;
-  --primary: #006c35;
-  --accent: #a8822e;
-  --glow: #0e8a4e;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #011e28;
+  --muted: #64748b;
+  --primary: #035772;
+  --accent: #dfa82c;
+  --glow: #057b9f;
   /* Paper as channels, for the scrims and halos that sit over the scene */
-  --paper: 247 245 239;
-  --cloud: 186 176 146;
+  --paper: 248 250 252;
+  --cloud: 148 163 184;
 }
 
 .dark .cinema {
@@ -98,9 +99,9 @@ html {
 /* The floating WhatsApp action hangs off <body>, outside `.cinema`, so the
    body carries the two cinema tokens it paints with. */
 body:has([data-cinema]) {
-  background: #f7f5ef;
+  background: #f8fafc;
   --surface: #ffffff;
-  --glow: #0e8a4e;
+  --glow: #057b9f;
 }
 
 .dark body:has([data-cinema]) {
@@ -147,9 +148,9 @@ body:has([data-cinema]) > footer[data-site-footer] {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(closest-side at 30% 38%, rgba(0, 108, 53, 0.2), transparent),
-    radial-gradient(closest-side at 70% 62%, rgba(168, 130, 46, 0.2), transparent),
-    radial-gradient(closest-side at 50% 50%, rgba(14, 138, 78, 0.14), transparent);
+    radial-gradient(closest-side at 30% 38%, rgba(3, 87, 114, 0.18), transparent),
+    radial-gradient(closest-side at 70% 62%, rgba(223, 168, 44, 0.18), transparent),
+    radial-gradient(closest-side at 50% 50%, rgba(5, 123, 159, 0.12), transparent);
   filter: blur(38px);
   opacity: 0.9;
 }
@@ -316,23 +317,23 @@ body:has([data-cinema]) > footer[data-site-footer] {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #f7f5ef;
+  background: #f8fafc;
 }
 
 .cine-sky {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 70% at 68% 76%, rgba(168, 130, 46, 0.2), transparent 62%),
-    radial-gradient(85% 55% at 26% 74%, rgba(0, 108, 53, 0.12), transparent 72%),
+    radial-gradient(120% 70% at 68% 76%, rgba(223, 168, 44, 0.16), transparent 62%),
+    radial-gradient(85% 55% at 26% 74%, rgba(3, 87, 114, 0.1), transparent 72%),
     linear-gradient(
       to bottom,
-      #f8f6f0 0%,
-      #f6f2e7 34%,
-      #f1ead8 56%,
-      #eae1c9 76%,
-      #e3d7b8 88%,
-      #f2ecdd 100%
+      #f9fbfd 0%,
+      #f4f8fb 34%,
+      #eef3f8 56%,
+      #e7eef5 76%,
+      #dde6ef 88%,
+      #f1f5f9 100%
     );
 }
 
@@ -460,19 +461,19 @@ body:has([data-cinema]) > footer[data-site-footer] {
 
 /* Ridge fills per theme: sunlit dunes against the dusk silhouettes */
 .cine-ridge-far-a {
-  stop-color: #dcd2b6;
+  stop-color: #d6e2ea;
 }
 
 .cine-ridge-far-b {
-  stop-color: #c5b897;
+  stop-color: #bccbd8;
 }
 
 .cine-ridge-near-a {
-  stop-color: #c9bc99;
+  stop-color: #c6d5e0;
 }
 
 .cine-ridge-near-b {
-  stop-color: #afa27f;
+  stop-color: #a8bccb;
 }
 
 .dark .cine-ridge-far-a {
@@ -512,7 +513,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
 .cine-scanlines {
   background: repeating-linear-gradient(
     to bottom,
-    rgba(198, 245, 255, 0.045) 0 1px,
+    rgba(3, 87, 114, 0.05) 0 1px,
     transparent 1px 3px
   );
   opacity: 0.14;
@@ -557,7 +558,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   background: radial-gradient(
     120% 90% at 50% 50%,
     transparent 45%,
-    rgba(92, 86, 64, 0.24) 100%
+    rgba(1, 30, 40, 0.16) 100%
   );
 }
 
@@ -637,6 +638,43 @@ body:has([data-cinema]) > footer[data-site-footer] {
 .bracket-btn:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* The day shot borrows the reference's pill CTA: a gold gradient with navy ink
+   and a soft lift on hover. Corner brackets are instrument chrome, so they stay
+   in the night shot only. */
+html:not(.dark) .bracket-btn {
+  border-width: 1.5px;
+  border-color: var(--accent);
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f5cd68 0%, #dfa82c 100%);
+  color: #011e28;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(223, 168, 44, 0.28);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html:not(.dark) .bracket-btn::before,
+html:not(.dark) .bracket-btn::after {
+  display: none;
+}
+
+html:not(.dark) .bracket-btn:hover {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, #dfa82c 0%, #b8861b 100%);
+  box-shadow: 0 8px 24px rgba(223, 168, 44, 0.34);
+  color: #011e28;
+  transform: translateY(-2px);
+}
+
+html:not(.dark) .bracket-btn:focus-visible {
+  outline-color: var(--primary);
+  outline-width: 2px;
 }
 
 .cine-underline {

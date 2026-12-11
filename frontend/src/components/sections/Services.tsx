@@ -25,9 +25,12 @@ export default function Services() {
 
       <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
         {SERVICES.map((key, i) => (
-          <li key={key} className="border-t border-border/50 pt-3">
+          <li
+            key={key}
+            className="rounded-2xl border border-border bg-surface/90 p-5 shadow-[0_10px_25px_-5px_rgba(1,30,40,0.08)] backdrop-blur-sm transition-shadow hover:shadow-[0_20px_35px_-10px_rgba(1,30,40,0.12)]"
+          >
             <p className="flex gap-3 text-sm">
-              <span className="u-caps pt-0.5 text-glow/50">
+              <span className="u-caps rounded-full bg-primary/10 px-2 py-1 text-primary">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="font-medium text-foreground">

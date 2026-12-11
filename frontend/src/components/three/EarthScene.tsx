@@ -42,19 +42,19 @@ function onGlobe(lon: number, lat: number, radius = GLOBE_RADIUS): [number, numb
 }
 
 const DAY = {
-  globe: new Color("#00A05A"),
-  map: new Color("#A8822E"),
-  hot: new Color("#C9A24B"),
-  atmosphere: new Color("#14A35E"),
-  // Pale sand body: the daylight planet has to sit on a cream sky, so it is
+  globe: new Color("#035772"),
+  map: new Color("#B8861B"),
+  hot: new Color("#DFA82C"),
+  atmosphere: new Color("#057B9F"),
+  // Pale slate body: the daylight planet has to sit on a cool sky, so it is
   // the dots and the rim that draw it, not a dark occluder.
-  surface: new Color("#E9E1CB"),
+  surface: new Color("#E8EEF4"),
   // The GCC act gets its own colour, so the peninsula reads as a different
   // territory from the gold Kingdom map it grew out of.
-  gcc: new Color("#1E7A5E"),
+  gcc: new Color("#023A4D"),
   // The tower runs on its own colour, so the third act still reads as a new
   // form even while the last of the map is dissolving.
-  build: new Color("#B4552A"),
+  build: new Color("#10B981"),
 };
 const NIGHT = {
   globe: new Color("#3DDC97"),
@@ -107,11 +107,11 @@ function landPositions(count: number) {
 }
 
 const DUST = {
-  day: new Color("#0E7A4B"),
+  day: new Color("#035772"),
   night: new Color("#3DDC97"),
 };
 const DUST_ALT = {
-  day: new Color("#A8822E"),
+  day: new Color("#DFA82C"),
   night: new Color("#E8C77A"),
 };
 

@@ -6,7 +6,7 @@ import { Points, PointMaterial } from "@react-three/drei";
 import { Color, MathUtils, type Group, type PointsMaterial } from "three";
 
 const DARK_COLOR = new Color("#3DDC97"); // dark theme `glow`
-const LIGHT_COLOR = new Color("#006C35"); // light theme `primary`
+const LIGHT_COLOR = new Color("#035772"); // light theme `primary`
 
 // Seeded random: same result every render (keeps the React compiler lint happy)
 function mulberry32(seed: number) {

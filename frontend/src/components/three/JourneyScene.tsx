@@ -39,15 +39,15 @@ const NIGHT = {
   glow: new Color("#E8C77A"), // halo
 };
 const DAY = {
-  sky: new Color("#e9dcc0"),
-  terrain: new Color("#d9bd86"),
+  sky: new Color("#e8eef4"),
+  terrain: new Color("#c3d3de"),
   hemiSky: new Color("#ffffff"),
-  hemiGround: new Color("#b8945a"),
-  key: new Color("#ffe9b8"),
-  moonLit: new Color("#FFF8E4"),
-  moonShade: new Color("#E2CB8C"),
-  moonRing: new Color("#A8822E"),
-  glow: new Color("#D9B35A"),
+  hemiGround: new Color("#8fa9b8"),
+  key: new Color("#f2f7fb"),
+  moonLit: new Color("#FBFDFF"),
+  moonShade: new Color("#C9D8E3"),
+  moonRing: new Color("#B8861B"),
+  glow: new Color("#DFA82C"),
 };
 
 // One camera position + one look-at point per scene (4 scenes)

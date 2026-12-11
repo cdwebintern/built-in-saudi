@@ -25,10 +25,10 @@ import {
 // Same palette as the rest of the site, same slow drift.
 // ---------------------------------------------------------------------------
 const DAY = {
-  line: new Color("#146B4A"),
-  node: new Color("#A8822E"),
-  route: new Color("#1E7A5E"),
-  glow: new Color("#14A35E"),
+  line: new Color("#035772"),
+  node: new Color("#B8861B"),
+  route: new Color("#057B9F"),
+  glow: new Color("#057B9F"),
 };
 const NIGHT = {
   line: new Color("#3DDC97"),
