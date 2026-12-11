@@ -75,6 +75,7 @@ export default function EarthStage() {
       className="pointer-events-none fixed inset-0 z-0 bg-background"
     >
       <Backdrop />
+      <div className="cine-glow" />
       <div className="absolute inset-0">
         <EarthScene />
       </div>

@@ -155,6 +155,46 @@ html:not(.dark) [data-hero]::before {
   );
 }
 
+/* Day shot: a soft teal pool behind the planet, so the pale globe sits in light
+   rather than on a blank sheet. It drifts away as the globe dissolves into the
+   map, and the night scene lights itself, so this is day-only. */
+.cine-glow {
+  position: absolute;
+  left: 64%;
+  top: 50%;
+  width: 78vh;
+  height: 78vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    radial-gradient(
+      closest-side,
+      rgba(5, 123, 159, 0.28),
+      rgba(5, 123, 159, 0.11) 48%,
+      rgba(5, 123, 159, 0) 72%
+    ),
+    radial-gradient(
+      closest-side at 66% 68%,
+      rgba(223, 168, 44, 0.16),
+      rgba(223, 168, 44, 0) 64%
+    );
+  opacity: calc(0.9 - 0.55 * var(--cine-p, 0));
+}
+
+html.dark .cine-glow {
+  display: none;
+}
+
+/* On phones the planet shrinks and rises into the space above the copy. */
+@media (max-width: 767px) {
+  .cine-glow {
+    left: 50%;
+    top: 38%;
+    width: 72vw;
+    height: 72vw;
+  }
+}
+
 /* Holographic pool behind a log. Two offset colours keep it from reading as
    a plain blurred rectangle. */
 .holo {
