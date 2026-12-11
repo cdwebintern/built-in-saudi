@@ -7,6 +7,9 @@
   --surface-2: #F1F5F9;
   --border: #E2E8F0;
   --foreground: #011E28;
+  /* Body copy sits a step lighter than headings, exactly as the reference's
+     --text-body does; the night look keeps the old value so it never shifts. */
+  --copy: #334155;
   --muted: #64748B;
   --primary: #035772;
   --accent: #DFA82C;
@@ -22,6 +25,7 @@
   --surface-2: #13241D;
   --border: #1F362C;
   --foreground: #EAF2EE;
+  --copy: #EAF2EE;
   --muted: #8FA89C;
   --primary: #14A35E;
   --accent: #C9A24B;
@@ -45,7 +49,9 @@
 
 body {
     background: var(--background);
-  color: var(--foreground);
+  /* Body text is the reference's --text-body; headings opt into --foreground.
+     Both tokens resolve to the same value under .dark, so night is untouched. */
+  color: var(--copy);
   font-family: var(--font-sans);
 }
 
@@ -72,13 +78,14 @@ html {
   --surface-2: #f1f5f9;
   --border: #e2e8f0;
   --foreground: #011e28;
+  --copy: #334155;
   --muted: #64748b;
   --primary: #035772;
   --accent: #dfa82c;
   --glow: #057b9f;
   /* Paper as channels, for the scrims and halos that sit over the scene */
   --paper: 248 250 252;
-  --cloud: 203 213 225;
+  --cloud: 226 232 240;
 }
 
 .dark .cinema {
@@ -88,6 +95,7 @@ html {
   --surface-2: #0c1922;
   --border: #17303a;
   --foreground: #dff4fb;
+  --copy: #dff4fb;
   --muted: #8ba7b3;
   --primary: #5fd6b4;
   --accent: #f0b49a;
@@ -326,7 +334,7 @@ html.dark .cine-glow {
   font-family: var(--font-body);
   font-size: var(--desc-size);
   letter-spacing: 0.08em;
-  color: color-mix(in srgb, var(--foreground) 85%, transparent);
+  color: color-mix(in srgb, var(--copy) 85%, transparent);
 }
 
 .log-copy {
@@ -334,7 +342,7 @@ html.dark .cine-glow {
   font-size: var(--desc-size);
   line-height: 1.6;
   letter-spacing: 0.02em;
-  color: color-mix(in srgb, var(--foreground) 92%, transparent);
+  color: color-mix(in srgb, var(--copy) 92%, transparent);
   text-shadow: 0 1px 16px rgb(var(--paper) / 0.72);
 }
 
@@ -536,11 +544,11 @@ html.dark .cine-glow {
 }
 
 .cine-ridge-near-a {
-  stop-color: #e8eef4;
+  stop-color: #eaf3f6;
 }
 
 .cine-ridge-near-b {
-  stop-color: #d5dee8;
+  stop-color: #e2e8f0;
 }
 
 .dark .cine-ridge-far-a {
