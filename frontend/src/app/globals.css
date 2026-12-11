@@ -78,7 +78,7 @@ html {
   --glow: #057b9f;
   /* Paper as channels, for the scrims and halos that sit over the scene */
   --paper: 248 250 252;
-  --cloud: 148 163 184;
+  --cloud: 203 213 225;
 }
 
 .dark .cinema {
@@ -320,21 +320,18 @@ body:has([data-cinema]) > footer[data-site-footer] {
   background: #f8fafc;
 }
 
+/* Flat institutional light: the reference's white / slate surfaces, with no
+   coloured wash. Only a faint vertical step keeps the horizon from banding. */
 .cine-sky {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(120% 70% at 68% 76%, rgba(223, 168, 44, 0.16), transparent 62%),
-    radial-gradient(85% 55% at 26% 74%, rgba(3, 87, 114, 0.1), transparent 72%),
-    linear-gradient(
-      to bottom,
-      #f9fbfd 0%,
-      #f4f8fb 34%,
-      #eef3f8 56%,
-      #e7eef5 76%,
-      #dde6ef 88%,
-      #f1f5f9 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #f8fafc 38%,
+    #f8fafc 72%,
+    #f1f5f9 100%
+  );
 }
 
 .dark .cine-backdrop {
@@ -362,7 +359,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   height: 34%;
   background: radial-gradient(
     50% 100% at 50% 100%,
-    color-mix(in srgb, var(--glow) 16%, transparent),
+    color-mix(in srgb, var(--glow) 7%, transparent),
     transparent 70%
   );
   filter: blur(26px);
@@ -415,7 +412,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
   height: 12%;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--glow) 20%, transparent),
+    color-mix(in srgb, var(--glow) 8%, transparent),
     transparent 80%
   );
   filter: blur(24px);
@@ -423,14 +420,14 @@ body:has([data-cinema]) > footer[data-site-footer] {
   animation-delay: -60s;
 }
 
-/* Warm airglow sitting on the horizon, above the ridge line */
+/* Airglow sitting on the horizon, above the ridge line */
 .cine-horizon {
   position: absolute;
   inset: auto 0 20%;
   height: 18%;
   background: radial-gradient(
     60% 100% at 50% 100%,
-    color-mix(in srgb, var(--glow) 18%, transparent),
+    color-mix(in srgb, var(--glow) 8%, transparent),
     transparent 76%
   );
   filter: blur(14px);
@@ -459,21 +456,21 @@ body:has([data-cinema]) > footer[data-site-footer] {
   transform: scaleY(calc(1 + var(--cine-p, 0) * 0.16));
 }
 
-/* Ridge fills per theme: sunlit dunes against the dusk silhouettes */
+/* Ridge fills per theme: pale slate layers against the dusk silhouettes */
 .cine-ridge-far-a {
-  stop-color: #d6e2ea;
+  stop-color: #f1f5f9;
 }
 
 .cine-ridge-far-b {
-  stop-color: #bccbd8;
+  stop-color: #e2e8f0;
 }
 
 .cine-ridge-near-a {
-  stop-color: #c6d5e0;
+  stop-color: #e8eef4;
 }
 
 .cine-ridge-near-b {
-  stop-color: #a8bccb;
+  stop-color: #d5dee8;
 }
 
 .dark .cine-ridge-far-a {
@@ -516,7 +513,7 @@ body:has([data-cinema]) > footer[data-site-footer] {
     rgba(3, 87, 114, 0.05) 0 1px,
     transparent 1px 3px
   );
-  opacity: 0.14;
+  opacity: 0.08;
   mix-blend-mode: multiply;
 }
 
@@ -557,8 +554,8 @@ body:has([data-cinema]) > footer[data-site-footer] {
 .cine-vignette {
   background: radial-gradient(
     120% 90% at 50% 50%,
-    transparent 45%,
-    rgba(1, 30, 40, 0.16) 100%
+    transparent 55%,
+    rgba(1, 30, 40, 0.07) 100%
   );
 }
 
@@ -638,43 +635,6 @@ body:has([data-cinema]) > footer[data-site-footer] {
 .bracket-btn:focus-visible {
   outline: 1px solid var(--accent);
   outline-offset: 3px;
-}
-
-/* The day shot borrows the reference's pill CTA: a gold gradient with navy ink
-   and a soft lift on hover. Corner brackets are instrument chrome, so they stay
-   in the night shot only. */
-html:not(.dark) .bracket-btn {
-  border-width: 1.5px;
-  border-color: var(--accent);
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #f5cd68 0%, #dfa82c 100%);
-  color: #011e28;
-  font-weight: 700;
-  box-shadow: 0 4px 16px rgba(223, 168, 44, 0.28);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.25s,
-    background 0.25s,
-    color 0.25s,
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html:not(.dark) .bracket-btn::before,
-html:not(.dark) .bracket-btn::after {
-  display: none;
-}
-
-html:not(.dark) .bracket-btn:hover {
-  border-color: var(--accent);
-  background: linear-gradient(135deg, #dfa82c 0%, #b8861b 100%);
-  box-shadow: 0 8px 24px rgba(223, 168, 44, 0.34);
-  color: #011e28;
-  transform: translateY(-2px);
-}
-
-html:not(.dark) .bracket-btn:focus-visible {
-  outline-color: var(--primary);
-  outline-width: 2px;
 }
 
 .cine-underline {
