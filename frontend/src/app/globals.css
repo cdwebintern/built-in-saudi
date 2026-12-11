@@ -155,6 +155,15 @@ html:not(.dark) [data-hero]::before {
   );
 }
 
+/* The stage owns the opening shot and nothing else: past the hero it steps back
+   to a texture, so the logs carry the page. --cine-dim is written per scroll
+   tick by the stage. */
+.cine-focus {
+  position: absolute;
+  inset: 0;
+  opacity: var(--cine-dim, 1);
+}
+
 /* Day shot: a soft teal pool behind the planet, so the pale globe sits in light
    rather than on a blank sheet. It drifts away as the globe dissolves into the
    map, and the night scene lights itself, so this is day-only. */

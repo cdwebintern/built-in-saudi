@@ -24,6 +24,19 @@ export default function EarthStage() {
       const stage = ref.current;
       if (!stage) return;
 
+      // The opening shot is the model's; from the first log on, the copy is the
+      // subject. So the scene dims back to a texture once the hero is behind us
+      // instead of competing with the text for attention.
+      const dim = (p: number) => {
+        const t = Math.min(Math.max((p - 0.06) / 0.11, 0), 1);
+        return 1 - 0.55 * (t * t * (3 - 2 * t));
+      };
+
+      const paint = (p: number) => {
+        stage.style.setProperty("--cine-p", p.toFixed(4));
+        stage.style.setProperty("--cine-dim", dim(p).toFixed(3));
+      };
+
       // One progress value drives the camera, the morph and the CSS landscape.
       // It spans the whole page, so scrolling is the scene's only clock.
       const trigger = ScrollTrigger.create({
@@ -31,11 +44,11 @@ export default function EarthStage() {
         end: "max",
         onUpdate: (self) => {
           scroll.progress = self.progress;
-          stage.style.setProperty("--cine-p", self.progress.toFixed(4));
+          paint(self.progress);
         },
         onRefresh: (self) => {
           scroll.progress = self.progress;
-          stage.style.setProperty("--cine-p", self.progress.toFixed(4));
+          paint(self.progress);
         },
       });
 
@@ -75,9 +88,13 @@ export default function EarthStage() {
       className="pointer-events-none fixed inset-0 z-0 bg-background"
     >
       <Backdrop />
-      <div className="cine-glow" />
-      <div className="absolute inset-0">
-        <EarthScene />
+      {/* Model and its glow share one focus level, so the backdrop stays put
+          while the 3D recedes under the logs. */}
+      <div className="cine-focus">
+        <div className="cine-glow" />
+        <div className="absolute inset-0">
+          <EarthScene />
+        </div>
       </div>
       {/* Text tint: full-width wash on small screens, left fade on desktop */}
       <div className="absolute inset-0 bg-background/20 lg:bg-transparent lg:bg-linear-to-r lg:from-background/60 lg:via-background/15 lg:to-transparent" />
