@@ -9,7 +9,7 @@ export default function Mission() {
   const t = useTranslations("Story.mission");
 
   return (
-    <Log id="mission" index={1} title={t("title")}>
+    <Log id="mission" index={1} title={t("title")} place="center">
       <div className="log-copy log-copy--caret">
         <p>{t("intro")}</p>
       </div>

@@ -8,6 +8,7 @@ export default function Log({
   index,
   title,
   align = "left",
+  place = "start",
   count = LOG_COUNT,
   wide = false,
   children,
@@ -18,6 +19,8 @@ export default function Log({
   index: number;
   title: string;
   align?: "left" | "center";
+  /** Where the copy column sits in the frame. Charts stay out of the way. */
+  place?: "start" | "center";
   /** Total logs on this page. Defaults to the home page's journey length. */
   count?: number;
   /** Let the log run to the full column width for media and card grids. */
@@ -26,6 +29,9 @@ export default function Log({
   className?: string;
 }) {
   const centered = align === "center";
+  // A centred column keeps its copy ranged left, so a wide paragraph stays
+  // readable; the block is only moved into the middle of the frame.
+  const centredBlock = !centered && place === "center";
 
   return (
     <section
@@ -33,17 +39,21 @@ export default function Log({
       data-chapter={id}
       className={`relative z-10 flex min-h-svh w-full scroll-mt-20 items-center px-5 pt-36 pb-24 sm:px-6 sm:py-24 ${className}`}
     >
-      <div className={`mx-auto flex w-full max-w-6xl ${centered ? "justify-center" : ""}`}>
+      <div
+        className={`mx-auto flex w-full max-w-6xl ${centered || centredBlock ? "justify-center" : ""}`}
+      >
         <div
           className={`holo w-full ${
             centered
               ? "holo--center max-w-[42em] text-center"
-              : wide
-                ? "max-w-[64em] text-start"
-                : "max-w-[36em] text-start"
+              : centredBlock
+                ? `holo--center mx-auto text-start ${wide ? "max-w-[64em]" : "max-w-[42em]"}`
+                : wide
+                  ? "max-w-[64em] text-start"
+                  : "max-w-[36em] text-start"
           }`}
         >
-          {!centered && (
+          {!centered && !centredBlock && (
             <span
               aria-hidden
               className="log-rail absolute -start-5 top-0 bottom-0 hidden text-glow/50 sm:block"

@@ -18,7 +18,7 @@ export default function Services() {
   const items = useTranslations("Services.items");
 
   return (
-    <Log id="services" index={3} title={t("title")}>
+    <Log id="services" index={3} title={t("title")} place="center">
       <div className="log-copy">
         <p>{t("subtitle")}</p>
       </div>

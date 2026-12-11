@@ -24,7 +24,7 @@ export default function Closing() {
 
   return (
     <>
-      <Log id="base" index={5} title={t("title")}>
+      <Log id="base" index={5} title={t("title")} place="center">
         <dl className="space-y-4 border-t border-border/70 pt-6">
           {LINES.map((key) => (
             <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">

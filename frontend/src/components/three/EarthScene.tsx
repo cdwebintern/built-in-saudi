@@ -16,6 +16,7 @@ import {
   type Group,
   type Mesh,
   type MeshBasicMaterial,
+  type PerspectiveCamera,
   type PointsMaterial,
   type ShaderMaterial,
   type SpriteMaterial,
@@ -28,6 +29,9 @@ import { towerPositions } from "./towerForm";
 
 const DEG = Math.PI / 180;
 const GLOBE_RADIUS = 2.2;
+
+// Scratch vector for the per-frame screen-space solve; avoids allocating.
+const probe = new Vector3();
 
 // Saudi sits at the front of the globe by construction, so the camera only
 // has to dolly in; no need to solve for a rotation that faces the Kingdom.
@@ -482,9 +486,26 @@ function Planet() {
   // than the globe did to read as a building rather than a sketch.
   const count = isMobile ? 6000 : 13000;
 
-  const { globe, map, gulf, build, tone, random, delay, uniforms } = useMemo(() => {
+  const { globe, map, gulf, build, tone, random, delay, uniforms, mapBox, gccBox } =
+    useMemo(() => {
     const globePositions = landPositions(count);
     const tower = towerPositions(count);
+
+    // Real outlines, not assumed ones: the maps are not centred on the group
+    // origin, so the placement solve needs their actual extents.
+    const box = (a: Float32Array) => {
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+      for (let i = 0; i < a.length; i += 3) {
+        minX = Math.min(minX, a[i]);
+        maxX = Math.max(maxX, a[i]);
+        minY = Math.min(minY, a[i + 1]);
+        maxY = Math.max(maxY, a[i + 1]);
+      }
+      return { minX, maxX, minY, maxY };
+    };
 
     const rand = new Float32Array(count);
     const del = new Float32Array(count);
@@ -494,14 +515,19 @@ function Planet() {
       del[i] = rand[i];
     }
 
+    const mapPositions = saudiMapPositions(count, 23);
+    const gccPositions = gccMapPositions(count);
+
     return {
       globe: globePositions,
-      map: saudiMapPositions(count, 23),
-      gulf: gccMapPositions(count),
+      map: mapPositions,
+      gulf: gccPositions,
       build: tower.positions,
       tone: tower.tones,
       random: rand,
       delay: del,
+      mapBox: box(mapPositions),
+      gccBox: box(gccPositions),
       uniforms: {
         uTime: { value: 0 },
         uMorph: { value: 0 },
@@ -567,22 +593,76 @@ function Planet() {
       const aspect = state.size.width / state.size.height;
       const wide = aspect > 1.1;
       const narrow = aspect < 0.9;
-      // The flat map is wider than the globe, so it shifts further right to
-      // clear the copy panels that scroll past it. The GCC is wider still, so
-      // it gets a larger offset of its own: both maps sit in the empty right
-      // column instead of drifting over the left-hand copy. The offset fades
-      // out as the tower forms, returning the closing act to its original
-      // framing.
-      const mapBias = morph.current * 0.6 - gcc.current * 1.2 + form.current * 1.2;
-      const rightColumn =
-        morph.current * (1 - form.current) * (1.9 + gcc.current * 0.6);
+      // The flat maps are placed by asking the camera where they would land:
+      // project the group's origin and one world unit beside it, then solve for
+      // the offset that keeps each real outline inside the frame. A fixed world
+      // offset drifts off screen, because the camera dollies and re-aims while
+      // the map is on screen. The Kingdom takes the left; widening to the GCC
+      // carries the peninsula across to the right. The globe's opening position
+      // (2.0) and the tower's framing (2.6) are untouched.
+      const cam = state.camera as PerspectiveCamera;
+      // The rig has already posed the camera this frame, so refresh its matrices
+      // before projecting; otherwise the solve lags a frame behind the scroll.
+      cam.updateMatrixWorld();
+      probe.set(0, 0, g.position.z).project(cam);
+      const originX = probe.x * 0.5 + 0.5;
+      const originY = probe.y * 0.5 + 0.5;
+      probe.set(1, 0, g.position.z).project(cam);
+      const perUnit = Math.max(1e-4, probe.x * 0.5 + 0.5 - originX);
+      const perUnitY = perUnit * aspect;
+      const margin = 0.06;
+      // The dots sit up to 0.3 above the map plane, so they project slightly
+      // wider than the flat bounds; pad the outline before fitting it.
+      const pad = 0.35;
+
+      // Park a map against one edge, measured from its own bounds. If it is
+      // wider than the frame it is centred instead, so neither edge is cut.
+      const place = (b: typeof mapBox, edge: "left" | "right") => {
+        const minX = b.minX - pad;
+        const maxX = b.maxX + pad;
+        const x =
+          edge === "left"
+            ? (margin - originX) / perUnit - minX
+            : (1 - margin - originX) / perUnit - maxX;
+        const left = originX + perUnit * (x + minX);
+        const right = originX + perUnit * (x + maxX);
+        // The edge lands exactly on the margin, so compare with slack: a bare
+        // `<` would trip on floating point and fall back to the centred case.
+        return left < margin - 1e-3 || right > 1 - margin + 1e-3
+          ? (0.5 - originX) / perUnit - (b.minX + b.maxX) / 2
+          : x;
+      };
+
+      const flatX = MathUtils.lerp(
+        place(mapBox, "left"),
+        place(gccBox, "right"),
+        gcc.current,
+      );
+      const towerX = MathUtils.lerp(flatX, 2.6, form.current);
+
+      // Vertical guard: only lift or drop the map if its outline would cross
+      // the top or bottom edge. The opening and the tower keep y = 0.
+      const minY = MathUtils.lerp(mapBox.minY, gccBox.minY, gcc.current) - pad;
+      const maxY = MathUtils.lerp(mapBox.maxY, gccBox.maxY, gcc.current) + pad;
+      let flatY = 0;
+      const top = originY + perUnitY * maxY;
+      const bottom = originY + perUnitY * minY;
+      if (top > 1 - margin) flatY -= (top - (1 - margin)) / perUnitY;
+      if (bottom < margin) flatY += (margin - bottom) / perUnitY;
+      const towerY = MathUtils.lerp(flatY, 0, form.current);
+
       g.position.x = MathUtils.damp(
         g.position.x,
-        wide ? 2.0 + mapBias + rightColumn : 0,
+        wide ? MathUtils.lerp(2.0, towerX, morph.current) : 0,
         4,
         delta,
       );
-      g.position.y = MathUtils.damp(g.position.y, narrow ? 1.7 : 0, 4, delta);
+      g.position.y = MathUtils.damp(
+        g.position.y,
+        narrow ? 1.7 : MathUtils.lerp(0, towerY, morph.current),
+        4,
+        delta,
+      );
       g.scale.setScalar(
         MathUtils.damp(g.scale.x, narrow ? 0.46 : 1, 4, delta),
       );
@@ -890,9 +970,11 @@ export default function EarthScene() {
       <ThemeDriver />
       <NightSky count={isMobile ? 700 : 1800} />
       <AmbientField count={isMobile ? 260 : 520} />
-      <Planet />
+      {/* Order matters: the clock and the camera are posed before the planet
+          projects against them, so the map placement never lags a frame. */}
       <FrameController />
       <CameraRig />
+      <Planet />
     </Canvas>
   );
 }
