@@ -42,19 +42,21 @@ function onGlobe(lon: number, lat: number, radius = GLOBE_RADIUS): [number, numb
 }
 
 const DAY = {
-  globe: new Color("#035772"),
+  // Engraved light globe: a cool tinted body keeps the sphere reading as a
+  // solid, while dark teal coastlines give it crisp detail. Nothing here is
+  // dark enough to fight the headline that sits over the stage.
+  surface: new Color("#E3F0F5"),
+  globe: new Color("#0E7490"),
   map: new Color("#B8861B"),
   hot: new Color("#DFA82C"),
   atmosphere: new Color("#057B9F"),
-  // Pale slate body: the daylight planet has to sit on a cool sky, so it is
-  // the dots and the rim that draw it, not a dark occluder.
-  surface: new Color("#E8EEF4"),
   // The GCC act gets its own colour, so the peninsula reads as a different
-  // territory from the gold Kingdom map it grew out of.
-  gcc: new Color("#023A4D"),
+  // territory from the gold Kingdom map it grew out of. It floats on white by
+  // then, so it has to be a solid, dark teal rather than a pale one.
+  gcc: new Color("#035772"),
   // The tower runs on its own colour, so the third act still reads as a new
   // form even while the last of the map is dissolving.
-  build: new Color("#10B981"),
+  build: new Color("#047857"),
 };
 const NIGHT = {
   globe: new Color("#3DDC97"),
@@ -107,10 +109,17 @@ function landPositions(count: number) {
 }
 
 const DUST = {
-  day: new Color("#035772"),
+  day: new Color("#7FB4C4"),
   night: new Color("#3DDC97"),
 };
 const DUST_ALT = {
+  day: new Color("#DFA82C"),
+  night: new Color("#E8C77A"),
+};
+
+// Markers sit on the map, so the day shot needs a gold that still separates
+// from the white sky and the gold Kingdom outline.
+const MARKER = {
   day: new Color("#DFA82C"),
   night: new Color("#E8C77A"),
 };
@@ -165,6 +174,7 @@ const POINT_VERT = /* glsl */ `
   uniform float uForm;
   uniform float uSize;
   uniform float uPixelRatio;
+  uniform float uLight;
   uniform vec3 uGlobeColor;
   uniform vec3 uMapColor;
   uniform vec3 uHotColor;
@@ -219,8 +229,14 @@ const POINT_VERT = /* glsl */ `
 
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * uPixelRatio * (0.6 + aRandom * 1.5) * (14.0 / -mv.z);
-    vAlpha = 0.55 + 0.45 * m;
+    // The day shot needs slightly larger dots: on white the haze between them
+    // is what erases the planet, not the dots themselves.
+    gl_PointSize =
+      uSize * uPixelRatio * (0.6 + aRandom * 1.5) * (14.0 / -mv.z) *
+      mix(1.0, 1.15, uLight);
+    // A half-transparent dot reads as bright light on black but as pale wash
+    // on white, so the day shot draws them solid.
+    vAlpha = mix(0.55 + 0.45 * m, 1.0, uLight);
   }
 `;
 
@@ -280,8 +296,8 @@ function ThemeDriver() {
   const ready = useRef(false);
 
   useFrame((_, delta) => {
-    // The scene follows the theme: a sunlit planet under a cream sky by day,
-    // the night shot once `.dark` is on the document.
+    // The scene follows the theme: a white planet under a flat slate sky by
+    // day, the night shot once `.dark` is on the document.
     const target = document.documentElement.classList.contains("dark") ? 1 : 0;
     scroll.dark = ready.current
       ? MathUtils.damp(scroll.dark, target, 4, delta)
@@ -352,8 +368,14 @@ function KingdomBeacon({ morph }: { morph: RefObject<number> }) {
     const pulse = 1 + Math.sin(state.clock.elapsedTime * 2.4) * 0.18 * fade;
     g.scale.setScalar(pulse * fade);
 
-    if (pinMat.current) pinMat.current.opacity = fade;
-    if (glowMat.current) glowMat.current.opacity = 0.22 * fade;
+    if (pinMat.current) {
+      pinMat.current.opacity = fade;
+      pinMat.current.color.lerpColors(MARKER.day, MARKER.night, scroll.dark);
+    }
+    if (glowMat.current) {
+      glowMat.current.opacity = 0.22 * fade;
+      glowMat.current.color.lerpColors(MARKER.day, MARKER.night, scroll.dark);
+    }
     // The glow expands as it fades, dissolving into the forming map
     if (glow.current) glow.current.scale.setScalar(1 + dissolve * 0.9);
   });
@@ -364,7 +386,7 @@ function KingdomBeacon({ morph }: { morph: RefObject<number> }) {
         <sphereGeometry args={[0.075, 16, 16]} />
         <meshBasicMaterial
           ref={pinMat}
-          color="#E8C77A"
+          color="#DFA82C"
           transparent
           opacity={1}
           depthWrite={false}
@@ -376,7 +398,7 @@ function KingdomBeacon({ morph }: { morph: RefObject<number> }) {
           <sphereGeometry args={[0.2, 16, 16]} />
           <meshBasicMaterial
             ref={glowMat}
-            color="#E8C77A"
+            color="#DFA82C"
             transparent
             opacity={0.22}
             blending={AdditiveBlending}
@@ -420,6 +442,7 @@ function KingdomCities({
         6,
         delta,
       );
+      material.current.color.lerpColors(MARKER.day, MARKER.night, scroll.dark);
     }
   });
 
@@ -430,7 +453,7 @@ function KingdomCities({
       </bufferGeometry>
       <pointsMaterial
         ref={material}
-        color="#E8C77A"
+        color="#DFA82C"
         size={0.1}
         sizeAttenuation
         transparent
@@ -486,6 +509,7 @@ function Planet() {
         uForm: { value: 0 },
         uSize: { value: isMobile ? 1.9 : 1.6 },
         uPixelRatio: { value: 1 },
+        uLight: { value: 0 },
         uGlobeColor: { value: NIGHT.globe.clone() },
         uMapColor: { value: NIGHT.map.clone() },
         uHotColor: { value: NIGHT.hot.clone() },
@@ -571,6 +595,7 @@ function Planet() {
       u.uGcc.value = gcc.current;
       u.uForm.value = form.current;
       u.uPixelRatio.value = state.gl.getPixelRatio();
+      u.uLight.value = 1 - k;
       u.uGlobeColor.value.lerpColors(DAY.globe, NIGHT.globe, k);
       u.uMapColor.value.lerpColors(DAY.map, NIGHT.map, k);
       u.uHotColor.value.lerpColors(DAY.hot, NIGHT.hot, k);
@@ -586,7 +611,8 @@ function Planet() {
       // The shell belongs to the planet; dissolve it with the globe
       rimMat.current.uniforms.uOpacity.value =
         // Additive light washes out on the light theme, so keep it faint there
-        MathUtils.lerp(0.06, 0.6, k) * (1 - morph.current);
+        // but strong enough to trace the planet against the white sky
+        MathUtils.lerp(0.55, 0.6, k) * (1 - morph.current);
     }
 
     if (surfaceMat.current) {

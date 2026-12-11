@@ -134,6 +134,27 @@ body:has([data-cinema]) > footer[data-site-footer] {
   text-shadow: 0 0 18px color-mix(in srgb, var(--glow) 26%, transparent);
 }
 
+/* The opening card is centred straight over the stage, so the day shot needs a
+   paper scrim behind the copy. The model then stays visible around the edges of
+   the frame without ever running dark pixels under the headline. */
+html:not(.dark) [data-hero]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  width: min(1180px, 132vw);
+  height: min(680px, 80vh);
+  transform: translate(-50%, -52%);
+  pointer-events: none;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgb(248 250 252 / 0.94) 0%,
+    rgb(248 250 252 / 0.7) 46%,
+    rgb(248 250 252 / 0) 78%
+  );
+}
+
 /* Holographic pool behind a log. Two offset colours keep it from reading as
    a plain blurred rectangle. */
 .holo {
