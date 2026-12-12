@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 const FIELD =
-  "w-full border border-border/70 bg-background/40 px-4 py-3 font-body text-sm text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70";
+  "w-full border border-border/70 bg-background/40 px-4 py-3 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 md:text-sm";
 const LABEL = "u-caps mb-2 block text-[9px] text-muted";
 
 export default function ContactForm({ email }: { email: string }) {
