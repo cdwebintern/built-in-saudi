@@ -12,9 +12,7 @@ export default function Hero() {
       data-chapter="beginning"
       className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
     >
-      <p className="u-caps text-accent/90">{t("kicker")}</p>
-
-      <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/28),44px)] text-foreground">
+      <h1 className="cinema-title max-w-5xl text-[clamp(20px,calc((100vw-32px)/28),44px)] text-foreground">
         {t("title")}
       </h1>
 
