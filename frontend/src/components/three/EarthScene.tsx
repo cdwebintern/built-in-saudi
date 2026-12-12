@@ -1,5 +1,6 @@
 "use client";
 
+import "./threeConsole";
 import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
