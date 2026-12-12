@@ -29,6 +29,8 @@ export default async function CinemaColophon() {
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--space-16)]">
+        <StudioMark />
+
         <a
           href={SITE.googleReview}
           target="_blank"
@@ -37,8 +39,6 @@ export default async function CinemaColophon() {
         >
           Google review
         </a>
-
-        <StudioMark />
       </div>
     </div>
   );
