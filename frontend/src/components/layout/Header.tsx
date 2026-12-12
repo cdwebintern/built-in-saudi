@@ -2,6 +2,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import MobileMenu from "@/components/layout/MobileMenu";
 import { SITE } from "@/lib/site";
 // import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 
@@ -49,9 +50,17 @@ export default function Header() {
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* <LanguageSwitcher /> */}
           <ThemeToggle />
+          <MobileMenu
+            links={links}
+            labels={{
+              open: t("openMenu"),
+              close: t("closeMenu"),
+              menu: t("menu"),
+            }}
+          />
         </div>
       </div>
     </header>

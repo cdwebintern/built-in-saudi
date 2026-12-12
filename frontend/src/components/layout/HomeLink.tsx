@@ -21,13 +21,20 @@ function scrollToTop() {
 export default function HomeLink({
   children,
   className,
+  ariaCurrent,
+  onClick: onNavigate,
 }: {
   children: ReactNode;
   className?: string;
+  /** Marks the active route, e.g. `"page"` for the menu's current item. */
+  ariaCurrent?: "page";
+  /** Fired on every click, e.g. so a menu can close itself. */
+  onClick?: () => void;
 }) {
   const pathname = usePathname();
 
   function onClick(e: MouseEvent<HTMLAnchorElement>) {
+    onNavigate?.();
     // On the home page a Link to "/" is a no-op, so scroll up by hand.
     // From any other page let the router navigate; it resets the scroll itself.
     if (pathname !== "/") return;
@@ -36,7 +43,12 @@ export default function HomeLink({
   }
 
   return (
-    <Link href="/" onClick={onClick} className={className}>
+    <Link
+      href="/"
+      onClick={onClick}
+      aria-current={ariaCurrent}
+      className={className}
+    >
       {children}
     </Link>
   );

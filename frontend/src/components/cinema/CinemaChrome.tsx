@@ -3,7 +3,9 @@ import { Link } from "@/i18n/navigation";
 import HomeLink from "@/components/layout/HomeLink";
 import { SITE } from "@/lib/site";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import ChapterNav, { type Chapter } from "./ChapterNav";
+import MobileMenu from "@/components/layout/MobileMenu";
+import ChapterArc from "./ChapterArc";
+import type { Chapter } from "./ChapterNav";
 import { CHAPTER_KEYS } from "./chapters";
 
 // Fixed furniture for the cinema routes: it replaces the site bar entirely, so
@@ -28,8 +30,10 @@ export default function CinemaChrome({
       label: t(`chapters.${key}`),
     }));
 
-  // Primary destinations sit beside the wordmark.
+  // Primary destinations. Home leads the mobile menu; on desktop the wordmark
+  // already links home, so it is filtered out of the row beside it.
   const navLinks = [
+    { href: "/", label: tHeader("home") },
     { href: "/about", label: tHeader("about") },
     { href: "/services", label: tHeader("services") },
     { href: "/country-desk", label: tHeader("countryDesk") },
@@ -62,17 +66,19 @@ export default function CinemaChrome({
                 below it. */}
             <nav
               aria-label={tHeader("primaryNav")}
-              className="ms-3 hidden items-center gap-5 border-s border-border/60 ps-5 lg:flex"
+              className="ms-3 hidden items-center gap-5 border-s border-border/60 ps-5 md:flex"
             >
-              {navLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="u-caps text-[10px] text-muted transition-colors hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {navLinks
+                .filter((link) => link.href !== "/")
+                .map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="u-caps text-[10px] text-muted transition-colors hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
             </nav>
           </div>
 
@@ -82,20 +88,32 @@ export default function CinemaChrome({
             {current !== "contact" && (
               <Link
                 href="/contact"
-                className="bracket-btn px-4 py-2.5 text-[10px]"
+                className="bracket-btn hidden px-4 py-2.5 text-[10px] md:inline-block"
               >
                 {tHeader("contact")}
               </Link>
             )}
             <ThemeToggle />
+            <MobileMenu
+              links={[
+                ...navLinks,
+                ...(current !== "contact"
+                  ? [{ href: "/contact", label: tHeader("contact") }]
+                  : []),
+              ]}
+              labels={{
+                open: tHeader("openMenu"),
+                close: tHeader("closeMenu"),
+                menu: tHeader("menu"),
+              }}
+            />
           </div>
         </div>
 
         {/* The arc lives in the bar, so it can never be overlapped by a
-            section scrolling up behind it. */}
-        <div className="relative -mt-8 flex justify-center pb-1">
-          <ChapterNav chapters={chapters} hint={hint ?? t("hint")} />
-        </div>
+            section scrolling up behind it. Its whole row is left out on
+            phones, so no empty gap is left in the header. */}
+        <ChapterArc chapters={chapters} hint={hint ?? t("hint")} />
       </header>
 
       <div aria-hidden className="cine-grain" />
