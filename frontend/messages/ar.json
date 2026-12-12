@@ -8,6 +8,9 @@
     "services": "الخدمات",
     "about": "من نحن",
     "contact": "تواصل معنا",
+    "menu": "القائمة",
+    "openMenu": "فتح قائمة التنقل",
+    "closeMenu": "إغلاق قائمة التنقل",
     "language": "English"
   },
   "Footer": {
