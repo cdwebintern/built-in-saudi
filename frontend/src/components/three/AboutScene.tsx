@@ -376,8 +376,6 @@ export default function AboutScene() {
     return () => io.disconnect();
   }, []);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-
   return (
     <div ref={host} className="h-full w-full">
       <Canvas
@@ -387,11 +385,8 @@ export default function AboutScene() {
         gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
         style={{ width: "100%", height: "100%" }}
       >
-        <ambientLight intensity={0.6} />
-        <directionalLight position={[-5, 7, 6]} intensity={1.6} color="#ffe9b8" />
-
         <Sparkles
-          count={isMobile ? 30 : 70}
+          count={70}
           scale={[13, 8, 9]}
           position={[0, 0.5, 0]}
           size={2.6}

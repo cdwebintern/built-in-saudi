@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, type RefObject } from "react";
+import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Stars } from "@react-three/drei";
 import {
@@ -112,6 +112,20 @@ function landPositions(count: number) {
   return positions;
 }
 
+// Mobile spread target: push each dot straight out from the planet along its
+// own radius, with a little per-point jitter. It reads as the same burst the
+// desktop globe makes on its way to the map, but no map data is involved.
+function spreadPositions(from: Float32Array, random: Float32Array) {
+  const out = new Float32Array(from.length);
+  for (let i = 0; i < from.length; i += 3) {
+    const scale = 1.18 + random[i / 3] * 0.42;
+    out[i] = from[i] * scale;
+    out[i + 1] = from[i + 1] * scale;
+    out[i + 2] = from[i + 2] * scale;
+  }
+  return out;
+}
+
 const DUST = {
   day: new Color("#7FB4C4"),
   night: new Color("#3DDC97"),
@@ -176,6 +190,7 @@ const POINT_VERT = /* glsl */ `
   uniform float uMorph;
   uniform float uGcc;
   uniform float uForm;
+  uniform float uBurst;
   uniform float uSize;
   uniform float uPixelRatio;
   uniform float uLight;
@@ -203,7 +218,7 @@ const POINT_VERT = /* glsl */ `
 
     // Outward bulge mid-flight: the planet bursts, then settles into the map
     vec3 dir = normalize(position + vec3(0.0001));
-    p += dir * sin(m * 3.14159265) * (0.5 + aRandom * 1.4);
+    p += dir * sin(m * 3.14159265) * (0.5 + aRandom * 1.4) * uBurst;
 
     // Second act: the Kingdom is the anchor, so the neighbours are grown
     // outward around it. A shallow hop keeps the two outlines from sliding
@@ -281,19 +296,51 @@ const RIM_FRAG = /* glsl */ `
   }
 `;
 
-// Stop rendering entirely while the stage is off screen
+// Stop rendering entirely while the stage is off screen, or (on phones) while
+// the globe has scrolled out of frame.
 function FrameController() {
   const setFrameloop = useThree((s) => s.setFrameloop);
+  const invalidate = useThree((s) => s.invalidate);
 
   useEffect(() => {
-    setFrameloop(scroll.active ? "always" : "never");
-    scroll.onActive = (active) => setFrameloop(active ? "always" : "never");
+    let paused = false;
+
+    const sync = () => {
+      const next = !scroll.active || scroll.hidden;
+      setFrameloop(next ? "never" : "always");
+
+      // BUGFIX (globe frozen after the first scroll): R3F cancels its shared
+      // requestAnimationFrame loop once every root is "never", and merely
+      // calling setFrameloop("always") does not restart it. Scrolling back up
+      // therefore restored the wrapper's opacity over the last frame the
+      // canvas ever drew, so the globe looked stuck mid-spread. invalidate()
+      // re-enters the loop, which is what makes the scroll-driven spread and
+      // fade re-render in both directions.
+      if (!next && paused) invalidate();
+      paused = next;
+    };
+
+    sync();
+    scroll.onActive = sync;
+    scroll.onHidden = sync;
     return () => {
       scroll.onActive = null;
+      scroll.onHidden = null;
     };
-  }, [setFrameloop]);
+  }, [setFrameloop, invalidate]);
 
   return null;
+}
+
+// Shown in place of the canvas if the WebGL context is lost (backgrounded tab,
+// GPU reset, driver crash): a static sphere so the layout never collapses.
+function GlobeFallback() {
+  return (
+    <div className="globe-fallback">
+      <span className="globe-fallback__sphere" />
+      <span className="globe-fallback__rim" />
+    </div>
+  );
 }
 
 function ThemeDriver() {
@@ -312,10 +359,29 @@ function ThemeDriver() {
   return null;
 }
 
-function CameraRig() {
-  useFrame((state, delta) => {
-    scroll.smooth = MathUtils.damp(scroll.smooth, scroll.progress, 3.2, delta);
-    const u = shotParameter(scroll.smooth);
+function CameraRig({ mobile }: { mobile: boolean }) {
+  useFrame((state) => {
+    // BUGFIX (globe in the wrong place when scrolling back to the hero): this
+    // used to be `MathUtils.damp(scroll.smooth, scroll.progress, ...)`, a value
+    // that remembers the previous frame. After a fast trip down and back up,
+    // the camera was still wherever the down-scroll left it and needed about a
+    // second to catch up, so the globe appeared in the last shot's pose and
+    // then snapped into the opening. The group's position/scale and the morph
+    // uniform were damped the same way, which is why the whole globe lagged.
+    // Every scroll-driven value is now read straight from the scroll position:
+    // same scroll => same pose, whatever the direction, speed, or the frames
+    // that were skipped while the loop was paused off screen.
+    //
+    // Test checklist: scroll to the bottom, then back to the hero quickly and
+    // slowly (the globe must be in its opening pose immediately both times);
+    // repeat after a resize/orientation change; on a phone, scroll past the
+    // hero and back up while the address bar shows/hides.
+    const progress = mobile ? scroll.local : scroll.progress;
+    scroll.smooth = progress;
+
+    // Phones never travel to the map/tower shots: a tiny push-in during the
+    // spread is the whole move.
+    const u = mobile ? progress * 0.04 : shotParameter(progress);
     CAMERA_PATH.getPoint(u, state.camera.position);
     AIM_PATH.getPoint(u, look);
 
@@ -469,7 +535,14 @@ function KingdomCities({
   );
 }
 
-function Planet() {
+function Planet({ mobile }: { mobile: boolean }) {
+  // Phones get a lighter cloud; the shape reads the same at a distance.
+  const mobileCount = mobile ? 6000 : 13000;
+  const segmentCount = mobile ? 24 : 48;
+  const reduceMotion = useMemo(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    [],
+  );
   const group = useRef<Group>(null);
   const pointsMat = useRef<ShaderMaterial>(null);
   const rimMat = useRef<ShaderMaterial>(null);
@@ -480,16 +553,13 @@ function Planet() {
   const form = useRef(0);
   const spin = useRef(0);
 
-  // Safe: this component never renders on the server
-  const isMobile = useMemo(() => window.innerWidth < 768, []);
   // The tower spends its budget on floor rings, so it needs a denser cloud
   // than the globe did to read as a building rather than a sketch.
-  const count = isMobile ? 6000 : 13000;
+  const count = mobileCount;
 
   const { globe, map, gulf, build, tone, random, delay, uniforms, mapBox, gccBox } =
     useMemo(() => {
     const globePositions = landPositions(count);
-    const tower = towerPositions(count);
 
     // Real outlines, not assumed ones: the maps are not centred on the group
     // origin, so the placement solve needs their actual extents.
@@ -515,8 +585,19 @@ function Planet() {
       del[i] = rand[i];
     }
 
-    const mapPositions = saudiMapPositions(count, 23);
-    const gccPositions = gccMapPositions(count);
+    // The Kingdom, the GCC and the tower belong to the desktop shot. Phones
+    // never generate that geometry (nor upload it): the same points simply
+    // scatter outward from the sphere, then the globe fades away.
+    const tower = mobile
+      ? { positions: new Float32Array(count * 3), tones: new Float32Array(count) }
+      : towerPositions(count);
+    const mapPositions = mobile
+      ? spreadPositions(globePositions, rand)
+      : saudiMapPositions(count, 23);
+    const gccPositions = mobile
+      ? new Float32Array(count * 3)
+      : gccMapPositions(count);
+    const emptyBox = { minX: 0, maxX: 0, minY: 0, maxY: 0 };
 
     return {
       globe: globePositions,
@@ -526,14 +607,17 @@ function Planet() {
       tone: tower.tones,
       random: rand,
       delay: del,
-      mapBox: box(mapPositions),
-      gccBox: box(gccPositions),
+      mapBox: mobile ? emptyBox : box(mapPositions),
+      gccBox: mobile ? emptyBox : box(gccPositions),
       uniforms: {
         uTime: { value: 0 },
         uMorph: { value: 0 },
         uGcc: { value: 0 },
         uForm: { value: 0 },
-        uSize: { value: isMobile ? 1.9 : 1.6 },
+        // The burst is gentler on phones, where the globe is scaled down and
+        // must stay inside the frame until the fade takes over.
+        uBurst: { value: mobile ? 0.5 : 1 },
+        uSize: { value: mobile ? 1.9 : 1.6 },
         uPixelRatio: { value: 1 },
         uLight: { value: 0 },
         uGlobeColor: { value: NIGHT.globe.clone() },
@@ -543,7 +627,7 @@ function Planet() {
         uBuildColor: { value: NIGHT.build.clone() },
       },
     };
-  }, [count, isMobile]);
+  }, [count, mobile]);
 
   const rimUniforms = useMemo(
     () => ({
@@ -553,131 +637,179 @@ function Planet() {
     [],
   );
 
-  useFrame((state, delta) => {
+  useFrame((state) => {
     const k = scroll.dark;
 
-    // The map must be formed within the opening shot of scrolling; anything
-    // slower reads as a loading state rather than a transition. The opening is
-    // one of six chapters, so its share of the page ends around 0.17.
-    const targetMorph = MathUtils.smoothstep(scroll.smooth, 0.005, 0.075);
-    morph.current = MathUtils.damp(morph.current, targetMorph, 5, delta);
+    // Every act is now a pure function of the scroll position. The old code
+    // eased each value with MathUtils.damp, so a value depended on the frames
+    // that came before it: after a fast scroll down and back up, the globe
+    // showed the last act's pose for a moment and then caught up. Absolute
+    // mapping makes any scroll offset render the identical pose.
+    //
+    // Desktop: the point cloud lifts off the sphere and settles into the real
+    // Saudi outline, widens into the GCC, then bursts upward into the tower.
+    // Phones: the same points spread outward from the sphere (no map data is
+    // generated), reach full spread at ~50% of the opening shot, then the
+    // wrapper fades the whole globe out.
+    const source = mobile ? scroll.local : scroll.smooth;
+    // Desktop openings are scrubbed by `opening`, which the stage holds at 0
+    // for as long as the hero is on screen and only then runs to 1. Driving
+    // the morph from raw page progress meant the globe had already flown to
+    // the Kingdom's left-hand parking spot inside the hero, so every return to
+    // the top replayed that crossing: the globe appeared at the left of the
+    // frame and then slid back to its opening pose. Pinning the morph to the
+    // hero gives the title card one pose, in both scroll directions.
+    const opening = mobile ? source : scroll.opening;
+    const targetMorph = mobile
+      // Phones spread over the first 60% of the (1.25-viewport) opening, so
+      // the motion follows the thumb for longer instead of finishing inside
+      // the first flick and leaving nothing to scrub.
+      ? MathUtils.smoothstep(source, 0, 0.6)
+      : MathUtils.smoothstep(opening, 0, 0.9);
+    // Reduced motion on phones skips the spread: the globe only fades.
+    morph.current = mobile && reduceMotion ? 0 : targetMorph;
 
     // Third act: the map holds through the middle logs, then breaks up into the
-    // tower over the closing chapters. Damped rather than eased directly so a
-    // fast flick still plays the whole transformation.
-    const targetForm = MathUtils.smoothstep(scroll.smooth, 0.78, 0.92);
-    form.current = MathUtils.damp(form.current, targetForm, 4, delta);
+    // tower over the closing chapters. Phones never reach it.
+    form.current = mobile
+      ? 0
+      : MathUtils.smoothstep(source, 0.78, 0.92);
 
     // Second act: the Kingdom widens into the whole peninsula as the "Global
     // possibilities" log scrolls in, so the map is the GCC by the time the
-    // section is centred. It then holds through the middle logs.
-    const targetGcc = MathUtils.smoothstep(scroll.smooth, 0.22, 0.35);
-    gcc.current = MathUtils.damp(gcc.current, targetGcc, 4, delta);
+    // section is centred. Phones never reach it.
+    gcc.current = mobile
+      ? 0
+      : MathUtils.smoothstep(source, 0.22, 0.35);
 
-    const fade = MathUtils.smoothstep(scroll.smooth, 0.075, 0.25);
+    // The sway belongs to the globe, so it unwinds over the same opening ramp
+    // as the morph: desktop reads `opening`, phones read their own progress.
+    const fade = mobile
+      ? MathUtils.smoothstep(source, 0, 0.6)
+      : MathUtils.smoothstep(opening, 0, 0.9);
     // A bounded sway, not a full rotation: the Kingdom has to stay on the
-    // visible face long enough for the beacon to read.
-    spin.current = Math.sin(state.clock.elapsedTime * 0.09) * 0.35;
+    // visible face long enough for the beacon to read. Reduced motion keeps
+    // the globe still.
+    spin.current = reduceMotion
+      ? 0
+      : Math.sin(state.clock.elapsedTime * 0.09) * 0.35;
 
     const g = group.current;
     if (g) {
-      // Unwind the spin while the globe dissolves, so the map always lands
+      // Unwind the spin while the globe dissolves, so the spread always ends
       // in the same orientation regardless of when the user scrolls.
-      g.rotation.y = spin.current * (1 - fade) + form.current * 0.34;
+      // Phones use scroll only: no clock, so every pose is reproducible and
+      // scrolling back up reverses the exact frames it played going down.
+      g.rotation.y = mobile
+        ? reduceMotion
+          ? 0
+          : source * 0.9
+        : spin.current * (1 - fade) + form.current * 0.34;
       g.rotation.x = MathUtils.lerp(0.26, 0, morph.current);
       g.rotation.z = MathUtils.lerp(0.18, 0, morph.current);
 
-      // On wide screens the copy sits on the left, so the planet keeps to the
-      // right. On phones it shrinks and rises into the free space above the
-      // text instead of filling the screen behind it.
-      const aspect = state.size.width / state.size.height;
-      const wide = aspect > 1.1;
-      const narrow = aspect < 0.9;
-      // The flat maps are placed by asking the camera where they would land:
-      // project the group's origin and one world unit beside it, then solve for
-      // the offset that keeps each real outline inside the frame. A fixed world
-      // offset drifts off screen, because the camera dollies and re-aims while
-      // the map is on screen. The Kingdom takes the left; widening to the GCC
-      // carries the peninsula across to the right. The globe's opening position
-      // (2.0) and the tower's framing (2.6) are untouched.
-      const cam = state.camera as PerspectiveCamera;
-      // The rig has already posed the camera this frame, so refresh its matrices
-      // before projecting; otherwise the solve lags a frame behind the scroll.
-      cam.updateMatrixWorld();
-      probe.set(0, 0, g.position.z).project(cam);
-      const originX = probe.x * 0.5 + 0.5;
-      const originY = probe.y * 0.5 + 0.5;
-      probe.set(1, 0, g.position.z).project(cam);
-      const perUnit = Math.max(1e-4, probe.x * 0.5 + 0.5 - originX);
-      const perUnitY = perUnit * aspect;
-      const margin = 0.06;
-      // The dots sit up to 0.3 above the map plane, so they project slightly
-      // wider than the flat bounds; pad the outline before fitting it.
-      const pad = 0.35;
+      if (mobile) {
+        // No map and no tower on phones: the planet stays centred in the free
+        // space above the copy for the whole opening. Constants, not tweens,
+        // so the pose can never drift between frames.
+        g.position.x = 0;
+        g.position.y = 1.7;
+        g.scale.setScalar(0.46);
+      } else {
+        // On wide screens the copy sits on the left, so the planet keeps to the
+        // right. On narrow desktop windows it shrinks and rises instead.
+        const aspect = state.size.width / state.size.height;
+        const wide = aspect > 1.1;
+        const narrow = aspect < 0.9;
+        // The flat maps are placed by asking the camera where they would land:
+        // project the group's origin and one world unit beside it, then solve
+        // for the offset that keeps each real outline inside the frame. A fixed
+        // world offset drifts off screen, because the camera dollies and re-aims
+        // while the map is on screen. The Kingdom takes the left; widening to
+        // the GCC carries the peninsula across to the right. The globe's opening
+        // position (2.0) and the tower's framing (2.6) are untouched.
+        const cam = state.camera as PerspectiveCamera;
+        // The rig has already posed the camera this frame, so refresh its
+        // matrices before projecting; otherwise the solve lags a frame behind.
+        cam.updateMatrixWorld();
+        probe.set(0, 0, g.position.z).project(cam);
+        const originX = probe.x * 0.5 + 0.5;
+        const originY = probe.y * 0.5 + 0.5;
+        probe.set(1, 0, g.position.z).project(cam);
+        const perUnit = Math.max(1e-4, probe.x * 0.5 + 0.5 - originX);
+        const perUnitY = perUnit * aspect;
+        const margin = 0.06;
+        // The dots sit up to 0.3 above the map plane, so they project slightly
+        // wider than the flat bounds; pad the outline before fitting it.
+        const pad = 0.35;
 
-      // Park a map against one edge, measured from its own bounds. If it is
-      // wider than the frame it is centred instead, so neither edge is cut.
-      const place = (b: typeof mapBox, edge: "left" | "right") => {
-        const minX = b.minX - pad;
-        const maxX = b.maxX + pad;
-        const x =
-          edge === "left"
-            ? (margin - originX) / perUnit - minX
-            : (1 - margin - originX) / perUnit - maxX;
-        const left = originX + perUnit * (x + minX);
-        const right = originX + perUnit * (x + maxX);
-        // The edge lands exactly on the margin, so compare with slack: a bare
-        // `<` would trip on floating point and fall back to the centred case.
-        return left < margin - 1e-3 || right > 1 - margin + 1e-3
-          ? (0.5 - originX) / perUnit - (b.minX + b.maxX) / 2
-          : x;
-      };
+        // Park a map against one edge, measured from its own bounds. If it is
+        // wider than the frame it is centred instead, so neither edge is cut.
+        const place = (b: typeof mapBox, edge: "left" | "right") => {
+          const minX = b.minX - pad;
+          const maxX = b.maxX + pad;
+          const x =
+            edge === "left"
+              ? (margin - originX) / perUnit - minX
+              : (1 - margin - originX) / perUnit - maxX;
+          const left = originX + perUnit * (x + minX);
+          const right = originX + perUnit * (x + maxX);
+          // The edge lands exactly on the margin, so compare with slack: a bare
+          // `<` would trip on floating point and fall back to the centred case.
+          return left < margin - 1e-3 || right > 1 - margin + 1e-3
+            ? (0.5 - originX) / perUnit - (b.minX + b.maxX) / 2
+            : x;
+        };
 
-      const flatX = MathUtils.lerp(
-        place(mapBox, "left"),
-        place(gccBox, "right"),
-        gcc.current,
-      );
-      const towerX = MathUtils.lerp(flatX, 2.6, form.current);
+        const flatX = MathUtils.lerp(
+          place(mapBox, "left"),
+          place(gccBox, "right"),
+          gcc.current,
+        );
+        const towerX = MathUtils.lerp(flatX, 2.6, form.current);
 
-      // Vertical guard: only lift or drop the map if its outline would cross
-      // the top or bottom edge. The opening and the tower keep y = 0.
-      const minY = MathUtils.lerp(mapBox.minY, gccBox.minY, gcc.current) - pad;
-      const maxY = MathUtils.lerp(mapBox.maxY, gccBox.maxY, gcc.current) + pad;
-      let flatY = 0;
-      const top = originY + perUnitY * maxY;
-      const bottom = originY + perUnitY * minY;
-      if (top > 1 - margin) flatY -= (top - (1 - margin)) / perUnitY;
-      if (bottom < margin) flatY += (margin - bottom) / perUnitY;
-      const towerY = MathUtils.lerp(flatY, 0, form.current);
+        // Vertical guard: only lift or drop the map if its outline would cross
+        // the top or bottom edge. The opening and the tower keep y = 0.
+        const minY = MathUtils.lerp(mapBox.minY, gccBox.minY, gcc.current) - pad;
+        const maxY = MathUtils.lerp(mapBox.maxY, gccBox.maxY, gcc.current) + pad;
+        let flatY = 0;
+        const top = originY + perUnitY * maxY;
+        const bottom = originY + perUnitY * minY;
+        if (top > 1 - margin) flatY -= (top - (1 - margin)) / perUnitY;
+        if (bottom < margin) flatY += (margin - bottom) / perUnitY;
+        const towerY = MathUtils.lerp(flatY, 0, form.current);
 
-      g.position.x = MathUtils.damp(
-        g.position.x,
-        wide ? MathUtils.lerp(2.0, towerX, morph.current) : 0,
-        4,
-        delta,
-      );
-      g.position.y = MathUtils.damp(
-        g.position.y,
-        narrow ? 1.7 : MathUtils.lerp(0, towerY, morph.current),
-        4,
-        delta,
-      );
-      g.scale.setScalar(
-        MathUtils.damp(g.scale.x, narrow ? 0.46 : 1, 4, delta),
-      );
+        // Absolute targets, applied directly: the earlier `damp` here is what
+        // made the globe slide into place a second after the page had already
+        // reached the hero.
+        g.position.x = wide
+          ? MathUtils.lerp(2.0, towerX, morph.current)
+          : 0;
+        g.position.y = narrow
+          ? 1.7
+          : MathUtils.lerp(0, towerY, morph.current);
+        g.scale.setScalar(narrow ? 0.46 : 1);
+      }
     }
 
     const u = pointsMat.current?.uniforms;
     if (u) {
-      u.uTime.value = state.clock.elapsedTime;
+      // The per-point breathing is the only time-driven value left. Phones
+      // freeze it so the whole spread is a pure function of scroll progress.
+      u.uTime.value = mobile ? 0 : state.clock.elapsedTime;
       u.uMorph.value = morph.current;
       u.uGcc.value = gcc.current;
       u.uForm.value = form.current;
       u.uPixelRatio.value = state.gl.getPixelRatio();
       u.uLight.value = 1 - k;
       u.uGlobeColor.value.lerpColors(DAY.globe, NIGHT.globe, k);
-      u.uMapColor.value.lerpColors(DAY.map, NIGHT.map, k);
+      // Phones keep the spread in the globe's own colour: the gold belongs to
+      // the Kingdom map, which never exists there.
+      u.uMapColor.value.lerpColors(
+        mobile ? DAY.globe : DAY.map,
+        mobile ? NIGHT.globe : NIGHT.map,
+        k,
+      );
       u.uHotColor.value.lerpColors(DAY.hot, NIGHT.hot, k);
       u.uGccColor.value.lerpColors(DAY.gcc, NIGHT.gcc, k);
       u.uBuildColor.value.lerpColors(DAY.build, NIGHT.build, k);
@@ -712,7 +844,7 @@ function Planet() {
     <group ref={group}>
       {/* Planet body: occludes the back of the point cloud */}
       <mesh ref={surface} scale={0.995} renderOrder={-2}>
-        <sphereGeometry args={[GLOBE_RADIUS, 48, 48]} />
+        <sphereGeometry args={[GLOBE_RADIUS, segmentCount, segmentCount]} />
         <meshBasicMaterial ref={surfaceMat} toneMapped={false} />
       </mesh>
 
@@ -740,7 +872,7 @@ function Planet() {
 
       {/* Atmosphere shell: only the rim is visible, so the planet reads as lit */}
       <mesh scale={1.06} renderOrder={-1}>
-        <sphereGeometry args={[GLOBE_RADIUS, 48, 48]} />
+        <sphereGeometry args={[GLOBE_RADIUS, segmentCount, segmentCount]} />
         <shaderMaterial
           ref={rimMat}
           uniforms={rimUniforms}
@@ -756,8 +888,10 @@ function Planet() {
         />
       </mesh>
 
-      <KingdomBeacon morph={morph} />
-      <KingdomCities morph={morph} gcc={gcc} form={form} />
+      {/* City markers and the beacon annotate the Kingdom map, so phones never
+          mount them (and never build their positions). */}
+      {!mobile && <KingdomBeacon morph={morph} />}
+      {!mobile && <KingdomCities morph={morph} gcc={gcc} form={form} />}
     </group>
   );
 }
@@ -832,6 +966,10 @@ function AmbientGlow() {
     tex.colorSpace = SRGBColorSpace;
     return tex;
   }, []);
+
+  // The glow sprite owns its own canvas texture, so release it explicitly when
+  // the scene unmounts (theme change, breakpoint change or navigation).
+  useEffect(() => () => texture.dispose(), [texture]);
 
   useFrame(() => {
     // Additive light is only worth it on the dark theme
@@ -956,25 +1094,43 @@ function AmbientField({ count }: { count: number }) {
   );
 }
 
-export default function EarthScene() {
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+export default function EarthScene({ mobile = false }: { mobile?: boolean }) {
+  // A lost context would otherwise leave a blank rectangle behind the copy.
+  const [contextLost, setContextLost] = useState(false);
+
+  if (contextLost) return <GlobeFallback />;
 
   return (
     <Canvas
       camera={{ position: [0, 0.6, 11], fov: 48, near: 0.1, far: 120 }}
-      dpr={[1, 1.4]}
-      gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+      dpr={mobile ? [1, 1.5] : [1, 1.4]}
+      gl={{
+        antialias: false,
+        alpha: true,
+        powerPreference: "high-performance",
+      }}
       style={{ width: "100%", height: "100%" }}
+      onCreated={({ gl }) => {
+        gl.domElement.addEventListener(
+          "webglcontextlost",
+          (event) => {
+            event.preventDefault();
+            setContextLost(true);
+          },
+          false,
+        );
+      }}
     >
       <SceneReady />
       <ThemeDriver />
-      <NightSky count={isMobile ? 700 : 1800} />
-      <AmbientField count={isMobile ? 260 : 520} />
+      {/* Phones mount the globe only: no starfield, no dust field, no map. */}
+      {!mobile && <NightSky count={1800} />}
+      {!mobile && <AmbientField count={520} />}
       {/* Order matters: the clock and the camera are posed before the planet
           projects against them, so the map placement never lags a frame. */}
       <FrameController />
-      <CameraRig />
-      <Planet />
+      <CameraRig mobile={mobile} />
+      <Planet mobile={mobile} />
     </Canvas>
   );
 }
