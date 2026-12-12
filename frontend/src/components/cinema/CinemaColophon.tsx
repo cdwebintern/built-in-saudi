@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { SITE } from "@/lib/site";
 import SocialLinks from "@/components/ui/SocialLinks";
+import StudioMark from "@/components/ui/StudioMark";
 
 // Prerendering forbids reading the clock, so cache the year instead of making
 // the whole route dynamic for one line of chrome.
@@ -27,14 +28,18 @@ export default async function CinemaColophon() {
         <SocialLinks label={t("social")} className="gap-3" />
       </div>
 
-      <a
-        href={SITE.googleReview}
-        target="_blank"
-        rel="noreferrer"
-        className="bracket-btn px-4 py-2.5 text-[10px]"
-      >
-        Google review
-      </a>
+      <div className="flex flex-wrap items-center gap-[var(--space-16)]">
+        <a
+          href={SITE.googleReview}
+          target="_blank"
+          rel="noreferrer"
+          className="bracket-btn px-4 py-2.5 text-[10px]"
+        >
+          Google review
+        </a>
+
+        <StudioMark />
+      </div>
     </div>
   );
 }
