@@ -15,7 +15,7 @@ export default function CountryDeskPage({
   return (
     // `data-cinema` matches the home page: the cinematic palette, no site bar,
     // and the fixed chrome rendered inside country desk.
-    <main data-cinema className="cinema relative min-h-svh">
+    <main data-cinema className="cinema relative min-h-dvh">
       <CountryDesk />
       <CinemaColophon />
     </main>

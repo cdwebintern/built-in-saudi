@@ -15,7 +15,7 @@ export default function ServicesRoute({
   return (
     // `data-cinema` matches the home page: the cinematic palette, no site bar,
     // and the fixed chrome rendered inside services.
-    <main data-cinema className="cinema relative min-h-svh">
+    <main data-cinema className="cinema relative min-h-dvh">
       <ServicesPage />
       <CinemaColophon />
     </main>

@@ -21,7 +21,7 @@ export default function BlogRoute({
   return (
     // Same shell as the services route: the cinematic palette, no site bar, and
     // the chrome rendered inside so the arc and nav scroll correctly.
-    <main data-cinema className="cinema relative min-h-svh">
+    <main data-cinema className="cinema relative min-h-dvh">
       <BlogIndex locale={locale} />
       <CinemaColophon />
     </main>

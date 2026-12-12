@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -35,6 +35,14 @@ export const metadata: Metadata = {
   title: "Built in Saudi",
   description:
     "Business advocacy that catalyses business to go global. Business setup, export advisory and country desks in 19 markets.",
+};
+
+// Pin the layout viewport so phones never zoom out to a desktop canvas, and
+// keep `viewport-fit=cover` so the safe-area insets the CSS reads are real.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export function generateStaticParams() {
