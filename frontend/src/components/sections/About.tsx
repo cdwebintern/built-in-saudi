@@ -43,7 +43,7 @@ export default function About() {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
+        className="section flex flex-col items-center justify-center text-center"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 

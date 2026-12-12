@@ -29,11 +29,11 @@
   --space-96: 6rem; /* 96 */
   --space-128: 8rem; /* 128 */
 
-  /* One fluid vertical rhythm for every section: 64px on phones, ~96px on
-     tablets, 128px on wide desktops. Because it is padding on the section
-     itself (never margins between siblings), no two sections can collapse or
-     double up. */
-  --section-space: clamp(4rem, 8vw, 8rem);
+  /* One uniform vertical rhythm: 64px at every width, so the gap between two
+     sections never grows with the viewport. Because it is padding on the
+     section itself (never margins between siblings), no two sections can
+     collapse or double up. */
+  --section-space: 4rem;
   /* One container width and inset: 16px phone, 24px tablet, 32px desktop. */
   --container-max: 72rem;
   --container-px: 1rem;

@@ -33,14 +33,14 @@ export default function Log({
   // readable; the block is only moved into the middle of the frame.
   const centredBlock = !centered && place === "center";
 
-  // Below 768px a chapter is content-height, so the gap to the next one is
-  // exactly the section rhythm (2 × --section-space) for every log. From
-  // `md` up the films' full-screen chapters are untouched.
+  // Every chapter is content-height on every screen. The gap to the next one
+  // is exactly the section rhythm (2 × --section-space), so a short log never
+  // leaves a blank viewport between it and the next heading.
   return (
     <section
       id={id}
       data-chapter={id}
-      className={`section flex items-center md:min-h-dvh ${className}`}
+      className={`section ${className}`}
     >
       <div
         className={`section__inner flex ${centered || centredBlock ? "justify-center" : ""}`}
