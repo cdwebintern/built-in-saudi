@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { SITE } from "@/lib/site";
 import SocialLinks from "@/components/ui/SocialLinks";
+import StudioMark from "@/components/ui/StudioMark";
 
 async function CurrentYear() {
   "use cache";
@@ -22,12 +23,16 @@ export default function Footer() {
             <SocialLinks label={t("social")} />
           </div>
 
-          <a
-            href={`mailto:${SITE.email}`}
-            className="transition hover:text-foreground"
-          >
-            {SITE.email}
-          </a>
+          <div className="flex items-center gap-4">
+            <a
+              href={`mailto:${SITE.email}`}
+              className="transition hover:text-foreground"
+            >
+              {SITE.email}
+            </a>
+
+            <StudioMark size={56} />
+          </div>
         </div>
       </div>
     </footer>
