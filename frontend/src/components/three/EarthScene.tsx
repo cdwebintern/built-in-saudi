@@ -1105,6 +1105,16 @@ export default function EarthScene({ mobile = false }: { mobile?: boolean }) {
     <Canvas
       camera={{ position: [0, 0.6, 11], fov: 48, near: 0.1, far: 120 }}
       dpr={mobile ? [1, 1.5] : [1, 1.4]}
+      // BUGFIX (globe on the left, then snapping to centre, when scrolling back
+      // to the hero): phones scale the globe's wrapper down as it exits, and
+      // R3F sizes the canvas from `getBoundingClientRect`, which includes that
+      // scale. It wrote the shrunken width back as the canvas' CSS size, so the
+      // next read was smaller again, and the canvas ended up narrower than its
+      // box and pinned to the left edge. On the way back up the globe therefore
+      // faded in off-centre and slid into place once the cycle caught up.
+      // `offsetSize` measures the layout box instead, which ignores transforms:
+      // the canvas stays full-width and the wrapper scales it without a loop.
+      resize={mobile ? { offsetSize: true } : undefined}
       gl={{
         antialias: false,
         alpha: true,
