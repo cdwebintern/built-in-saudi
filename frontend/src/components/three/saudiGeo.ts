@@ -136,7 +136,3 @@ export function saudiMapPositions(count: number, seed = 11) {
 
   return positions;
 }
-
-export function saudiOutlinePoints(scale = 1) {
-  return SAUDI_OUTLINE.map(([lon, lat]) => toMap(lon, lat, 0.32 * scale));
-}
