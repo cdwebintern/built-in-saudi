@@ -43,20 +43,20 @@ export default function About() {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 
-        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">
+        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
           {t("description")}
         </p>
 
-        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
           <Link href="/contact" className="bracket-btn">
             {t("primaryCta")}
           </Link>
@@ -75,7 +75,7 @@ export default function About() {
           <p>{t("story.text")}</p>
         </div>
 
-        <dl className="mt-6 border-t border-border/70">
+        <dl className="mt-[var(--space-24)] border-t border-border/70">
           {PRINCIPLES.map((key) => (
             <div
               key={key}
@@ -91,7 +91,7 @@ export default function About() {
           ))}
         </dl>
 
-        <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-4">
+        <dl className="mt-[var(--space-32)] grid grid-cols-2 gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-4">
           {STATS.map((key) => (
             <div key={key} className="bg-background/40 px-4 py-5 backdrop-blur-sm">
               <dd className="font-display text-2xl leading-none text-foreground sm:text-3xl">
@@ -111,7 +111,7 @@ export default function About() {
           <p>{t("team.text")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-32)] sm:grid-cols-2">
           {TEAM.map(({ key, image }, i) => (
             <li key={key} className="group border-t border-border/50 pt-3">
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface/40">
@@ -145,11 +145,11 @@ export default function About() {
       <Log id="values" index={3} count={4} title={t("values.title")}>
         <p className="u-caps text-accent/90">{t("values.eyebrow")}</p>
 
-        <div className="log-copy mt-4">
+        <div className="log-copy mt-[var(--space-16)]">
           <p>{t("values.intro")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
           {VALUES.map((key, i) => (
             <li key={key} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
@@ -169,7 +169,7 @@ export default function About() {
 
         <Link
           href="/contact"
-          className="bracket-btn mt-9 inline-flex px-5 py-3 text-[10px]"
+          className="bracket-btn mt-[var(--space-32)] inline-flex px-5 py-3 text-[10px]"
         >
           {t("values.cta")}
         </Link>
@@ -177,7 +177,7 @@ export default function About() {
 
       {/* Log 04 — the handover */}
       <Log id="contact" index={4} count={4} title={t("cta.title")} align="center">
-        <div className="mt-10 flex flex-col items-center gap-5">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("cta.button")}
           </Link>

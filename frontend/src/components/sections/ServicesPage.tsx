@@ -55,20 +55,20 @@ export default function ServicesPage() {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 
-        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">
+        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
           {t("description")}
         </p>
 
-        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
           <a href="#services" className="bracket-btn">
             {t("primaryCta")}
           </a>
@@ -87,7 +87,7 @@ export default function ServicesPage() {
           <p>{t("services.intro")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
           {SERVICES.map((key, i) => (
             <li key={key} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
@@ -114,7 +114,7 @@ export default function ServicesPage() {
 
         <Link
           href="/country-desk"
-          className="bracket-btn mt-8 px-5 py-3 text-[10px]"
+          className="bracket-btn mt-[var(--space-32)] px-5 py-3 text-[10px]"
         >
           {t("markets.cta")}
         </Link>
@@ -132,7 +132,7 @@ export default function ServicesPage() {
           <p>{t("contact.text")}</p>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-5">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("contact.button")}
           </Link>

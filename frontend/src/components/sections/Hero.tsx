@@ -10,25 +10,25 @@ export default function Hero() {
       id="beginning"
       data-hero
       data-chapter="beginning"
-      className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+      className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
     >
       <p className="u-caps text-accent/90">{t("kicker")}</p>
 
-      <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/28),44px)] text-foreground">
+      <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/28),44px)] text-foreground">
         {t("title")}
       </h1>
 
-      <p className="section-desc mt-7">
+      <p className="section-desc mt-[var(--space-24)]">
         {t("subtitle")}
       </p>
-      <p className="u-caps mt-3 text-muted">{t("role")}</p>
+      <p className="u-caps mt-[var(--space-16)] text-muted">{t("role")}</p>
 
-      <a href="#mission" className="bracket-btn mt-10">
+      <a href="#mission" className="bracket-btn mt-[var(--space-32)]">
         {t("cta")}
       </a>
 
       {/* Status line burns out once the scene has settled */}
-      <p className="u-caps mt-12 text-glow/60 animate-[cine-fade-out_5s_ease-in_forwards]">
+      <p className="u-caps mt-[var(--space-48)] text-glow/60 animate-[cine-fade-out_5s_ease-in_forwards]">
         {t("status")}
       </p>
     </section>

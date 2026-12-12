@@ -14,7 +14,7 @@ export default function Mission() {
         <p>{t("intro")}</p>
       </div>
 
-      <dl className="mt-10 space-y-6 border-t border-border/70 pt-8">
+      <dl className="mt-[var(--space-32)] space-y-[var(--space-24)] border-t border-border/70 pt-[var(--space-32)]">
         {LINES.map((key) => (
           <div key={key} className="grid gap-1.5 sm:grid-cols-[6.5rem_1fr] sm:gap-6">
             <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>

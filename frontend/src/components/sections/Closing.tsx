@@ -25,7 +25,7 @@ export default function Closing() {
   return (
     <>
       <Log id="base" index={5} title={t("title")} place="center">
-        <dl className="space-y-4 border-t border-border/70 pt-6">
+        <dl className="space-y-[var(--space-16)] border-t border-border/70 pt-[var(--space-24)]">
           {LINES.map((key) => (
             <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
               <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>
@@ -36,8 +36,8 @@ export default function Closing() {
           ))}
         </dl>
 
-        <h3 className="u-caps mt-10 text-glow/70">{t("modulesTitle")}</h3>
-        <ul className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+        <h3 className="u-caps mt-[var(--space-32)] text-glow/70">{t("modulesTitle")}</h3>
+        <ul className="mt-[var(--space-16)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
           {MODULES.map((key, i) => (
             <li key={key} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
@@ -63,7 +63,7 @@ export default function Closing() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-5">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
           <a
             href={`mailto:${SITE.email}`}
             className="bracket-btn px-6 py-3.5 text-[10px]"

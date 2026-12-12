@@ -18,7 +18,7 @@ export default function Experience() {
         ))}
       </div>
 
-      <dl className="mt-10 grid gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-3">
+      <dl className="mt-[var(--space-32)] grid gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-3">
         {STATS.map((key) => (
           <div key={key} className="bg-background/40 px-4 py-6 backdrop-blur-sm">
             <dd className="font-display text-3xl leading-none text-foreground">

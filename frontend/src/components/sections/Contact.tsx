@@ -44,23 +44,23 @@ export default function Contact() {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 
-        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">
+        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
           {t("description")}
         </p>
       </section>
 
       {/* Ways to reach us, read as a data strip */}
       <section className="relative z-10 w-full border-y border-border/70 bg-background/40 backdrop-blur-sm">
-        <dl className="mx-auto grid w-full max-w-6xl gap-px bg-border/40 sm:grid-cols-3">
+        <dl className="mx-auto grid w-full max-w-[var(--container-max)] gap-px bg-border/40 sm:grid-cols-3">
           {DETAILS.map((key) => (
             <div key={key} className="bg-background/40 px-6 py-6">
               <dt className="u-caps text-accent/90">
@@ -83,7 +83,7 @@ export default function Contact() {
         </dl>
 
         {/* Global fulfilment centres plus the direct lines */}
-        <div className="mx-auto grid w-full max-w-6xl gap-6 border-t border-border/40 px-6 py-6 sm:grid-cols-[1fr_auto] sm:items-end">
+        <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-[var(--space-24)] border-t border-border/40 px-[var(--container-px)] py-[var(--space-24)] sm:grid-cols-[1fr_auto] sm:items-end">
           <div>
             <p className="u-caps text-accent/90">{t("offices.title")}</p>
             <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
@@ -124,7 +124,7 @@ export default function Contact() {
 
       {/* Log 01 — the enquiry */}
       <Log id="form" index={1} count={2} title={t("form.title")}>
-        <div className="border border-border/70 bg-background/40 p-5 backdrop-blur-sm sm:p-7">
+        <div className="border border-border/70 bg-background/40 p-[var(--space-24)] backdrop-blur-sm sm:p-[var(--space-32)]">
           <p className="u-caps mb-6 text-accent/90">{t("form.eyebrow")}</p>
           <ContactForm email={CONTACT_EMAIL} />
         </div>
@@ -132,7 +132,7 @@ export default function Contact() {
 
       {/* Log 02 — what happens next */}
       <Log id="next" index={2} count={2} title={t("next.title")}>
-        <ol className="mt-6 border-t border-border/70">
+        <ol className="mt-[var(--space-24)] border-t border-border/70">
           {STEPS.map((key, i) => (
             <li
               key={key}
@@ -153,7 +153,7 @@ export default function Contact() {
           ))}
         </ol>
 
-        <p className="u-caps mt-6 text-[9px] text-foreground/45">
+        <p className="u-caps mt-[var(--space-24)] text-[9px] text-foreground/45">
           {t("details.response.value")}
         </p>
       </Log>

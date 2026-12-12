@@ -10,7 +10,7 @@ export default function Article({ post }: { post: Post }) {
   const Body = post.Body;
 
   return (
-    <article className="relative mx-auto w-full max-w-3xl px-5 pt-14 pb-24 sm:px-6 sm:pt-20">
+    <article className="relative mx-auto w-full max-w-3xl px-[var(--container-px)] pt-[var(--section-space)] pb-[var(--section-space)]">
       <Link
         href="/blog"
         className="u-caps inline-flex items-center gap-3 text-[10px] text-muted transition-colors hover:text-foreground"

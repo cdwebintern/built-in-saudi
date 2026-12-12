@@ -33,14 +33,17 @@ export default function Log({
   // readable; the block is only moved into the middle of the frame.
   const centredBlock = !centered && place === "center";
 
+  // Below 768px a chapter is content-height, so the gap to the next one is
+  // exactly the section rhythm (2 × --section-space) for every log. From
+  // `md` up the films' full-screen chapters are untouched.
   return (
     <section
       id={id}
       data-chapter={id}
-      className={`relative z-10 flex min-h-svh w-full scroll-mt-20 items-center px-5 pt-36 pb-24 sm:px-6 sm:py-24 ${className}`}
+      className={`section flex items-center md:min-h-dvh ${className}`}
     >
       <div
-        className={`mx-auto flex w-full max-w-6xl ${centered || centredBlock ? "justify-center" : ""}`}
+        className={`section__inner flex ${centered || centredBlock ? "justify-center" : ""}`}
       >
         <div
           className={`holo w-full ${
@@ -62,8 +65,8 @@ export default function Log({
           <p className={`log-header ${centered ? "justify-center" : ""}`}>
             Log {String(index).padStart(2, "0")} / {String(count).padStart(2, "0")}
           </p>
-          <h2 className={`log-title mt-3 ${centered ? "text-balance" : ""}`}>{title}</h2>
-          <div className="mt-5">{children}</div>
+          <h2 className={`log-title mt-[var(--space-16)] ${centered ? "text-balance" : ""}`}>{title}</h2>
+          <div className="mt-[var(--space-24)]">{children}</div>
         </div>
       </div>
     </section>

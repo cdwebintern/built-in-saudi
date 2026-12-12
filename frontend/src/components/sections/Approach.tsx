@@ -15,7 +15,7 @@ export default function Approach() {
         <p>{t("text")}</p>
       </div>
 
-      <ol className="mt-6 border-t border-border/70">
+      <ol className="mt-[var(--space-24)] border-t border-border/70">
         {STEPS.map((key, i) => (
           <li
             key={key}
@@ -36,7 +36,7 @@ export default function Approach() {
         ))}
       </ol>
 
-      <Link href="/contact" className="bracket-btn mt-6 px-5 py-3 text-[10px]">
+      <Link href="/contact" className="bracket-btn mt-[var(--space-24)] px-5 py-3 text-[10px]">
         {t("cta")}
       </Link>
     </Log>

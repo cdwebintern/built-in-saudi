@@ -32,27 +32,23 @@ export default function BlogIndex({ locale }: { locale: string }) {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 
-        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">{t("description")}</p>
+        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">{t("description")}</p>
 
-        <a href="#posts" className="bracket-btn mt-10">
+        <a href="#posts" className="bracket-btn mt-[var(--space-32)]">
           {t("index.title")}
         </a>
       </section>
 
-      <section
-        id="posts"
-        data-chapter="posts"
-        className="relative z-10 w-full px-5 pt-10 pb-28 sm:px-6"
-      >
+      <section id="posts" data-chapter="posts" className="section">
         <div className="mx-auto w-full max-w-5xl">
           <div className="holo max-w-[40em] px-6 py-7 sm:px-8">
             <p className="log-header">Log 01 / 01</p>
@@ -60,7 +56,7 @@ export default function BlogIndex({ locale }: { locale: string }) {
             <p className="log-copy mt-4">{t("index.intro")}</p>
           </div>
 
-          <ul className="mt-10 grid gap-x-10 gap-y-2">
+          <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-48)] gap-y-[var(--space-8)]">
             {posts.map((post, i) => (
               <li key={post.slug}>
                 <Link

@@ -23,7 +23,7 @@ export default function Services() {
         <p>{t("subtitle")}</p>
       </div>
 
-      <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2">
+      <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
         {SERVICES.map((key, i) => (
           <li
             key={key}
@@ -44,7 +44,7 @@ export default function Services() {
         ))}
       </ul>
 
-      <Link href="/contact" className="bracket-btn mt-8 px-5 py-3 text-[10px]">
+      <Link href="/contact" className="bracket-btn mt-[var(--space-32)] px-5 py-3 text-[10px]">
         {t("cta")}
       </Link>
     </Log>

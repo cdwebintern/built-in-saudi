@@ -17,7 +17,7 @@ export default async function CinemaColophon() {
   return (
     <div
       data-cinema-colophon
-      className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-4 pb-8 pt-6 sm:px-6"
+      className="relative z-10 flex flex-wrap items-center justify-between gap-[var(--space-16)] px-[var(--container-px)] py-[var(--section-space)]"
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <p className="u-caps text-[9px] text-foreground/45 sm:text-[10px]">

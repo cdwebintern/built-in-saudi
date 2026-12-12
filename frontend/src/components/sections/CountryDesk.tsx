@@ -61,18 +61,18 @@ export default function CountryDesk() {
       <section
         id="beginning"
         data-chapter="beginning"
-        className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-5 pt-24 pb-24 text-center"
+        className="section flex flex-col items-center justify-center text-center md:min-h-dvh"
       >
         <p className="u-caps text-accent/90">{t("badge")}</p>
 
-        <h1 className="cinema-title mt-7 max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-7 max-w-[34em]">{t("description")}</p>
+        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">{t("description")}</p>
 
-        <div className="mt-10 flex flex-col items-center gap-5 sm:flex-row">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
           <a href="#saudi" className="bracket-btn">
             {t("primaryCta")}
           </a>
@@ -89,7 +89,7 @@ export default function CountryDesk() {
       <Log id="saudi" index={1} count={4} title={t("saudi.title")} wide>
         <p className="u-caps text-accent/90">{t("saudi.eyebrow")}</p>
 
-        <div className="mt-6 grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:items-start">
+        <div className="mt-[var(--space-24)] grid gap-[var(--space-32)] md:grid-cols-[1.05fr_0.95fr] md:items-start">
           <div className="log-copy">
             <p>{t("saudi.lead")}</p>
             <p>{t("saudi.body")}</p>
@@ -115,7 +115,7 @@ export default function CountryDesk() {
           </figure>
         </div>
 
-        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-border/60 pt-6 sm:grid-cols-4">
+        <dl className="mt-[var(--space-32)] grid grid-cols-2 gap-x-[var(--space-24)] gap-y-[var(--space-24)] border-t border-border/60 pt-[var(--space-24)] sm:grid-cols-4">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="u-caps text-[9px] text-muted">{fact.label}</dt>
@@ -133,7 +133,7 @@ export default function CountryDesk() {
           <p>{t("sectors.intro")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((sector, i) => (
             <li key={sector} className="border-t border-border/50 pt-3">
               <p className="flex gap-3 text-sm">
@@ -153,7 +153,7 @@ export default function CountryDesk() {
           <p>{t("projects.intro")}</p>
         </div>
 
-        <ul className="mt-8 grid gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-48)] sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
             <li key={project.key} className="group border-t border-border/50 pt-3">
               <div className="relative aspect-4/3 w-full overflow-hidden bg-surface/40">
@@ -193,7 +193,7 @@ export default function CountryDesk() {
           <p>{t("start.text")}</p>
         </div>
 
-        <div className="mt-10 flex flex-col items-center gap-5">
+        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
           <a
             href={SITE.whatsapp}
             target="_blank"
