@@ -17,6 +17,38 @@
   /* Every section description under a heading reads this size, so the copy
      stays uniform from route to route. */
   --desc-size: clamp(12.5px, 1.18vw, 16px);
+
+  /* Spacing scale: eight steps on an 8px base. Section rhythm, heading gaps
+     and card grids all read from these, so no gap is a one-off value. */
+  --space-8: 0.5rem; /* 8 */
+  --space-16: 1rem; /* 16 */
+  --space-24: 1.5rem; /* 24 */
+  --space-32: 2rem; /* 32 */
+  --space-48: 3rem; /* 48 */
+  --space-64: 4rem; /* 64 */
+  --space-96: 6rem; /* 96 */
+  --space-128: 8rem; /* 128 */
+
+  /* One fluid vertical rhythm for every section: 64px on phones, ~96px on
+     tablets, 128px on wide desktops. Because it is padding on the section
+     itself (never margins between siblings), no two sections can collapse or
+     double up. */
+  --section-space: clamp(4rem, 8vw, 8rem);
+  /* One container width and inset: 16px phone, 24px tablet, 32px desktop. */
+  --container-max: 72rem;
+  --container-px: 1rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-px: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-px: 2rem;
+  }
 }
 
 .dark {
@@ -53,6 +85,15 @@ body {
      Both tokens resolve to the same value under .dark, so night is untouched. */
   color: var(--copy);
   font-family: var(--font-sans);
+  /* Nothing may widen the page below the 320px floor. `clip` keeps sticky and
+     fixed descendants working, unlike `hidden`. */
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 /* Anchors land clear of the sticky cinema bar. The smooth glide itself comes
@@ -122,6 +163,25 @@ body:has([data-cinema]) {
 body:has([data-cinema]) > header[data-site-header],
 body:has([data-cinema]) > footer[data-site-footer] {
   display: none;
+}
+
+/* ---------------------------------------------------------------------------
+   Section rhythm. Every full-width section uses these three classes instead of
+   its own padding, so the distance between any two sections is identical and
+   the first/last sections clear the chrome without extra spacers.
+   --------------------------------------------------------------------------- */
+.section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding-block: var(--section-space);
+  padding-inline: var(--container-px);
+}
+
+.section__inner {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
 }
 
 .u-caps {
@@ -1149,5 +1209,302 @@ html:has([data-site-loader]) body {
   .site-loader__bar {
     transform: translate3d(75%, 0, 0);
     opacity: 0.45;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile layer. Everything below is scoped to the small end of the range, so
+   the desktop shot at 768px and above keeps its current type, spacing and
+   motion exactly.
+   --------------------------------------------------------------------------- */
+
+/* Hamburger icon: three bars that fold into an X while the panel opens. */
+.mobile-menu-icon {
+  position: relative;
+  display: block;
+  width: 1.125rem;
+  height: 0.875rem;
+}
+
+.mobile-menu-icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    top 250ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    transform 250ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    opacity 150ms ease;
+}
+
+.mobile-menu-icon span:nth-child(1) {
+  top: 0;
+}
+
+.mobile-menu-icon span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mobile-menu-icon span:nth-child(3) {
+  top: 100%;
+  transform: translateY(-100%);
+}
+
+.mobile-menu-icon[data-open="true"] span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mobile-menu-icon[data-open="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-icon[data-open="true"] span:nth-child(3) {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Dropdown panel. Kept mounted so the close transition can play; hidden from
+   pointers and the accessibility tree while closed. */
+.mobile-menu {
+  transform-origin: top;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -0.5rem, 0) scale(0.98);
+  transition:
+    opacity 220ms ease,
+    transform 260ms cubic-bezier(0.2, 0.7, 0.3, 1),
+    visibility 0s linear 260ms;
+}
+
+.mobile-menu[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0s;
+}
+
+/* The globe stage on phones. Fixed to the viewport, never interactive, so it
+   can never swallow page scrolling or touch gestures. Opacity and transform
+   are written straight to this node on scroll. */
+.earth-globe-mobile {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  touch-action: pan-y;
+  transform-origin: 50% 40%;
+  will-change: opacity, transform;
+}
+
+/* Static stand-in for the globe if WebGL context is lost. */
+.globe-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.globe-fallback__sphere {
+  width: min(58vmin, 30rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    120% 120% at 32% 28%,
+    #eef8fb 0%,
+    #cfe6ee 38%,
+    #7fb4c4 70%,
+    #0e7490 100%
+  );
+  box-shadow:
+    inset -1.5rem -1rem 3rem rgba(1, 30, 40, 0.22),
+    0 0 8rem rgba(5, 123, 159, 0.18);
+  opacity: 0.85;
+}
+
+.dark .globe-fallback__sphere {
+  background: radial-gradient(
+    120% 120% at 32% 28%,
+    #1f5f45 0%,
+    #0c3b2c 42%,
+    #04100c 100%
+  );
+  box-shadow:
+    inset -1.5rem -1rem 3rem rgba(0, 0, 0, 0.6),
+    0 0 8rem rgba(61, 220, 151, 0.18);
+}
+
+.globe-fallback__rim {
+  position: absolute;
+  width: min(60vmin, 31rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(5, 123, 159, 0.3);
+}
+
+.dark .globe-fallback__rim {
+  border-color: rgba(61, 220, 151, 0.3);
+}
+
+/* CSS replacement for the about page's desk network on phones. */
+.about-static-globe {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  display: grid;
+  width: min(64vw, 17rem);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.about-static-globe__sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--glow) 35%, transparent);
+  background:
+    radial-gradient(
+      80% 80% at 40% 30%,
+      color-mix(in srgb, var(--glow) 16%, transparent),
+      transparent 60%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--glow) 18%, transparent) 0 1px,
+      transparent 1px 22px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--glow) 18%, transparent) 0 1px,
+      transparent 1px 22px
+    );
+  box-shadow: inset 0 0 40px color-mix(in srgb, var(--glow) 18%, transparent);
+  opacity: 0.75;
+}
+
+.about-static-globe__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.about-static-globe__ring--a {
+  inset: -7%;
+  transform: rotate(-18deg) scaleY(0.38);
+}
+
+.about-static-globe__ring--b {
+  inset: -13%;
+  transform: rotate(28deg) scaleY(0.46);
+}
+
+.about-static-globe__ring--c {
+  inset: -19%;
+  transform: rotate(-52deg) scaleY(0.55);
+  opacity: 0.6;
+}
+
+/* Fluid floors for the small end. Breakpoints follow the mobile-first scale:
+   480 / 768 / 1024 / 1280 (the latter two are desktop and unchanged). */
+@media (max-width: 767.98px) {
+  :root {
+    /* Body copy never drops below 16px on a phone. */
+    --desc-size: 16px;
+    /* Room for the notch at the top of the viewport. */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --safe-left: env(safe-area-inset-left, 0px);
+    --safe-right: env(safe-area-inset-right, 0px);
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  .log-copy,
+  .section-desc {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .log-copy p,
+  .log-copy li {
+    font-size: inherit;
+  }
+
+  .prose-article {
+    font-size: 16px;
+  }
+
+  /* The small supporting lines step up with the rest of the copy, so no
+     readable sentence lands under 16px on a phone. */
+  .cinema .text-sm,
+  .cinema .text-\[13px\] {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* 44px minimum touch targets for the site's solid controls. */
+  .bracket-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* Sticky bars clear the status bar / notch. */
+  header[data-site-header],
+  [data-cinema] > header {
+    padding-top: var(--safe-top);
+  }
+
+  header[data-site-header] > div,
+  [data-cinema] > header > div {
+    padding-right: max(1rem, var(--safe-right));
+    padding-left: max(1rem, var(--safe-left));
+  }
+
+  footer[data-site-footer] > div {
+    padding-bottom: calc(2rem + var(--safe-bottom));
+  }
+
+  /* Floating action keeps clear of the home indicator. */
+  .whatsapp-fab {
+    right: calc(1rem + var(--safe-right));
+    bottom: calc(1rem + var(--safe-bottom));
+  }
+
+  /* Landscapes are measured in dynamic viewport units, so browser chrome
+     collapsing on scroll never leaves a strip of background showing. */
+  .cine-ridges {
+    height: min(56dvh, 560px);
+  }
+
+  .cine-glow {
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+}
+
+/* Respect the motion preference for the new chrome as well. */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu,
+  .mobile-menu-icon span {
+    transition-duration: 1ms;
+  }
+
+  .earth-globe-mobile {
+    will-change: auto;
   }
 }
