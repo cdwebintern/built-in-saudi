@@ -53,14 +53,21 @@ export default function EarthStage() {
       };
 
       // 0 for the first 40% of the hero, then 0-1 over the lift-off into the
-      // Kingdom, which is finished before the hero has left the frame. Absolute:
-      // the same scroll offset always yields the same value, up or down, fast or
+      // Kingdom, which is finished as the hero leaves the frame. Absolute: the
+      // same scroll offset always yields the same value, up or down, fast or
       // slow, so returning to the top always lands on the opening pose with no
       // crossing left-to-right on the way in.
+      //
+      // The ramp covers the hero and a little past it (~1.25 viewports of
+      // scrolling) instead of a short 300px band, which made the globe snap
+      // into the map within a single wheel flick. It runs through a quintic
+      // smootherstep, so the transformation accelerates out of the hold and
+      // settles into the finished map with zero velocity at both ends.
       const opening = () => {
-        const hold = heroEnd * 0.42;
-        const span = Math.max(1, heroEnd * 0.3);
-        return Math.min(1, Math.max(0, (window.scrollY - hold) / span));
+        const hold = heroEnd * 0.2;
+        const span = Math.max(1, heroEnd * 1.05);
+        const t = Math.min(1, Math.max(0, (window.scrollY - hold) / span));
+        return t * t * t * (t * (t * 6 - 15) + 10);
       };
 
       const paint = (p: number) => {

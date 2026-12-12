@@ -666,7 +666,13 @@ function Planet({ mobile }: { mobile: boolean }) {
       // the motion follows the thumb for longer instead of finishing inside
       // the first flick and leaving nothing to scrub.
       ? MathUtils.smoothstep(source, 0, 0.6)
-      : MathUtils.smoothstep(opening, 0, 0.9);
+      // Desktop reads `opening` as-is: the stage already eases it with a
+      // quintic smootherstep across the rest of the hero, so the morph takes
+      // about two thirds of a viewport of scrolling and both ends are soft.
+      // Easing it again here (the old `smoothstep(opening, 0, 0.9)`) only
+      // shortened the window, to ~270px, which is what made the map snap into
+      // place.
+      : opening;
     // Reduced motion on phones skips the spread: the globe only fades.
     morph.current = mobile && reduceMotion ? 0 : targetMorph;
 
@@ -677,17 +683,20 @@ function Planet({ mobile }: { mobile: boolean }) {
       : MathUtils.smoothstep(source, 0.78, 0.92);
 
     // Second act: the Kingdom widens into the whole peninsula as the "Global
-    // possibilities" log scrolls in, so the map is the GCC by the time the
-    // section is centred. Phones never reach it.
+    // possibilities" log scrolls in. It starts after the Kingdom has finished
+    // forming (the opening ramp now runs to ~0.28 of the page), so the two
+    // shape changes are read one after the other instead of on top of each
+    // other, and the Saudi outline is actually settled before it grows.
+    // Phones never reach it.
     gcc.current = mobile
       ? 0
-      : MathUtils.smoothstep(source, 0.22, 0.35);
+      : MathUtils.smoothstep(source, 0.29, 0.42);
 
     // The sway belongs to the globe, so it unwinds over the same opening ramp
     // as the morph: desktop reads `opening`, phones read their own progress.
     const fade = mobile
       ? MathUtils.smoothstep(source, 0, 0.6)
-      : MathUtils.smoothstep(opening, 0, 0.9);
+      : opening;
     // A bounded sway, not a full rotation: the Kingdom has to stay on the
     // visible face long enough for the beacon to read. Reduced motion keeps
     // the globe still.
