@@ -57,7 +57,7 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with us on WhatsApp"
-      className="group fixed bottom-4 right-4 z-[60] grid size-13 place-items-center rounded-full border border-glow/45 bg-surface/80 text-glow backdrop-blur-md transition-[box-shadow,border-color] duration-300 ease-out will-change-transform hover:border-glow hover:shadow-[0_0_28px_-6px_var(--glow)] sm:bottom-6 sm:right-6"
+      className="whatsapp-fab group fixed bottom-4 right-4 z-[60] grid size-13 place-items-center rounded-full border border-glow/45 bg-surface/80 text-glow backdrop-blur-md transition-[box-shadow,border-color] duration-300 ease-out will-change-transform hover:border-glow hover:shadow-[0_0_28px_-6px_var(--glow)] sm:bottom-6 sm:right-6"
     >
       <span
         aria-hidden
