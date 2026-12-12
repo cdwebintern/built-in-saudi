@@ -1,28 +1,21 @@
 import type { ReactNode } from "react";
-import { LOG_COUNT } from "./chapters";
 
-// One chapter of the story. Every log shares the same header and holo backdrop
-// so the page reads as a sequence of mission transmissions over the landscape.
+// One chapter of the story. Every log shares the same holo backdrop so the
+// page reads as a sequence of mission transmissions over the landscape.
 export default function Log({
   id,
-  index,
   title,
   align = "left",
   place = "start",
-  count = LOG_COUNT,
   wide = false,
   children,
   className = "",
 }: {
   id: string;
-  /** Log number, 1-based. The opening is log 00. */
-  index: number;
   title: string;
   align?: "left" | "center";
   /** Where the copy column sits in the frame. Charts stay out of the way. */
   place?: "start" | "center";
-  /** Total logs on this page. Defaults to the home page's journey length. */
-  count?: number;
   /** Let the log run to the full column width for media and card grids. */
   wide?: boolean;
   children: ReactNode;
@@ -62,9 +55,6 @@ export default function Log({
               className="log-rail absolute -start-5 top-0 bottom-0 hidden text-glow/50 sm:block"
             />
           )}
-          <p className={`log-header ${centered ? "justify-center" : ""}`}>
-            Log {String(index).padStart(2, "0")} / {String(count).padStart(2, "0")}
-          </p>
           <h2 className={`log-title mt-[var(--space-16)] ${centered ? "text-balance" : ""}`}>{title}</h2>
           <div className="mt-[var(--space-24)]">{children}</div>
         </div>

@@ -24,7 +24,7 @@ export default function Closing() {
 
   return (
     <>
-      <Log id="base" index={5} title={t("title")} place="center">
+      <Log id="base" title={t("title")} place="center">
         <dl className="space-y-[var(--space-16)] border-t border-border/70 pt-[var(--space-24)]">
           {LINES.map((key) => (
             <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
@@ -56,7 +56,7 @@ export default function Closing() {
         </ul>
       </Log>
 
-      <Log id="contact" index={6} title={c("title")} align="center">
+      <Log id="contact" title={c("title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           {contactParagraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

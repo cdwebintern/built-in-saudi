@@ -123,7 +123,7 @@ export default function Contact() {
       </section>
 
       {/* Log 01 — the enquiry */}
-      <Log id="form" index={1} count={2} title={t("form.title")}>
+      <Log id="form" title={t("form.title")}>
         <div className="border border-border/70 bg-background/40 p-[var(--space-24)] backdrop-blur-sm sm:p-[var(--space-32)]">
           <p className="u-caps mb-6 text-accent/90">{t("form.eyebrow")}</p>
           <ContactForm email={CONTACT_EMAIL} />
@@ -131,7 +131,7 @@ export default function Contact() {
       </Log>
 
       {/* Log 02 — what happens next */}
-      <Log id="next" index={2} count={2} title={t("next.title")}>
+      <Log id="next" title={t("next.title")}>
         <ol className="mt-[var(--space-24)] border-t border-border/70">
           {STEPS.map((key, i) => (
             <li

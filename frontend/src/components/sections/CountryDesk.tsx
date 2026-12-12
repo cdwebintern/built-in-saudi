@@ -86,7 +86,7 @@ export default function CountryDesk() {
       </section>
 
       {/* Log 01 — the Saudi market profile */}
-      <Log id="saudi" index={1} count={4} title={t("saudi.title")} wide>
+      <Log id="saudi" title={t("saudi.title")} wide>
         <p className="u-caps text-accent/90">{t("saudi.eyebrow")}</p>
 
         <div className="mt-[var(--space-24)] grid gap-[var(--space-32)] md:grid-cols-[1.05fr_0.95fr] md:items-start">
@@ -128,7 +128,7 @@ export default function CountryDesk() {
       </Log>
 
       {/* Log 02 — the investment sectors */}
-      <Log id="sectors" index={2} count={4} title={t("sectors.title")} wide>
+      <Log id="sectors" title={t("sectors.title")} wide>
         <div className="log-copy log-copy--caret">
           <p>{t("sectors.intro")}</p>
         </div>
@@ -148,7 +148,7 @@ export default function CountryDesk() {
       </Log>
 
       {/* Log 03 — the giga-projects */}
-      <Log id="projects" index={3} count={4} title={t("projects.title")} wide>
+      <Log id="projects" title={t("projects.title")} wide>
         <div className="log-copy">
           <p>{t("projects.intro")}</p>
         </div>
@@ -188,7 +188,7 @@ export default function CountryDesk() {
       </Log>
 
       {/* Log 04 — the handover */}
-      <Log id="start" index={4} count={4} title={t("start.title")} align="center">
+      <Log id="start" title={t("start.title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           <p>{t("start.text")}</p>
         </div>

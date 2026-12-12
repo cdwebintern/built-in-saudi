@@ -70,7 +70,7 @@ export default function About() {
       </section>
 
       {/* Log 01 — who we are, plus the numbers as a readout */}
-      <Log id="story" index={1} count={4} title={t("story.title")}>
+      <Log id="story" title={t("story.title")}>
         <div className="log-copy log-copy--caret">
           <p>{t("story.text")}</p>
         </div>
@@ -106,7 +106,7 @@ export default function About() {
       </Log>
 
       {/* Log 02 — the crew behind the desks */}
-      <Log id="team" index={2} count={4} title={t("team.title")}>
+      <Log id="team" title={t("team.title")}>
         <div className="log-copy">
           <p>{t("team.text")}</p>
         </div>
@@ -142,7 +142,7 @@ export default function About() {
       </Log>
 
       {/* Log 03 — the setup desk: the offer, then the four services */}
-      <Log id="values" index={3} count={4} title={t("values.title")}>
+      <Log id="values" title={t("values.title")}>
         <p className="u-caps text-accent/90">{t("values.eyebrow")}</p>
 
         <div className="log-copy mt-[var(--space-16)]">
@@ -176,7 +176,7 @@ export default function About() {
       </Log>
 
       {/* Log 04 — the handover */}
-      <Log id="contact" index={4} count={4} title={t("cta.title")} align="center">
+      <Log id="contact" title={t("cta.title")} align="center">
         <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("cta.button")}

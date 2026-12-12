@@ -82,7 +82,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Log 01 — the service manifest */}
-      <Log id="services" index={1} count={3} title={t("services.title")}>
+      <Log id="services" title={t("services.title")}>
         <div className="log-copy log-copy--caret">
           <p>{t("services.intro")}</p>
         </div>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
       </Log>
 
       {/* Log 02 — the markets the setup desk covers */}
-      <Log id="markets" index={2} count={3} title={t("markets.title")}>
+      <Log id="markets" title={t("markets.title")}>
         <div className="log-copy log-copy--caret">
           <p>{t("markets.intro")}</p>
         </div>
@@ -123,8 +123,6 @@ export default function ServicesPage() {
       {/* Log 03 — the handover */}
       <Log
         id="contact"
-        index={3}
-        count={3}
         title={t("contact.title")}
         align="center"
       >

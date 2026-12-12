@@ -5,8 +5,6 @@ import { lenisStore } from "@/components/effects/lenisStore";
 
 export type Chapter = { id: string; label: string };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 // Uses the same smooth scroll the rest of the page runs on, so jumping between
 // logs feels identical to scrolling there by hand.
 export function scrollToChapter(id: string) {
@@ -126,7 +124,7 @@ export default function ChapterNav({
               <button
                 key={chapter.id}
                 type="button"
-                aria-label={`${pad(i)} ${chapter.label}`}
+                aria-label={chapter.label}
                 aria-current={isActive ? "step" : undefined}
                 onClick={() => scrollToChapter(chapter.id)}
                 className="group absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full md:size-7"
@@ -146,7 +144,7 @@ export default function ChapterNav({
         </div>
 
         <p className="chapter-caption u-caps mt-1 text-center text-[10px] text-glow/85">
-          {pad(active)} {chapters[active]?.label}
+          {chapters[active]?.label}
         </p>
       </nav>
     </>

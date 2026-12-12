@@ -51,8 +51,7 @@ export default function BlogIndex({ locale }: { locale: string }) {
       <section id="posts" data-chapter="posts" className="section">
         <div className="mx-auto w-full max-w-5xl">
           <div className="holo max-w-[40em] px-6 py-7 sm:px-8">
-            <p className="log-header">Log 01 / 01</p>
-            <h2 className="log-title mt-3">{t("index.title")}</h2>
+            <h2 className="log-title">{t("index.title")}</h2>
             <p className="log-copy mt-4">{t("index.intro")}</p>
           </div>
 

@@ -7,6 +7,3 @@ export const CHAPTER_KEYS = [
   "base",
   "contact",
 ] as const;
-
-/** Number of numbered logs on the home page, excluding the opening. */
-export const LOG_COUNT = CHAPTER_KEYS.length - 1;

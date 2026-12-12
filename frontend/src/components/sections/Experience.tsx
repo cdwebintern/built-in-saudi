@@ -11,7 +11,7 @@ export default function Experience() {
   const paragraphs = t.raw("text") as string[];
 
   return (
-    <Log id="experience" index={2} title={t("title")} align="center">
+    <Log id="experience" title={t("title")} align="center">
       <div className="log-copy log-copy--caret">
         {paragraphs.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
