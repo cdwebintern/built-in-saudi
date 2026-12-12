@@ -129,7 +129,7 @@ export default function ChapterNav({
                 aria-label={`${pad(i)} ${chapter.label}`}
                 aria-current={isActive ? "step" : undefined}
                 onClick={() => scrollToChapter(chapter.id)}
-                className="group absolute size-7 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                className="group absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full md:size-7"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <span
