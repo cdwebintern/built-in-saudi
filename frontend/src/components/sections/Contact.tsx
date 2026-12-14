@@ -131,7 +131,7 @@ export default function Contact() {
       </Log>
 
       {/* Log 02 — what happens next */}
-      <Log id="next" title={t("next.title")}>
+      <Log id="next" title={t("next.title")} align="center" wide>
         <ol className="mt-[var(--space-24)] border-t border-border/70">
           {STEPS.map((key, i) => (
             <li
