@@ -59,8 +59,8 @@ export default function Contact() {
       </section>
 
       {/* Ways to reach us, read as a data strip */}
-      <section className="relative z-10 w-full border-y border-border/70 bg-background/40 backdrop-blur-sm">
-        <dl className="mx-auto grid w-full max-w-[var(--container-max)] gap-px bg-border/40 sm:grid-cols-3">
+      <section className="relative z-10 w-full bg-background/40 backdrop-blur-sm">
+        <dl className="mx-auto grid w-full max-w-[var(--container-max)] sm:grid-cols-3">
           {DETAILS.map((key) => (
             <div key={key} className="bg-background/40 px-6 py-6">
               <dt className="u-caps text-accent/90">
@@ -83,7 +83,7 @@ export default function Contact() {
         </dl>
 
         {/* Global fulfilment centres plus the direct lines */}
-        <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-[var(--space-24)] border-t border-border/40 px-[var(--container-px)] py-[var(--space-24)] sm:grid-cols-[1fr_auto] sm:items-end">
+        <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-[var(--space-24)] px-[var(--container-px)] py-[var(--space-24)] sm:grid-cols-[1fr_auto] sm:items-end">
           <div>
             <p className="u-caps text-accent/90">{t("offices.title")}</p>
             <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
@@ -132,11 +132,11 @@ export default function Contact() {
 
       {/* Log 02 — what happens next */}
       <Log id="next" title={t("next.title")} align="center" wide>
-        <ol className="mx-auto mt-[var(--space-24)] max-w-[42em] border-t border-border/70">
+        <ol className="mx-auto mt-[var(--space-24)] max-w-[42em]">
           {STEPS.map((key, i) => (
             <li
               key={key}
-              className="border-b border-border/50 py-4 text-center"
+              className="py-4 text-center"
             >
               <p className="flex items-center justify-center gap-3">
                 <span className="u-caps text-glow/60">
