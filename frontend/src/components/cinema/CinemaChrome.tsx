@@ -86,12 +86,13 @@ export default function CinemaChrome({
               chrome, so both controls live in this corner instead. */}
           <div className="flex shrink-0 items-center gap-2">
             {current !== "contact" && (
-              <Link
-                href="/contact"
-                className="bracket-btn hidden px-4 py-2.5 text-[10px] md:inline-block"
-              >
-                {tHeader("contact")}
-              </Link>
+              // The wrapper hides the button on phones: .bracket-btn sets its own
+              // display, which would win over a `hidden` class on the link.
+              <span className="hidden md:block">
+                <Link href="/contact" className="bracket-btn px-4 py-2.5 text-[10px]">
+                  {tHeader("contact")}
+                </Link>
+              </span>
             )}
             <ThemeToggle />
             <MobileMenu
