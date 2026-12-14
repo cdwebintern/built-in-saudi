@@ -29,7 +29,7 @@ export default async function CinemaColophon() {
       </div>
 
       <div className="flex flex-wrap items-center gap-[var(--space-16)]">
-        <StudioMark />
+        <StudioMark size={56} />
 
         <a
           href={SITE.googleReview}
