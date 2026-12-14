@@ -123,8 +123,8 @@ export default function Contact() {
       </section>
 
       {/* Log 01 — the enquiry */}
-      <Log id="form" title={t("form.title")}>
-        <div className="border border-border/70 bg-background/40 p-[var(--space-24)] backdrop-blur-sm sm:p-[var(--space-32)]">
+      <Log id="form" title={t("form.title")} align="center" wide>
+        <div className="mx-auto max-w-[64em] border border-border/70 bg-background/40 p-[var(--space-32)] backdrop-blur-sm sm:p-[var(--space-40)]">
           <p className="u-caps mb-6 text-accent/90">{t("form.eyebrow")}</p>
           <ContactForm email={CONTACT_EMAIL} />
         </div>

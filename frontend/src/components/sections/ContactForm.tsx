@@ -4,8 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 const FIELD =
-  "w-full border border-border/70 bg-background/40 px-4 py-3 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 md:text-sm";
-const LABEL = "u-caps mb-2 block text-[9px] text-muted";
+  "w-full border border-border/70 bg-background/40 px-5 py-4 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 sm:text-lg";
+const LABEL = "u-caps mb-2 block text-[10px] text-muted";
 
 const TARGETS = [
   "qatar",
@@ -168,16 +168,16 @@ export default function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="bracket-btn px-6 py-3.5 text-[10px] disabled:opacity-60"
+          className="bracket-btn px-8 py-4 text-[11px] disabled:opacity-60"
         >
           {busy ? t("sending") : t("submit")}
         </button>
-        <p className="u-caps text-[9px] leading-relaxed text-muted">{t("hint")}</p>
+        <p className="u-caps text-[10px] leading-relaxed text-muted">{t("hint")}</p>
       </div>
 
       <p
         aria-live="polite"
-        className={`min-h-5 text-sm ${status === "error" ? "text-accent/90" : "text-muted"}`}
+        className={`min-h-6 text-base ${status === "error" ? "text-accent/90" : "text-muted"}`}
       >
         {status === "sent" ? t("sent") : ""}
         {status === "error" ? t("error", { email }) : ""}
