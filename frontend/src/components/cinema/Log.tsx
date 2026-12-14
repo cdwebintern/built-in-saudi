@@ -41,7 +41,7 @@ export default function Log({
         <div
           className={`holo w-full ${
             centered
-              ? "holo--center max-w-[42em] text-center"
+              ? `holo--center text-center ${wide ? "max-w-[64em]" : "max-w-[42em]"}`
               : centredBlock
                 ? `holo--center mx-auto text-start ${wide ? "max-w-[64em]" : "max-w-[42em]"}`
                 : wide

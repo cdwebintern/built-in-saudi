@@ -81,24 +81,27 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Log 01 — the service manifest */}
-      <Log id="services" title={t("services.title")}>
+      {/* Log 01 — the service manifest, one card per service */}
+      <Log id="services" title={t("services.title")} align="center" wide>
         <div className="log-copy log-copy--caret">
           <p>{t("services.intro")}</p>
         </div>
 
-        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
+        <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-24)] gap-y-[var(--space-24)] text-start sm:grid-cols-2">
           {SERVICES.map((key, i) => (
-            <li key={key} className="border-t border-border/50 pt-3">
-              <p className="flex gap-3 text-sm">
-                <span className="u-caps pt-0.5 text-glow/50">
+            <li
+              key={key}
+              className="flex min-h-40 flex-col rounded-2xl border border-border bg-surface p-7 text-start shadow-[0_14px_32px_-8px_rgba(1,30,40,0.16)] transition-shadow hover:shadow-[0_24px_45px_-12px_rgba(1,30,40,0.22)]"
+            >
+              <p className="flex gap-3 text-base">
+                <span className="u-caps rounded-full bg-primary/15 px-2.5 py-1 text-primary">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="font-medium text-foreground">
+                <span className="font-semibold text-foreground">
                   {items(`${key}.title`)}
                 </span>
               </p>
-              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 {items(`${key}.description`)}
               </p>
             </li>
