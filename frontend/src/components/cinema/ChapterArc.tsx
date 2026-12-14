@@ -64,7 +64,9 @@ export default function ChapterArc({
   if (hideArc !== false) return null;
 
   return (
-    <div className="relative -mt-8 flex justify-center pb-1">
+    // The row is pulled up over the brand row, so it must not swallow clicks:
+    // only the arc's own buttons take the pointer.
+    <div className="pointer-events-none relative -mt-8 flex justify-center pb-1">
       <ChapterNav chapters={chapters} hint={hint} />
     </div>
   );

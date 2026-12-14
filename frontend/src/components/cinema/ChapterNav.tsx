@@ -103,7 +103,7 @@ export default function ChapterNav({
       <nav
         aria-label={hint}
         data-started={started}
-        className="relative z-10 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0 data-[started=false]:pointer-events-none"
+        className="group/arc pointer-events-none relative z-10 mx-auto w-[min(290px,calc(100vw-32px))] transition-opacity duration-700 data-[started=false]:opacity-0"
       >
         <div className="relative h-12">
           <svg
@@ -127,7 +127,7 @@ export default function ChapterNav({
                 aria-label={chapter.label}
                 aria-current={isActive ? "step" : undefined}
                 onClick={() => scrollToChapter(chapter.id)}
-                className="group absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full xl:size-7"
+                className="group pointer-events-auto absolute size-11 -translate-x-1/2 -translate-y-1/2 rounded-full group-data-[started=false]/arc:pointer-events-none xl:size-7"
                 style={{ left: `${x}%`, top: `${y}%` }}
               >
                 <span

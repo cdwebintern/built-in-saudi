@@ -71,10 +71,12 @@ export default function CinemaChrome({
               {navLinks
                 .filter((link) => link.href !== "/")
                 .map((link) => (
+                  // The vertical padding grows the click area to about 39px tall
+                  // without moving the row: the negative margin takes it back.
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="u-caps whitespace-nowrap text-[10px] text-muted transition-colors hover:text-foreground"
+                    className="u-caps -my-3 whitespace-nowrap py-3 text-[10px] text-muted transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>
