@@ -31,6 +31,25 @@ pnpm lint      # eslint
 pnpm exec tsc --noEmit   # type check
 ```
 
+## Contact form email
+
+The enquiry form posts through a Next.js Server Action (`src/app/actions/contact.ts`)
+and is delivered with [Resend](https://resend.com) (`src/lib/mail.ts`). Resend's
+free tier (3,000 emails/month) and HTTPS API keep the send fast and dependency-free
+from the browser's point of view; the API key never leaves the server.
+
+Setup:
+
+1. Create a free Resend account using **cdwebtintern06@gmail.com**.
+2. Create an API key, then copy `.env.example` to `.env.local` and fill in
+   `RESEND_API_KEY`.
+3. Restart `pnpm dev`.
+
+Enquiries are sent to `cdwebtintern06@gmail.com` (override with
+`CONTACT_TO_EMAIL`). Resend's shared `onboarding@resend.dev` sender works without
+a domain, but only delivers to the account owner's inbox. Once a domain is
+verified, set `CONTACT_FROM_EMAIL` to an address on it.
+
 ## Routes
 
 | Route      | Page                                                                  |
