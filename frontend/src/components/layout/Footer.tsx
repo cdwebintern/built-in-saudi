@@ -12,7 +12,7 @@ export default function Footer() {
   const t = useTranslations("Footer");
 
   return (
-    <footer data-site-footer className="border-t border-border bg-surface">
+    <footer data-site-footer className="mt-6 border-t border-border bg-surface">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 text-sm text-muted">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div className="flex flex-col items-center gap-3 sm:flex-row sm:gap-5">
