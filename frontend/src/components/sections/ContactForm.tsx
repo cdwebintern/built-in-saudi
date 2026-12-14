@@ -35,6 +35,12 @@ const SERVICES = [
 
 type Status = "idle" | "sending" | "sent" | "error";
 
+// FormSubmit endpoint for the mailbox. The hashed string stands in for the
+// address, so the raw email does not live in the code. The browser posts to it
+// directly: a call from our own server is refused by FormSubmit's bot filter.
+const ENDPOINT =
+  "https://formsubmit.co/ajax/3c35ad3ae59e8cc9bac2ba47a1500d8b";
+
 export default function ContactForm({ email }: { email: string }) {
   const t = useTranslations("Contact.form");
   const [status, setStatus] = useState<Status>("idle");
@@ -46,18 +52,39 @@ export default function ContactForm({ email }: { email: string }) {
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
+      const fullName = String(data.get("fullName") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const targetCountry = String(data.get("targetCountry") ?? "");
+      const service = String(data.get("service") ?? "");
+
+      const res = await fetch(ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          fullName: String(data.get("fullName") ?? ""),
-          email: String(data.get("email") ?? ""),
-          targetCountry: String(data.get("targetCountry") ?? ""),
-          service: String(data.get("service") ?? ""),
+          _subject: `Website enquiry from ${fullName}`,
+          _template: "table",
+          _captcha: "false",
+          _replyto: email,
+          "Full name": fullName,
+          "Corporate email": email,
+          "Target destination market": targetCountry,
+          "Service scope": service,
         }),
       });
 
-      if (!res.ok) throw new Error("submission failed");
+      // FormSubmit answers a refused or unconfirmed form with 200 and
+      // success: "false", so the body decides, not the status alone.
+      const result = (await res.json().catch(() => null)) as {
+        success?: string | boolean;
+      } | null;
+      if (
+        !res.ok ||
+        !result ||
+        result.success === false ||
+        result.success === "false"
+      ) {
+        throw new Error("submission failed");
+      }
 
       form.reset();
       setStatus("sent");
