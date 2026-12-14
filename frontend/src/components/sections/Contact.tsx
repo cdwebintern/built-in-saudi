@@ -132,23 +132,23 @@ export default function Contact() {
 
       {/* Log 02 — what happens next */}
       <Log id="next" title={t("next.title")} align="center" wide>
-        <ol className="mt-[var(--space-24)] border-t border-border/70">
+        <ol className="mx-auto mt-[var(--space-24)] max-w-[42em] border-t border-border/70">
           {STEPS.map((key, i) => (
             <li
               key={key}
-              className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[3.5rem_1fr] sm:gap-5"
+              className="border-b border-border/50 py-4 text-center"
             >
-              <span className="u-caps pt-1 text-glow/60">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="font-body text-[15px] font-medium tracking-wide text-foreground">
+              <p className="flex items-center justify-center gap-3">
+                <span className="u-caps text-glow/60">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="font-body text-[15px] font-medium tracking-wide text-foreground">
                   {t(`next.steps.${key}.title`)}
-                </h3>
-                <p className="mt-0.5 text-[13px] leading-relaxed text-muted">
-                  {t(`next.steps.${key}.text`)}
-                </p>
-              </div>
+                </span>
+              </p>
+              <p className="mt-1 text-[13px] leading-relaxed text-muted">
+                {t(`next.steps.${key}.text`)}
+              </p>
             </li>
           ))}
         </ol>
