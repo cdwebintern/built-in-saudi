@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useActionState, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { submitEnquiry } from "@/app/actions/contact";
+import { initialContactState } from "@/lib/contact";
 
 const FIELD =
   "w-full rounded-lg border border-border bg-background/70 px-5 py-4 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 sm:text-lg";
@@ -33,70 +35,59 @@ const SERVICES = [
   "fullTurnkey",
 ] as const;
 
-type Status = "idle" | "sending" | "sent" | "error";
-
-// FormSubmit endpoint for the mailbox. The hashed string stands in for the
-// address, so the raw email does not live in the code. The browser posts to it
-// directly: a call from our own server is refused by FormSubmit's bot filter.
-const ENDPOINT =
-  "https://formsubmit.co/ajax/3c35ad3ae59e8cc9bac2ba47a1500d8b";
-
 export default function ContactForm({ email }: { email: string }) {
   const t = useTranslations("Contact.form");
-  const [status, setStatus] = useState<Status>("idle");
+  const locale = useLocale();
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const data = new FormData(form);
+  // Controlled fields: React resets a form as soon as its action is invoked, so
+  // keeping the values here means a failed send never loses what was typed.
+  const [values, setValues] = useState({
+    fullName: "",
+    email: "",
+    targetCountry: t("targetOptions.qatar"),
+    service: t("serviceOptions.businessSetup"),
+  });
 
-    setStatus("sending");
-    try {
-      const fullName = String(data.get("fullName") ?? "").trim();
-      const email = String(data.get("email") ?? "").trim();
-      const targetCountry = String(data.get("targetCountry") ?? "");
-      const service = String(data.get("service") ?? "");
+  const [state, formAction, pending] = useActionState(
+    submitEnquiry,
+    initialContactState,
+  );
 
-      const res = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `Website enquiry from ${fullName}`,
-          _template: "table",
-          _captcha: "false",
-          _replyto: email,
-          "Full name": fullName,
-          "Corporate email": email,
-          "Target destination market": targetCountry,
-          "Service scope": service,
-        }),
+  // React resets the form when the action starts and its fields are controlled,
+  // so clear the values ourselves once the action confirms a send. Adjusting
+  // state during render (rather than in an effect) is the supported pattern for
+  // reacting to a new action result.
+  const [lastResult, setLastResult] = useState(state);
+  if (lastResult !== state) {
+    setLastResult(state);
+    if (state.status === "sent") {
+      setValues({
+        fullName: "",
+        email: "",
+        targetCountry: t("targetOptions.qatar"),
+        service: t("serviceOptions.businessSetup"),
       });
-
-      // FormSubmit answers a refused or unconfirmed form with 200 and
-      // success: "false", so the body decides, not the status alone.
-      const result = (await res.json().catch(() => null)) as {
-        success?: string | boolean;
-      } | null;
-      if (
-        !res.ok ||
-        !result ||
-        result.success === false ||
-        result.success === "false"
-      ) {
-        throw new Error("submission failed");
-      }
-
-      form.reset();
-      setStatus("sent");
-    } catch {
-      setStatus("error");
     }
   }
 
-  const busy = status === "sending";
-
   return (
-    <form onSubmit={onSubmit} className="grid gap-6">
+    // A native form + Server Action: submits with JavaScript, still posts and
+    // validates without it, and never exposes the mail credentials to the client.
+    <form action={formAction} className="grid gap-6">
+      <input type="hidden" name="locale" value={locale} />
+
+      {/* Honeypot — visually absent, never focusable or announced. */}
+      <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="companyWebsite">Company website</label>
+        <input
+          id="companyWebsite"
+          name="companyWebsite"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
       <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className={LABEL}>
@@ -110,6 +101,13 @@ export default function ContactForm({ email }: { email: string }) {
             autoComplete="name"
             placeholder={t("namePlaceholder")}
             className={FIELD}
+            value={values.fullName}
+            onChange={(event) =>
+              setValues((current) => ({
+                ...current,
+                fullName: event.target.value,
+              }))
+            }
           />
         </div>
         <div>
@@ -124,6 +122,13 @@ export default function ContactForm({ email }: { email: string }) {
             autoComplete="email"
             placeholder={t("emailPlaceholder")}
             className={FIELD}
+            value={values.email}
+            onChange={(event) =>
+              setValues((current) => ({
+                ...current,
+                email: event.target.value,
+              }))
+            }
           />
         </div>
       </div>
@@ -136,7 +141,13 @@ export default function ContactForm({ email }: { email: string }) {
           id="targetCountry"
           name="targetCountry"
           className={FIELD}
-          defaultValue={t("targetOptions.qatar")}
+          value={values.targetCountry}
+          onChange={(event) =>
+            setValues((current) => ({
+              ...current,
+              targetCountry: event.target.value,
+            }))
+          }
         >
           {TARGETS.map((key) => (
             <option key={key} value={t(`targetOptions.${key}`)}>
@@ -154,7 +165,13 @@ export default function ContactForm({ email }: { email: string }) {
           id="service"
           name="service"
           className={FIELD}
-          defaultValue={t("serviceOptions.businessSetup")}
+          value={values.service}
+          onChange={(event) =>
+            setValues((current) => ({
+              ...current,
+              service: event.target.value,
+            }))
+          }
         >
           {SERVICES.map((key) => (
             <option key={key} value={t(`serviceOptions.${key}`)}>
@@ -167,20 +184,20 @@ export default function ContactForm({ email }: { email: string }) {
       <div className="flex flex-wrap items-center gap-5">
         <button
           type="submit"
-          disabled={busy}
+          disabled={pending}
           className="bracket-btn px-8 py-4 text-[11px] disabled:opacity-60"
         >
-          {busy ? t("sending") : t("submit")}
+          {pending ? t("sending") : t("submit")}
         </button>
         <p className="u-caps text-[10px] leading-relaxed text-muted">{t("hint")}</p>
       </div>
 
       <p
         aria-live="polite"
-        className={`min-h-6 text-base ${status === "error" ? "text-accent/90" : "text-muted"}`}
+        className={`min-h-6 text-base ${state.status === "error" ? "text-accent/90" : "text-muted"}`}
       >
-        {status === "sent" ? t("sent") : ""}
-        {status === "error" ? t("error", { email }) : ""}
+        {!pending && state.status === "sent" ? t("sent") : ""}
+        {!pending && state.status === "error" ? t("error", { email }) : ""}
       </p>
     </form>
   );
