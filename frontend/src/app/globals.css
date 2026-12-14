@@ -1470,6 +1470,22 @@ html:has([data-site-loader]) body {
   }
 }
 
+/* Tablets: the 44px floor the phones enforce carries through the tablet
+   range, so no control shrinks under a fingertip. Structure is unchanged. */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .bracket-btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .theme-toggle {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
 /* Respect the motion preference for the new chrome as well. */
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu,

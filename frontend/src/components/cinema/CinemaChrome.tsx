@@ -57,7 +57,7 @@ export default function CinemaChrome({
               <span className="relative flex size-8 items-center justify-center border border-glow/35 transition-colors group-hover:border-glow/70">
                 <span className="size-1.5 rotate-45 bg-glow shadow-[0_0_10px_currentColor]" />
               </span>
-              <span className="u-caps hidden text-[10px] text-foreground/75 transition-colors hover:text-foreground sm:block">
+              <span className="u-caps hidden whitespace-nowrap text-[10px] text-foreground/75 transition-colors hover:text-foreground sm:block">
                 {SITE.name}
               </span>
             </HomeLink>
@@ -66,7 +66,7 @@ export default function CinemaChrome({
                 below it. */}
             <nav
               aria-label={tHeader("primaryNav")}
-              className="ms-3 hidden items-center gap-5 border-s border-border/60 ps-5 md:flex"
+              className="ms-3 hidden items-center gap-3 border-s border-border/60 ps-5 md:flex lg:gap-5"
             >
               {navLinks
                 .filter((link) => link.href !== "/")
@@ -74,7 +74,7 @@ export default function CinemaChrome({
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="u-caps text-[10px] text-muted transition-colors hover:text-foreground"
+                    className="u-caps whitespace-nowrap text-[10px] text-muted transition-colors hover:text-foreground"
                   >
                     {link.label}
                   </Link>

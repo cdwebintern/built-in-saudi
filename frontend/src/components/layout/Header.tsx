@@ -29,12 +29,12 @@ export default function Header() {
           {SITE.name}
         </HomeLink>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-8">
           {links.map((l) =>
             l.href === "/" ? (
               <HomeLink
                 key={l.href}
-                className="text-sm text-muted transition hover:text-foreground"
+                className="whitespace-nowrap text-sm text-muted transition hover:text-foreground"
               >
                 {l.label}
               </HomeLink>
@@ -42,7 +42,7 @@ export default function Header() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-sm text-muted transition hover:text-foreground"
+                className="whitespace-nowrap text-sm text-muted transition hover:text-foreground"
               >
                 {l.label}
               </Link>
