@@ -105,10 +105,6 @@ export default function CountryDesk() {
                 className="object-cover transition duration-700 group-hover:scale-[1.03]"
               />
             </div>
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/40 via-transparent to-transparent"
-            />
             <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
               {t("saudi.imageLabel")}
             </span>
@@ -163,10 +159,6 @@ export default function CountryDesk() {
                   fill
                   sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover opacity-90 transition duration-700 group-hover:scale-[1.03] group-hover:opacity-100"
-                />
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent"
                 />
                 <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
                   {String(i + 1).padStart(2, "0")}

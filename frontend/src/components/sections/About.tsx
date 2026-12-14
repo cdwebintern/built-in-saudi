@@ -122,7 +122,6 @@ export default function About() {
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="object-cover object-top opacity-90 grayscale-[35%] transition duration-700 group-hover:opacity-100 group-hover:grayscale-0"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent" />
                 <span className="u-caps absolute start-3 top-3 text-[9px] text-glow/70">
                   {String(i + 1).padStart(2, "0")}
                 </span>
