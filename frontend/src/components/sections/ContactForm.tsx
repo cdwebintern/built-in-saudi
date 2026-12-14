@@ -4,8 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 
 const FIELD =
-  "w-full border border-border/70 bg-background/40 px-5 py-4 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 sm:text-lg";
-const LABEL = "u-caps mb-2 block text-[10px] text-muted";
+  "w-full rounded-lg border border-border bg-background/70 px-5 py-4 font-body text-base text-foreground backdrop-blur-sm transition placeholder:text-muted/60 focus-visible:border-glow focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-glow/70 sm:text-lg";
+const LABEL = "u-caps mb-2 block text-[10px] text-foreground/70";
 
 const TARGETS = [
   "qatar",
@@ -96,8 +96,8 @@ export default function ContactForm({ email }: { email: string }) {
   const busy = status === "sending";
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-5">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-6">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className={LABEL}>
             {t("name")}
@@ -164,7 +164,7 @@ export default function ContactForm({ email }: { email: string }) {
         </select>
       </div>
 
-      <div className="flex flex-wrap items-center gap-4">
+      <div className="flex flex-wrap items-center gap-5">
         <button
           type="submit"
           disabled={busy}
