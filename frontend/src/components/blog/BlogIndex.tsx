@@ -3,6 +3,7 @@ import { Link } from "@/i18n/navigation";
 import Backdrop from "@/components/cinema/Backdrop";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import { formatDate, listPosts } from "@/lib/blog";
+import { reveal } from "@/lib/reveal";
 
 // The index keeps the night shoot: title card, then the entries as a quiet
 // manifest. Cards are plain borders rather than holo panels, because the scene
@@ -34,30 +35,47 @@ export default function BlogIndex({ locale }: { locale: string }) {
         data-chapter="beginning"
         className="section flex flex-col items-center justify-center text-center"
       >
-        <p className="u-caps text-accent/90">{t("badge")}</p>
+        <p {...reveal(0, "hero")} className="u-caps text-accent/90">
+          {t("badge")}
+        </p>
 
-        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1
+          {...reveal(90, "hero")}
+          className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground"
+        >
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">{t("description")}</p>
+        <p
+          {...reveal(190, "hero")}
+          className="section-desc mt-[var(--space-24)] max-w-[34em]"
+        >
+          {t("description")}
+        </p>
 
-        <a href="#posts" className="bracket-btn mt-[var(--space-32)]">
+        <a
+          href="#posts"
+          {...reveal(280, "hero")}
+          className="bracket-btn mt-[var(--space-32)]"
+        >
           {t("index.title")}
         </a>
       </section>
 
       <section id="posts" data-chapter="posts" className="section">
         <div className="mx-auto w-full max-w-5xl">
-          <div className="holo max-w-[40em] px-6 py-7 sm:px-8">
+          <div
+            className="holo max-w-[40em] px-6 py-7 sm:px-8"
+            {...reveal(360, "hero")}
+          >
             <h2 className="log-title">{t("index.title")}</h2>
             <p className="log-copy mt-4">{t("index.intro")}</p>
           </div>
 
           <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-48)] gap-y-[var(--space-8)]">
             {posts.map((post, i) => (
-              <li key={post.slug}>
+              <li key={post.slug} {...reveal(i * 70)}>
                 <Link
                   href={`/blog/${post.slug}`}
                   className="group grid gap-3 border-t border-border/50 py-7 sm:grid-cols-[7rem_1fr] sm:gap-8"
