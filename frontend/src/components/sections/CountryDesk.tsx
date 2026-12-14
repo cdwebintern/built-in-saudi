@@ -4,6 +4,7 @@ import Backdrop from "@/components/cinema/Backdrop";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import { SITE } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 type Fact = { label: string; value: string };
 type Project = { key: string; name: string; location: string; note: string };
@@ -63,16 +64,29 @@ export default function CountryDesk() {
         data-chapter="beginning"
         className="section flex flex-col items-center justify-center text-center"
       >
-        <p className="u-caps text-accent/90">{t("badge")}</p>
+        <p {...reveal(0, "hero")} className="u-caps text-accent/90">
+          {t("badge")}
+        </p>
 
-        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1
+          {...reveal(90, "hero")}
+          className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground"
+        >
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">{t("description")}</p>
+        <p
+          {...reveal(190, "hero")}
+          className="section-desc mt-[var(--space-24)] max-w-[34em]"
+        >
+          {t("description")}
+        </p>
 
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
+        <div
+          {...reveal(280, "hero")}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row"
+        >
           <a href="#saudi" className="bracket-btn">
             {t("primaryCta")}
           </a>
@@ -90,12 +104,15 @@ export default function CountryDesk() {
         <p className="u-caps text-accent/90">{t("saudi.eyebrow")}</p>
 
         <div className="mt-[var(--space-24)] grid gap-[var(--space-32)] md:grid-cols-[1.05fr_0.95fr] md:items-start">
-          <div className="log-copy">
+          <div className="log-copy" {...reveal()}>
             <p>{t("saudi.lead")}</p>
             <p>{t("saudi.body")}</p>
           </div>
 
-          <figure className="group relative overflow-hidden border border-border/60 bg-surface/40">
+          <figure
+            {...reveal(90)}
+            className="group relative overflow-hidden border border-border/60 bg-surface/40"
+          >
             <div className="relative aspect-4/3 w-full">
               <Image
                 src="/images/country-desk/saudi-map.webp"
@@ -112,8 +129,8 @@ export default function CountryDesk() {
         </div>
 
         <dl className="mt-[var(--space-32)] grid grid-cols-2 gap-x-[var(--space-24)] gap-y-[var(--space-24)] border-t border-border/60 pt-[var(--space-24)] sm:grid-cols-4">
-          {facts.map((fact) => (
-            <div key={fact.label}>
+          {facts.map((fact, i) => (
+            <div key={fact.label} {...reveal(i * 60)}>
               <dt className="u-caps text-[9px] text-muted">{fact.label}</dt>
               <dd className="mt-2 font-display text-lg leading-snug text-foreground">
                 {fact.value}
@@ -125,13 +142,17 @@ export default function CountryDesk() {
 
       {/* Log 02 — the investment sectors */}
       <Log id="sectors" title={t("sectors.title")} wide>
-        <div className="log-copy log-copy--caret">
+        <div className="log-copy log-copy--caret" {...reveal()}>
           <p>{t("sectors.intro")}</p>
         </div>
 
         <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2 lg:grid-cols-3">
           {sectors.map((sector, i) => (
-            <li key={sector} className="border-t border-border/50 pt-3">
+            <li
+              key={sector}
+              {...reveal((i % 3) * 70)}
+              className="border-t border-border/50 pt-3"
+            >
               <p className="flex gap-3 text-sm">
                 <span className="u-caps pt-0.5 text-glow/50">
                   {String(i + 1).padStart(2, "0")}
@@ -145,13 +166,17 @@ export default function CountryDesk() {
 
       {/* Log 03 — the giga-projects */}
       <Log id="projects" title={t("projects.title")} wide>
-        <div className="log-copy">
+        <div className="log-copy" {...reveal()}>
           <p>{t("projects.intro")}</p>
         </div>
 
         <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-48)] sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <li key={project.key} className="group border-t border-border/50 pt-3">
+            <li
+              key={project.key}
+              {...reveal((i % 3) * 90)}
+              className="group border-t border-border/50 pt-3"
+            >
               <div className="relative aspect-4/3 w-full overflow-hidden bg-surface/40">
                 <Image
                   src={PROJECT_IMAGES[project.key]}
@@ -181,11 +206,14 @@ export default function CountryDesk() {
 
       {/* Log 04 — the handover */}
       <Log id="start" title={t("start.title")} align="center">
-        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]" {...reveal()}>
           <p>{t("start.text")}</p>
         </div>
 
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
+        <div
+          {...reveal(80)}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]"
+        >
           <a
             href={SITE.whatsapp}
             target="_blank"

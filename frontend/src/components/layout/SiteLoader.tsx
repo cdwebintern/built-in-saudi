@@ -85,7 +85,12 @@ export default function SiteLoader() {
 
   useEffect(() => {
     if (!leaving) return;
-    const timer = window.setTimeout(() => setGone(true), FADE_MS);
+    const timer = window.setTimeout(() => {
+      setGone(true);
+      // Hero copy is parked until the curtain is fully gone, so the opening
+      // entrance is actually seen instead of playing behind the fade.
+      window.dispatchEvent(new Event("site:loader-lifted"));
+    }, FADE_MS);
     return () => window.clearTimeout(timer);
   }, [leaving]);
 

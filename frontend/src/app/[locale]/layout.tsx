@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 import { Inter, IBM_Plex_Sans_Arabic, Cabin, Exo_2 } from "next/font/google";
 import SmoothScroll from "@/components/effects/SmoothScroll";
+import Reveal from "@/components/effects/Reveal";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SiteLoader from "@/components/layout/SiteLoader";
@@ -73,6 +74,7 @@ export default async function LocaleLayout({
         </noscript>
         <SiteLoader />
         <SmoothScroll />
+        <Reveal />
         <NextIntlClientProvider>
           <ThemeProvider>
                <Header />

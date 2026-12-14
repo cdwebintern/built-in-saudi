@@ -4,6 +4,7 @@ import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import ContactForm from "@/components/sections/ContactForm";
 import { SITE } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 const CONTACT_EMAIL = SITE.email;
 
@@ -46,14 +47,22 @@ export default function Contact() {
         data-chapter="beginning"
         className="section flex flex-col items-center justify-center text-center"
       >
-        <p className="u-caps text-accent/90">{t("badge")}</p>
+        <p {...reveal(0, "hero")} className="u-caps text-accent/90">
+          {t("badge")}
+        </p>
 
-        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1
+          {...reveal(90, "hero")}
+          className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground"
+        >
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
+        <p
+          {...reveal(190, "hero")}
+          className="section-desc mt-[var(--space-24)] max-w-[34em]"
+        >
           {t("description")}
         </p>
       </section>
@@ -61,8 +70,12 @@ export default function Contact() {
       {/* Ways to reach us, read as a data strip */}
       <section className="relative z-10 w-full bg-background/40 backdrop-blur-sm">
         <dl className="mx-auto grid w-full max-w-[var(--container-max)] sm:grid-cols-3">
-          {DETAILS.map((key) => (
-            <div key={key} className="bg-background/40 px-6 py-6">
+          {DETAILS.map((key, i) => (
+            <div
+              key={key}
+              {...reveal(i * 70)}
+              className="bg-background/40 px-6 py-6"
+            >
               <dt className="u-caps text-accent/90">
                 {t(`details.${key}.label`)}
               </dt>
@@ -83,7 +96,10 @@ export default function Contact() {
         </dl>
 
         {/* Global fulfilment centres plus the direct lines */}
-        <div className="mx-auto grid w-full max-w-[var(--container-max)] gap-[var(--space-24)] px-[var(--container-px)] py-[var(--space-24)] sm:grid-cols-[1fr_auto] sm:items-end">
+        <div
+          {...reveal()}
+          className="mx-auto grid w-full max-w-[var(--container-max)] gap-[var(--space-24)] px-[var(--container-px)] py-[var(--space-24)] sm:grid-cols-[1fr_auto] sm:items-end"
+        >
           <div>
             <p className="u-caps text-accent/90">{t("offices.title")}</p>
             <ul className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
@@ -124,7 +140,10 @@ export default function Contact() {
 
       {/* Log 01 — the enquiry */}
       <Log id="form" title={t("form.title")} align="center" wide>
-        <div className="mx-auto max-w-[64em] rounded-2xl border border-border bg-background/80 p-[var(--space-32)] backdrop-blur-md sm:p-[var(--space-40)] lg:p-[var(--space-48)]">
+        <div
+          {...reveal()}
+          className="mx-auto max-w-[64em] rounded-2xl border border-border bg-background/80 p-[var(--space-32)] backdrop-blur-md sm:p-[var(--space-40)] lg:p-[var(--space-48)]"
+        >
           <p className="u-caps mb-6 text-accent/90">{t("form.eyebrow")}</p>
           <ContactForm email={CONTACT_EMAIL} />
         </div>
@@ -136,6 +155,7 @@ export default function Contact() {
           {STEPS.map((key, i) => (
             <li
               key={key}
+              {...reveal(i * 70)}
               className="py-4 text-center"
             >
               <p className="flex items-center justify-center gap-3">
@@ -153,7 +173,10 @@ export default function Contact() {
           ))}
         </ol>
 
-        <p className="u-caps mt-[var(--space-24)] text-[9px] text-foreground/45">
+        <p
+          {...reveal(120)}
+          className="u-caps mt-[var(--space-24)] text-[9px] text-foreground/45"
+        >
           {t("details.response.value")}
         </p>
       </Log>

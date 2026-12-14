@@ -5,6 +5,7 @@ import AboutStage from "@/components/three/AboutStage";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import { SITE } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 const STATS = ["desks", "centres", "continents", "team"] as const;
 const PRINCIPLES = ["mission", "vision"] as const;
@@ -45,18 +46,29 @@ export default function About() {
         data-chapter="beginning"
         className="section flex flex-col items-center justify-center text-center"
       >
-        <p className="u-caps text-accent/90">{t("badge")}</p>
+        <p {...reveal(0, "hero")} className="u-caps text-accent/90">
+          {t("badge")}
+        </p>
 
-        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1
+          {...reveal(90, "hero")}
+          className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground"
+        >
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
+        <p
+          {...reveal(190, "hero")}
+          className="section-desc mt-[var(--space-24)] max-w-[34em]"
+        >
           {t("description")}
         </p>
 
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
+        <div
+          {...reveal(280, "hero")}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row"
+        >
           <Link href="/contact" className="bracket-btn">
             {t("primaryCta")}
           </Link>
@@ -71,14 +83,15 @@ export default function About() {
 
       {/* Log 01 — who we are, plus the numbers as a readout */}
       <Log id="story" title={t("story.title")}>
-        <div className="log-copy log-copy--caret">
+        <div className="log-copy log-copy--caret" {...reveal()}>
           <p>{t("story.text")}</p>
         </div>
 
         <dl className="mt-[var(--space-24)] border-t border-border/70">
-          {PRINCIPLES.map((key) => (
+          {PRINCIPLES.map((key, i) => (
             <div
               key={key}
+              {...reveal(i * 60)}
               className="grid gap-1 border-b border-border/50 py-2.5 sm:grid-cols-[7rem_1fr] sm:gap-5"
             >
               <dt className="u-caps pt-1 text-accent/90">
@@ -92,8 +105,12 @@ export default function About() {
         </dl>
 
         <dl className="mt-[var(--space-32)] grid grid-cols-2 gap-px overflow-hidden border-y border-border/70 bg-border/40 sm:grid-cols-4">
-          {STATS.map((key) => (
-            <div key={key} className="bg-background/40 px-4 py-5 backdrop-blur-sm">
+          {STATS.map((key, i) => (
+            <div
+              key={key}
+              {...reveal(i * 60)}
+              className="bg-background/40 px-4 py-5 backdrop-blur-sm"
+            >
               <dd className="font-display text-2xl leading-none text-foreground sm:text-3xl">
                 {t(`stats.${key}.value`)}
               </dd>
@@ -107,13 +124,17 @@ export default function About() {
 
       {/* Log 02 — the crew behind the desks */}
       <Log id="team" title={t("team.title")}>
-        <div className="log-copy">
+        <div className="log-copy" {...reveal()}>
           <p>{t("team.text")}</p>
         </div>
 
         <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-32)] sm:grid-cols-2">
           {TEAM.map(({ key, image }, i) => (
-            <li key={key} className="group border-t border-border/50 pt-3">
+            <li
+              key={key}
+              {...reveal(i * 70)}
+              className="group border-t border-border/50 pt-3"
+            >
               <div className="relative aspect-[3/4] w-full overflow-hidden bg-surface/40">
                 <Image
                   src={image}
@@ -144,13 +165,17 @@ export default function About() {
       <Log id="values" title={t("values.title")}>
         <p className="u-caps text-accent/90">{t("values.eyebrow")}</p>
 
-        <div className="log-copy mt-[var(--space-16)]">
+        <div className="log-copy mt-[var(--space-16)]" {...reveal()}>
           <p>{t("values.intro")}</p>
         </div>
 
         <ul className="mt-[var(--space-32)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
           {VALUES.map((key, i) => (
-            <li key={key} className="border-t border-border/50 pt-3">
+            <li
+              key={key}
+              {...reveal(i * 60)}
+              className="border-t border-border/50 pt-3"
+            >
               <p className="flex gap-3 text-sm">
                 <span className="u-caps pt-0.5 text-glow/50">
                   {String(i + 1).padStart(2, "0")}
@@ -168,6 +193,7 @@ export default function About() {
 
         <Link
           href="/contact"
+          {...reveal(80)}
           className="bracket-btn mt-[var(--space-32)] inline-flex px-5 py-3 text-[10px]"
         >
           {t("values.cta")}
@@ -176,7 +202,10 @@ export default function About() {
 
       {/* Log 04 — the handover */}
       <Log id="contact" title={t("cta.title")} align="center">
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
+        <div
+          {...reveal()}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]"
+        >
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("cta.button")}
           </Link>

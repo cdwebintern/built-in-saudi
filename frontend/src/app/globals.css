@@ -1455,3 +1455,12 @@ html:has([data-site-loader]) body {
     will-change: auto;
   }
 }
+
+/* Reveal blocks are parked before they scroll into view. Print has no scroll,
+   so every block must sit at its resting state on paper. */
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

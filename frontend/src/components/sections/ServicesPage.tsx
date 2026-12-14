@@ -4,6 +4,7 @@ import Backdrop from "@/components/cinema/Backdrop";
 import CinemaChrome from "@/components/cinema/CinemaChrome";
 import Log from "@/components/cinema/Log";
 import { SITE } from "@/lib/site";
+import { reveal } from "@/lib/reveal";
 
 const SERVICES = [
   "businessAdvocacy",
@@ -57,18 +58,29 @@ export default function ServicesPage() {
         data-chapter="beginning"
         className="section flex flex-col items-center justify-center text-center"
       >
-        <p className="u-caps text-accent/90">{t("badge")}</p>
+        <p {...reveal(0, "hero")} className="u-caps text-accent/90">
+          {t("badge")}
+        </p>
 
-        <h1 className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground">
+        <h1
+          {...reveal(90, "hero")}
+          className="cinema-title mt-[var(--space-24)] max-w-5xl text-[clamp(20px,calc((100vw-32px)/24),44px)] text-foreground"
+        >
           <span className="block">{t("titleLine1")}</span>
           <span className="block">{t("titleLine2")}</span>
         </h1>
 
-        <p className="section-desc mt-[var(--space-24)] max-w-[34em]">
+        <p
+          {...reveal(190, "hero")}
+          className="section-desc mt-[var(--space-24)] max-w-[34em]"
+        >
           {t("description")}
         </p>
 
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row">
+        <div
+          {...reveal(280, "hero")}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)] sm:flex-row"
+        >
           <a href="#services" className="bracket-btn">
             {t("primaryCta")}
           </a>
@@ -83,7 +95,7 @@ export default function ServicesPage() {
 
       {/* Log 01 — the service manifest, one card per service */}
       <Log id="services" title={t("services.title")} align="center" wide>
-        <div className="log-copy log-copy--caret">
+        <div className="log-copy log-copy--caret" {...reveal()}>
           <p>{t("services.intro")}</p>
         </div>
 
@@ -91,6 +103,7 @@ export default function ServicesPage() {
           {SERVICES.map((key, i) => (
             <li
               key={key}
+              {...reveal((i % 2) * 80)}
               className="flex min-h-40 flex-col rounded-2xl border border-border bg-surface p-7 text-start shadow-[0_14px_32px_-8px_rgba(1,30,40,0.16)] transition-shadow hover:shadow-[0_24px_45px_-12px_rgba(1,30,40,0.22)]"
             >
               <p className="flex gap-3 text-base">
@@ -111,12 +124,13 @@ export default function ServicesPage() {
 
       {/* Log 02 — the markets the setup desk covers */}
       <Log id="markets" title={t("markets.title")} align="center">
-        <div className="log-copy log-copy--caret">
+        <div className="log-copy log-copy--caret" {...reveal()}>
           <p>{t("markets.intro")}</p>
         </div>
 
         <Link
           href="/country-desk"
+          {...reveal(80)}
           className="bracket-btn mt-[var(--space-32)] px-5 py-3 text-[10px]"
         >
           {t("markets.cta")}
@@ -129,11 +143,14 @@ export default function ServicesPage() {
         title={t("contact.title")}
         align="center"
       >
-        <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
+        <div className="log-copy log-copy--caret mx-auto max-w-[32em]" {...reveal()}>
           <p>{t("contact.text")}</p>
         </div>
 
-        <div className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]">
+        <div
+          {...reveal(80)}
+          className="mt-[var(--space-32)] flex flex-col items-center gap-[var(--space-16)]"
+        >
           <Link href="/contact" className="bracket-btn px-6 py-3.5 text-[10px]">
             {t("contact.button")}
           </Link>
