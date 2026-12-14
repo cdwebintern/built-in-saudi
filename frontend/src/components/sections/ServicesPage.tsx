@@ -110,7 +110,7 @@ export default function ServicesPage() {
       </Log>
 
       {/* Log 02 — the markets the setup desk covers */}
-      <Log id="markets" title={t("markets.title")}>
+      <Log id="markets" title={t("markets.title")} align="center">
         <div className="log-copy log-copy--caret">
           <p>{t("markets.intro")}</p>
         </div>
