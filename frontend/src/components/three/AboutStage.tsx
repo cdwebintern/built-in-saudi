@@ -10,9 +10,9 @@ import { useIsMobile } from "@/hooks/useIsMobile";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Keeps three.js out of the initial bundle
+// Keeps three.js out of the initial bundle.
 // Desktop only. On phones the scene is never rendered, so its chunk is never
-// requested; the still CSS globe below takes its place.
+// requested, and the stage shows the backdrop alone.
 const AboutScene = dynamic(() => import("./AboutScene"), { ssr: false });
 
 // Page-wide backdrop for the about route, matching the home stage: the dusk
@@ -20,8 +20,8 @@ const AboutScene = dynamic(() => import("./AboutScene"), { ssr: false });
 // position scrubs the CSS parallax.
 export default function AboutStage() {
   const ref = useRef<HTMLDivElement>(null);
-  // On phones the network is drawn as a still CSS globe instead: only the home
-  // page's Earth globe is allowed to mount a WebGL scene on small screens.
+  // Only the home page's Earth globe is allowed to mount a WebGL scene on small
+  // screens, so the about network is desktop only.
   const isMobile = useIsMobile();
 
   useGSAP(
@@ -55,14 +55,6 @@ export default function AboutStage() {
       {isMobile === false && (
         <div className="absolute inset-0">
           <AboutScene />
-        </div>
-      )}
-      {isMobile === true && (
-        <div className="about-static-globe">
-          <span className="about-static-globe__sphere" />
-          <span className="about-static-globe__ring about-static-globe__ring--a" />
-          <span className="about-static-globe__ring about-static-globe__ring--b" />
-          <span className="about-static-globe__ring about-static-globe__ring--c" />
         </div>
       )}
       {/* Text tint: full-width wash on small screens, left fade on desktop */}
