@@ -10,8 +10,8 @@ import type { Chapter } from "./ChapterNav";
 gsap.registerPlugin(ScrollTrigger);
 
 // ChapterNav owns scroll listeners, the active-step state and the arrow-key
-// navigation. Load it on demand, so a phone never downloads or initialises any
-// of it: the arc is simply not part of the mobile page.
+// navigation. Load it on demand, so a phone or a tablet never downloads or
+// initialises any of it: the arc is simply not part of those pages.
 const ChapterNav = dynamic(() => import("./ChapterNav"), {
   ssr: false,
   // Reserve the arc's own height (48px row + caption/margins) while the chunk
@@ -27,7 +27,7 @@ const ChapterNav = dynamic(() => import("./ChapterNav"), {
 /**
  * The chapter arc that sits in the cinema header below the brand row.
  *
- * Below 768px it is not mounted at all (rather than hidden with CSS), which
+ * Below 1200px it is not mounted at all (rather than hidden with CSS), which
  * also removes its row from the sticky header. That shortens the header, so
  * the page is re-measured here: every ScrollTrigger is refreshed once the
  * arc's absence has settled, and once more after fonts/images land, so later
@@ -40,10 +40,11 @@ export default function ChapterArc({
   chapters: Chapter[];
   hint: string;
 }) {
-  const isMobile = useIsMobile();
+  // 1200px hides the arc on phones and on tablets (768px to 1199px).
+  const hideArc = useIsMobile(1200);
 
   useEffect(() => {
-    if (isMobile !== true) return;
+    if (hideArc !== true) return;
 
     // Wait one frame so the shorter header has been laid out, then refresh.
     // The timeout catches late web-font swaps; neither value depends on scroll.
@@ -56,11 +57,11 @@ export default function ChapterArc({
       cancelAnimationFrame(frame);
       window.clearTimeout(timer);
     };
-  }, [isMobile]);
+  }, [hideArc]);
 
   // Nothing before the breakpoint resolves (SSR and first client render agree),
-  // and nothing at all on phones.
-  if (isMobile !== false) return null;
+  // and nothing at all on phones and tablets.
+  if (hideArc !== false) return null;
 
   return (
     <div className="relative -mt-8 flex justify-center pb-1">
