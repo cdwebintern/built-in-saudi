@@ -44,7 +44,7 @@ export default function Services() {
         ))}
       </ul>
 
-      <Link href="/contact" className="bracket-btn mt-[var(--space-32)] px-5 py-3 text-[10px]">
+      <Link href="/services" className="bracket-btn mt-[var(--space-32)] px-5 py-3 text-[10px]">
         {t("cta")}
       </Link>
     </Log>

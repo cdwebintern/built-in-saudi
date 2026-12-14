@@ -61,7 +61,7 @@ export default function About() {
             {t("primaryCta")}
           </Link>
           <Link
-            href="/#base"
+            href="/#services"
             className="cine-underline u-caps text-[10px] text-muted hover:text-foreground"
           >
             {t("secondaryCta")}

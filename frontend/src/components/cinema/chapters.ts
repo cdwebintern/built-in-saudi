@@ -4,6 +4,5 @@ export const CHAPTER_KEYS = [
   "experience",
   "services",
   "approach",
-  "base",
   "contact",
 ] as const;

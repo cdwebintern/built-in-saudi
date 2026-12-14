@@ -22,7 +22,7 @@
   "Services": {
     "title": "How we can support your business global journey",
     "subtitle": "From your first export to a company operating in a new market, our country desks and global fulfilment centres take care of the route.",
-    "cta": "Speak to our experts",
+    "cta": "More services",
     "items": {
       "businessSetup": {
         "title": "Business Setup Services",
@@ -235,7 +235,6 @@
       "experience": "Why go global",
       "services": "Services",
       "approach": "How we work",
-      "base": "Country desks",
       "contact": "Contact"
     },
     "hint": "Scroll, swipe or use the arrow keys",
@@ -276,24 +275,6 @@
       "title": "From first meeting to global operations",
       "text": "One team, one sequence, no handoffs. You always know which gate you are at and what opens next, from a free meeting to a business operating in your target market.",
       "cta": "Start the route"
-    },
-    "base": {
-      "title": "Where we work",
-      "lines": {
-        "base": {
-          "label": "Base",
-          "text": "Global fulfilment centres in Canada, Saudi Arabia, the UAE, India, Georgia, Qatar, Nigeria, the UK and Oman."
-        },
-        "range": {
-          "label": "Desks",
-          "text": "Country desks in 19 markets, from the GCC to the Americas, Europe, Africa, Asia and Australia."
-        },
-        "mode": {
-          "label": "Mode",
-          "text": "Meet us on Zoom, on WhatsApp, or on the ground."
-        }
-      },
-      "modulesTitle": "What we do"
     },
     "contact": {
       "title": "Let's take your business global",

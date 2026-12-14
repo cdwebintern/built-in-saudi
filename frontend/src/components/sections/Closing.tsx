@@ -3,59 +3,14 @@ import { Link } from "@/i18n/navigation";
 import Log from "@/components/cinema/Log";
 import { SITE } from "@/lib/site";
 
-const LINES = ["base", "range", "mode"] as const;
-
-const MODULES = [
-  "businessSetup",
-  "export",
-  "advocacy",
-  "countryDesks",
-  "compliance",
-  "fulfilment",
-] as const;
-
-// Logs 05 and 06. The base manifest, then the handover: one conversation, one
-// inbox, no form funnel between the visitor and a person.
+// Log 06. The handover: one conversation, one inbox, no form funnel between
+// the visitor and a person.
 export default function Closing() {
-  const t = useTranslations("Story.base");
   const c = useTranslations("Story.contact");
-  const modules = useTranslations("Services.items");
   const contactParagraphs = c.raw("text") as string[];
 
   return (
     <>
-      <Log id="base" title={t("title")} place="center">
-        <dl className="space-y-[var(--space-16)] border-t border-border/70 pt-[var(--space-24)]">
-          {LINES.map((key) => (
-            <div key={key} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-5">
-              <dt className="u-caps pt-0.5 text-accent/90">{t(`lines.${key}.label`)}</dt>
-              <dd className="log-copy">
-                {t(`lines.${key}.text`)}
-              </dd>
-            </div>
-          ))}
-        </dl>
-
-        <h3 className="u-caps mt-[var(--space-32)] text-glow/70">{t("modulesTitle")}</h3>
-        <ul className="mt-[var(--space-16)] grid gap-x-[var(--space-32)] gap-y-[var(--space-24)] sm:grid-cols-2">
-          {MODULES.map((key, i) => (
-            <li key={key} className="border-t border-border/50 pt-3">
-              <p className="flex gap-3 text-sm">
-                <span className="u-caps pt-0.5 text-glow/50">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="font-medium text-foreground">
-                  {modules(`${key}.title`)}
-                </span>
-              </p>
-              <p className="mt-1 ps-8 text-sm leading-relaxed text-muted">
-                {modules(`${key}.description`)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Log>
-
       <Log id="contact" title={c("title")} align="center">
         <div className="log-copy log-copy--caret mx-auto max-w-[32em]">
           {contactParagraphs.map((paragraph) => (
